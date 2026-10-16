@@ -392,6 +392,26 @@ describe('parseCalendar', () => {
 });
 
 describe('parseGrid', () => {
+  test('nextSeason passes through as an integer, null when absent or invalid', () => {
+    expect(parseGrid({drivers: [], teams: [], nextSeason: 2027}).nextSeason).toBe(2027);
+    expect(parseGrid({drivers: [], teams: []}).nextSeason).toBeNull();
+    expect(parseGrid({drivers: [], teams: [], nextSeason: '2027'}).nextSeason).toBeNull();
+  });
+
+  test('nextSeasonStatus keeps confirmed/leaving and defaults everything else to unconfirmed', () => {
+    const json = {
+      drivers: [
+        {number: 1, name: 'A', team: 'T', nextSeasonStatus: 'confirmed'},
+        {number: 2, name: 'B', team: 'T', nextSeasonStatus: 'leaving'},
+        {number: 3, name: 'C', team: 'T'},
+        {number: 4, name: 'D', team: 'T', nextSeasonStatus: 'confimred'},
+      ],
+      teams: [{name: 'T'}],
+    };
+    expect(parseGrid(json).drivers.map(d => d.nextSeasonStatus))
+      .toEqual(['confirmed', 'leaving', 'unconfirmed', 'unconfirmed']);
+  });
+
   test('parses drivers and teams', () => {
     const json = {
       drivers: [

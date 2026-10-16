@@ -282,6 +282,11 @@ export function parseGrid(json) {
       // with a matching team/class/number so liveDataConsistency.test.js's
       // standings/results cross-checks resolve their name.
       reserveOnly: d.reserveOnly || false,
+      // Offseason seat status for json.nextSeason: 'confirmed' (officially
+      // announced), 'leaving' (retired/announced exit) or 'unconfirmed' (the
+      // default - nothing announced yet either way). Anything unrecognised
+      // falls back to 'unconfirmed' so a typo never claims a seat is signed.
+      nextSeasonStatus: ['confirmed', 'leaving'].includes(d.nextSeasonStatus) ? d.nextSeasonStatus : 'unconfirmed',
       history: parseDriverHistory(d.history),
     }, rawTeams));
   const teams = (json.teams || []).map(t => ({
@@ -321,7 +326,11 @@ export function parseGrid(json) {
     // this team's roster, just covered a single round of it.
     drivers: drivers.filter(d => d.team === t.name && d.currentlyRacing && !d.reserveOnly),
   }));
-  return {drivers, teams};
+  // Set during the offseason once next year's seats start being announced
+  // (DriversScreen then splits the grid into confirmed/unconfirmed). Absent
+  // or invalid means the normal in-season grid.
+  const nextSeason = Number.isInteger(json.nextSeason) ? json.nextSeason : null;
+  return {drivers, teams, nextSeason};
 }
 
 // Parse standings JSON

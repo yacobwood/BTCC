@@ -145,11 +145,12 @@ const DriverCard = React.memo(DriverCardInner, (prev, next) => prev.item === nex
 // Isolated so DriversScreen doesn't subscribe to favouriteDriver context.
 // When a fav toggles, only this component re-renders — PagerView receives no
 // new children and no native view recreations happen on Android.
-function DriverGridSection({title, drivers, isFavourite, navigation, hideWhenEmpty = false}) {
+function DriverGridSection({title, drivers, isFavourite, navigation, hideWhenEmpty = false, emptyText = null}) {
   if (hideWhenEmpty && !drivers.length) return null;
   return (
     <>
       <Text style={styles.countLabel}>{title}</Text>
+      {!drivers.length && emptyText ? <Text style={styles.emptyText}>{emptyText}</Text> : null}
       <View style={styles.driversGrid}>
         {drivers.map(item => (
           <View key={String(item.number)} style={styles.driverGridItem}>
@@ -165,7 +166,59 @@ function DriverGridSection({title, drivers, isFavourite, navigation, hideWhenEmp
   );
 }
 
-const DriversGrid = React.memo(function DriversGrid({drivers, listRef, navigation}) {
+// Offseason layout, used once drivers.json sets nextSeason (e.g. 2027 after
+// the 2026 finale). Every 2026 race driver lands in exactly one section by
+// their nextSeasonStatus - including anyone who'd already lost their seat
+// mid-season, since they could still sign for next year. reserveOnly
+// stand-ins stay hidden as in-season. Confirmed is always shown, even when
+// empty, so the screen reads as "nobody announced yet" rather than a grid
+// where the confirmed list has silently vanished.
+function OffseasonDriversGrid({drivers, nextSeason, listRef, navigation}) {
+  const {isFavourite} = useFavouriteDriver();
+  const pool = drivers.filter(d => !d.reserveOnly);
+  const confirmed = pool.filter(d => d.nextSeasonStatus === 'confirmed');
+  const unconfirmed = pool.filter(d => d.nextSeasonStatus !== 'confirmed' && d.nextSeasonStatus !== 'leaving');
+  const leaving = pool.filter(d => d.nextSeasonStatus === 'leaving');
+  return (
+    <ScrollView ref={listRef} contentContainerStyle={{padding: 16, paddingBottom: 20 + CHAT_FAB_CLEARANCE}}>
+      <DriverGridSection
+        title={`${confirmed.length} CONFIRMED FOR ${nextSeason}`}
+        drivers={confirmed}
+        isFavourite={isFavourite}
+        navigation={navigation}
+        emptyText={`No ${nextSeason} seats announced yet.`}
+      />
+      <View style={{marginTop: 24}}>
+        <DriverGridSection
+          title={`${unconfirmed.length} UNCONFIRMED FOR ${nextSeason}`}
+          drivers={unconfirmed}
+          isFavourite={isFavourite}
+          navigation={navigation}
+          hideWhenEmpty
+        />
+      </View>
+      {leaving.length > 0 && (
+        <View style={{marginTop: 24}}>
+          <DriverGridSection
+            title={`NOT RETURNING IN ${nextSeason}`}
+            drivers={leaving}
+            isFavourite={isFavourite}
+            navigation={navigation}
+          />
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+const DriversGrid = React.memo(function DriversGrid({drivers, nextSeason, listRef, navigation}) {
+  if (nextSeason) {
+    return <OffseasonDriversGrid drivers={drivers} nextSeason={nextSeason} listRef={listRef} navigation={navigation} />;
+  }
+  return <InSeasonDriversGrid drivers={drivers} listRef={listRef} navigation={navigation} />;
+});
+
+function InSeasonDriversGrid({drivers, listRef, navigation}) {
   const {isFavourite} = useFavouriteDriver();
   // currentlyRacing !== false (not simply "=== true"): absent/undefined must
   // default to "currently racing" so data that hasn't been through parseGrid()
@@ -198,7 +251,7 @@ const DriversGrid = React.memo(function DriversGrid({drivers, listRef, navigatio
       )}
     </ScrollView>
   );
-});
+}
 
 export default function DriversScreen({navigation}) {
   const [grid, setGrid] = useState(null);
@@ -275,7 +328,7 @@ export default function DriversScreen({navigation}) {
         tabRowStyle={{backgroundColor: Colors.background}}
         onTabChange={(i) => Analytics.gridTabSwitched(TABS[i].toLowerCase())}
         pages={[
-          <DriversGrid drivers={drivers} listRef={driversListRef} navigation={navigation} />,
+          <DriversGrid drivers={drivers} nextSeason={grid?.nextSeason || null} listRef={driversListRef} navigation={navigation} />,
           <ScrollView
             ref={teamsListRef}
             contentContainerStyle={{padding: 16, paddingBottom: 20 + CHAT_FAB_CLEARANCE, gap: 10}}>
@@ -300,6 +353,7 @@ const styles = StyleSheet.create({
   tabText: {color: Colors.textSecondary, fontSize: 12, fontWeight: '800', letterSpacing: 1},
   tabTextActive: {color: Colors.yellow},
   countLabel: {color: Colors.textSecondary, fontSize: 11, fontWeight: '800', letterSpacing: 2, marginBottom: 8},
+  emptyText: {color: Colors.textSecondary, fontSize: 13, marginBottom: 8},
   driversGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
   driverGridItem: {width: (SCREEN_WIDTH - 32 - 10) / 2},
   driverCard: {borderRadius: 12, overflow: 'hidden', backgroundColor: Colors.card, borderWidth: 1, borderColor: 'transparent'},

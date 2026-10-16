@@ -197,6 +197,65 @@ describe('DriversScreen', () => {
     });
   });
 
+  describe('offseason confirmed/unconfirmed grid (nextSeason set)', () => {
+    // After the season finale, drivers.json gets nextSeason (e.g. 2027) and
+    // the grid splits by who has announced a seat for next year instead.
+    const offseasonGrid = {
+      ...MOCK_GRID,
+      nextSeason: 2027,
+      drivers: [
+        {...MOCK_DRIVERS_RAW[0], nextSeasonStatus: 'confirmed'},
+        ...MOCK_DRIVERS_RAW.slice(1).map(d => ({...d, nextSeasonStatus: 'unconfirmed'})),
+        {name: 'Max Buxton', number: 21, team: 'Speedworks Corolla Racing', imageUrl: null, cardBgUrl: null, currentlyRacing: false, nextSeasonStatus: 'unconfirmed'},
+        {name: 'Tom Chilton', number: 3, team: 'Team VERTU', imageUrl: null, cardBgUrl: null, nextSeasonStatus: 'leaving'},
+        {name: 'Senna Proctor', number: 18, team: 'NAPA Racing UK', imageUrl: null, cardBgUrl: null, reserveOnly: true, nextSeasonStatus: 'unconfirmed'},
+      ],
+    };
+
+    async function renderOffseason(grid = offseasonGrid) {
+      parseGrid.mockReturnValue(grid);
+      const utils = renderWithProviders(<DriversScreen navigation={nav} />);
+      await utils.findAllByText(/CONFIRMED FOR 2027$/);
+      return utils;
+    }
+
+    it('shows confirmed and unconfirmed counts for next season', async () => {
+      const {getByText} = await renderOffseason();
+      expect(getByText('1 CONFIRMED FOR 2027')).toBeTruthy();
+      // rest of the mock grid + Buxton (lost his seat mid-season but could still sign)
+      expect(getByText(`${MOCK_DRIVERS_RAW.length} UNCONFIRMED FOR 2027`)).toBeTruthy();
+    });
+
+    it('puts retiring drivers in their own NOT RETURNING section', async () => {
+      const {getByText, getByLabelText} = await renderOffseason();
+      expect(getByText('NOT RETURNING IN 2027')).toBeTruthy();
+      expect(getByLabelText('Tom Chilton, Team VERTU, number 3')).toBeTruthy();
+    });
+
+    it('drops the in-season "not currently racing" section', async () => {
+      const {queryByText} = await renderOffseason();
+      expect(queryByText('NOT CURRENTLY RACING · RACED IN 2026')).toBeNull();
+    });
+
+    it('still hides reserve-only stand-ins', async () => {
+      const {queryByLabelText} = await renderOffseason();
+      expect(queryByLabelText('Senna Proctor, NAPA Racing UK, number 18')).toBeNull();
+    });
+
+    it('shows an empty-state line when nobody is confirmed yet', async () => {
+      const grid = {...offseasonGrid, drivers: offseasonGrid.drivers.map(d => ({...d, nextSeasonStatus: d.nextSeasonStatus === 'confirmed' ? 'unconfirmed' : d.nextSeasonStatus}))};
+      const {getByText} = await renderOffseason(grid);
+      expect(getByText('0 CONFIRMED FOR 2027')).toBeTruthy();
+      expect(getByText('No 2027 seats announced yet.')).toBeTruthy();
+    });
+
+    it('omits NOT RETURNING when nobody is leaving', async () => {
+      const grid = {...offseasonGrid, drivers: offseasonGrid.drivers.filter(d => d.nextSeasonStatus !== 'leaving')};
+      const {queryByText} = await renderOffseason(grid);
+      expect(queryByText('NOT RETURNING IN 2027')).toBeNull();
+    });
+  });
+
   describe('reserve-only driver', () => {
     // A one-off reserve/stand-in appearance (e.g. Senna Proctor covering Sam
     // Osborne's seat for a single round) never held a full-season grid spot,

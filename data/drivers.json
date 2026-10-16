@@ -1,5 +1,6 @@
 {
   "season": 2026,
+  "nextSeason": 2027,
   "drivers": [
     {
       "number": 2,
@@ -34,6 +35,7 @@
     {
       "number": 3,
       "name": "Tom Chilton",
+      "nextSeasonStatus": "leaving",
       "team": "Team VERTU",
       "car": "Hyundai i30N",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/chilton.webp",
@@ -1957,6 +1959,7 @@
     {
       "number": 77,
       "name": "Sam Osborne",
+      "nextSeasonStatus": "leaving",
       "team": "NAPA Racing UK",
       "car": "Ford Focus Titanium",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/osborne.webp",
@@ -2318,6 +2321,7 @@
     {
       "number": 116,
       "name": "Ashley Sutton",
+      "nextSeasonStatus": "confirmed",
       "team": "NAPA Racing UK",
       "car": "Ford Focus Titanium",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/sutton.webp",
