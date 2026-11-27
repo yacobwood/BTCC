@@ -412,6 +412,48 @@ describe('parseGrid', () => {
       .toEqual(['confirmed', 'leaving', 'unconfirmed', 'unconfirmed']);
   });
 
+  test('nextSeasonSignings parse as confirmed signings with their team card background', () => {
+    const json = {
+      drivers: [],
+      teams: [{name: 'Team VERTU', cardBgUrl: 'https://x/vertu.webp'}],
+      nextSeasonSignings: [
+        {name: 'Noah Young', number: 95, team: 'Team VERTU', car: 'Hyundai i30N'},
+        {name: 'Tom Ovenden', team: 'Team VERTU'},
+        {name: 'No Team'},
+        {team: 'Team VERTU'},
+      ],
+    };
+    const {nextSeasonSignings} = parseGrid(json);
+    expect(nextSeasonSignings).toHaveLength(2);
+    expect(nextSeasonSignings[0]).toMatchObject({
+      name: 'Noah Young', number: 95, team: 'Team VERTU', car: 'Hyundai i30N',
+      cardBgUrl: 'https://x/vertu.webp', nextSeasonStatus: 'confirmed', signing: true,
+    });
+    expect(nextSeasonSignings[1].number).toBeNull();
+  });
+
+  test('nextSeasonSignings is an empty list when absent', () => {
+    expect(parseGrid({drivers: [], teams: []}).nextSeasonSignings).toEqual([]);
+  });
+
+  test('a signing with a full roster entry shows once, as the roster driver marked confirmed', () => {
+    const json = {
+      drivers: [
+        {number: 95, name: 'Noah Young', team: 'Team VERTU'},
+        // a scrape_driver_roster.py stub with no team yet is not a roster entry
+        {number: 0, name: 'Tom Ovenden', team: ''},
+      ],
+      teams: [{name: 'Team VERTU'}],
+      nextSeasonSignings: [
+        {name: 'Noah Young', number: 95, team: 'Team VERTU'},
+        {name: 'Tom Ovenden', team: 'Team VERTU'},
+      ],
+    };
+    const grid = parseGrid(json);
+    expect(grid.drivers.map(d => [d.name, d.nextSeasonStatus])).toEqual([['Noah Young', 'confirmed']]);
+    expect(grid.nextSeasonSignings.map(s => s.name)).toEqual(['Tom Ovenden']);
+  });
+
   test('parses drivers and teams', () => {
     const json = {
       drivers: [

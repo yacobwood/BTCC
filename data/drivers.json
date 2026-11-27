@@ -1,6 +1,19 @@
 {
   "season": 2026,
   "nextSeason": 2027,
+  "nextSeasonSignings": [
+    {
+      "name": "Noah Young",
+      "number": 95,
+      "team": "Team VERTU",
+      "car": "Hyundai i30N"
+    },
+    {
+      "name": "Tom Ovenden",
+      "team": "Team VERTU",
+      "car": "Hyundai i30N"
+    }
+  ],
   "drivers": [
     {
       "number": 2,
@@ -790,6 +803,7 @@
     {
       "number": 27,
       "name": "Dan Cammish",
+      "nextSeasonStatus": "confirmed",
       "team": "NAPA Racing UK",
       "car": "Ford Focus Titanium",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/cammish.webp",
@@ -2062,6 +2076,7 @@
     {
       "number": 80,
       "name": "Tom Ingram",
+      "nextSeasonStatus": "confirmed",
       "team": "Team VERTU",
       "car": "Hyundai i30N",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/ingram.webp",

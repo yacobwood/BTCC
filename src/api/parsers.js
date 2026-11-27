@@ -253,6 +253,14 @@ export function attachTeamDisplayFields(driver, rawTeams) {
 // Parse drivers JSON
 export function parseGrid(json) {
   const rawTeams = json.teams || [];
+  // Next-season signings with no current-season roster entry (rookies such
+  // as Noah Young for 2027). Kept out of json.drivers on purpose: that array
+  // is the current roster that standings/results/history cross-check
+  // against, and a rookie has no results to match. Entries need a name and a
+  // team to show.
+  const rawSignings = (Array.isArray(json.nextSeasonSignings) ? json.nextSeasonSignings : [])
+    .filter(s => s && s.name && s.team && s.team.trim());
+  const signingNames = new Set(rawSignings.map(s => s.name));
   const drivers = (json.drivers || [])
     .filter(d => d.team && d.team.trim())
     .map(d => attachTeamDisplayFields({
@@ -286,7 +294,9 @@ export function parseGrid(json) {
       // announced), 'leaving' (retired/announced exit) or 'unconfirmed' (the
       // default - nothing announced yet either way). Anything unrecognised
       // falls back to 'unconfirmed' so a typo never claims a seat is signed.
-      nextSeasonStatus: ['confirmed', 'leaving'].includes(d.nextSeasonStatus) ? d.nextSeasonStatus : 'unconfirmed',
+      // A driver also listed in nextSeasonSignings is confirmed by definition.
+      nextSeasonStatus: signingNames.has(d.name) ? 'confirmed'
+        : ['confirmed', 'leaving'].includes(d.nextSeasonStatus) ? d.nextSeasonStatus : 'unconfirmed',
       history: parseDriverHistory(d.history),
     }, rawTeams));
   const teams = (json.teams || []).map(t => ({
@@ -330,7 +340,28 @@ export function parseGrid(json) {
   // (DriversScreen then splits the grid into confirmed/unconfirmed). Absent
   // or invalid means the normal in-season grid.
   const nextSeason = Number.isInteger(json.nextSeason) ? json.nextSeason : null;
-  return {drivers, teams, nextSeason};
+  // A signing that also has a full roster entry (scrape_driver_roster.py
+  // auto-adds new btcc.net drivers, and someone may later fill in their team)
+  // shows once, as that richer roster entry marked confirmed above, never
+  // twice. number is null until the team announces one.
+  const rosterNames = new Set(drivers.map(d => d.name));
+  const nextSeasonSignings = rawSignings
+    .filter(s => !rosterNames.has(s.name))
+    .map(s => attachTeamDisplayFields({
+      number: Number.isInteger(s.number) ? s.number : null,
+      name: s.name,
+      team: s.team,
+      car: s.car || '',
+      imageUrl: s.imageUrl || '',
+      cardBgUrl: '',
+      carImageUrl: '',
+      numberImageUrl: s.numberImageUrl || '',
+      nextSeasonStatus: 'confirmed',
+      // No profile page yet (no history, bio or photo), so DriversScreen
+      // renders the card without a tap target.
+      signing: true,
+    }, rawTeams));
+  return {drivers, teams, nextSeason, nextSeasonSignings};
 }
 
 // Parse standings JSON

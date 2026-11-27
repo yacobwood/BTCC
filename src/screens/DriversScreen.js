@@ -100,8 +100,11 @@ function DriverCardInner({item, onPress, fav}) {
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       onPress={onPress}
-      accessibilityLabel={`${item.name}, ${item.team}, number ${item.number}`}
-      accessibilityRole="button">
+      // A next-season signing has no profile page yet, so no tap target
+      // (disabled also stops the press scrim from flashing).
+      disabled={!onPress}
+      accessibilityLabel={item.number ? `${item.name}, ${item.team}, number ${item.number}` : `${item.name}, ${item.team}`}
+      accessibilityRole={onPress ? 'button' : undefined}>
       <View style={styles.driverImageArea}>
         {item.cardBgUrl ? (
           <CachedImage
@@ -116,9 +119,9 @@ function DriverCardInner({item, onPress, fav}) {
         )}
         {item.numberImageUrl ? (
           <NumberBadge uri={item.numberImageUrl} />
-        ) : (
+        ) : item.number ? (
           <Text style={[styles.driverNumberBg, item.lightCardBg && {color: '#000'}]}>{item.number}</Text>
-        )}
+        ) : null}
         {bundled ? (
           <Image source={bundled} style={styles.driverPhoto} resizeMode="contain" fadeDuration={150} />
         ) : item.imageUrl ? (
@@ -153,11 +156,12 @@ function DriverGridSection({title, drivers, isFavourite, navigation, hideWhenEmp
       {!drivers.length && emptyText ? <Text style={styles.emptyText}>{emptyText}</Text> : null}
       <View style={styles.driversGrid}>
         {drivers.map(item => (
-          <View key={String(item.number)} style={styles.driverGridItem}>
+          // Name in the key too: a signing's number can be unannounced (null).
+          <View key={`${item.number}-${item.name}`} style={styles.driverGridItem}>
             <DriverCard
               item={item}
               fav={isFavourite(item.name)}
-              onPress={() => { Analytics.driverClicked(item.name); navigation.navigate('DriverDetail', {driver: item}); }}
+              onPress={item.signing ? undefined : () => { Analytics.driverClicked(item.name); navigation.navigate('DriverDetail', {driver: item}); }}
             />
           </View>
         ))}
@@ -167,18 +171,21 @@ function DriverGridSection({title, drivers, isFavourite, navigation, hideWhenEmp
 }
 
 // Offseason layout, used once drivers.json sets nextSeason (e.g. 2027 after
-// the 2026 finale). Every 2026 race driver lands in exactly one section by
-// their nextSeasonStatus - including anyone who'd already lost their seat
-// mid-season, since they could still sign for next year. reserveOnly
+// the 2026 finale). Two sections: CONFIRMED FOR <next> (2026 drivers with a
+// confirmed status plus rookie signings, grouped by team) and <current>
+// DRIVERS (every other 2026 race driver - unconfirmed or leaving alike,
+// including anyone who'd already lost their seat mid-season). reserveOnly
 // stand-ins stay hidden as in-season. Confirmed is always shown, even when
 // empty, so the screen reads as "nobody announced yet" rather than a grid
 // where the confirmed list has silently vanished.
-function OffseasonDriversGrid({drivers, nextSeason, listRef, navigation}) {
+function OffseasonDriversGrid({drivers, signings, nextSeason, listRef, navigation}) {
   const {isFavourite} = useFavouriteDriver();
   const pool = drivers.filter(d => !d.reserveOnly);
-  const confirmed = pool.filter(d => d.nextSeasonStatus === 'confirmed');
-  const unconfirmed = pool.filter(d => d.nextSeasonStatus !== 'confirmed' && d.nextSeasonStatus !== 'leaving');
-  const leaving = pool.filter(d => d.nextSeasonStatus === 'leaving');
+  // Array.prototype.sort is stable, so within a team returning drivers stay
+  // ahead of rookies and each keeps its drivers.json order.
+  const confirmed = [...pool.filter(d => d.nextSeasonStatus === 'confirmed'), ...signings]
+    .sort((a, b) => a.team.localeCompare(b.team));
+  const currentSeason = pool.filter(d => d.nextSeasonStatus !== 'confirmed');
   return (
     <ScrollView ref={listRef} contentContainerStyle={{padding: 16, paddingBottom: 20 + CHAT_FAB_CLEARANCE}}>
       <DriverGridSection
@@ -190,30 +197,24 @@ function OffseasonDriversGrid({drivers, nextSeason, listRef, navigation}) {
       />
       <View style={{marginTop: 24}}>
         <DriverGridSection
-          title={`${unconfirmed.length} UNCONFIRMED FOR ${nextSeason}`}
-          drivers={unconfirmed}
+          title={`${nextSeason - 1} DRIVERS`}
+          drivers={currentSeason}
           isFavourite={isFavourite}
           navigation={navigation}
           hideWhenEmpty
         />
       </View>
-      {leaving.length > 0 && (
-        <View style={{marginTop: 24}}>
-          <DriverGridSection
-            title={`NOT RETURNING IN ${nextSeason}`}
-            drivers={leaving}
-            isFavourite={isFavourite}
-            navigation={navigation}
-          />
-        </View>
-      )}
     </ScrollView>
   );
 }
 
-const DriversGrid = React.memo(function DriversGrid({drivers, nextSeason, listRef, navigation}) {
+// Module-level so a grid without signings doesn't hand DriversGrid's memo a
+// fresh [] on every DriversScreen render.
+const NO_SIGNINGS = [];
+
+const DriversGrid = React.memo(function DriversGrid({drivers, signings = NO_SIGNINGS, nextSeason, listRef, navigation}) {
   if (nextSeason) {
-    return <OffseasonDriversGrid drivers={drivers} nextSeason={nextSeason} listRef={listRef} navigation={navigation} />;
+    return <OffseasonDriversGrid drivers={drivers} signings={signings} nextSeason={nextSeason} listRef={listRef} navigation={navigation} />;
   }
   return <InSeasonDriversGrid drivers={drivers} listRef={listRef} navigation={navigation} />;
 });
@@ -328,7 +329,7 @@ export default function DriversScreen({navigation}) {
         tabRowStyle={{backgroundColor: Colors.background}}
         onTabChange={(i) => Analytics.gridTabSwitched(TABS[i].toLowerCase())}
         pages={[
-          <DriversGrid drivers={drivers} nextSeason={grid?.nextSeason || null} listRef={driversListRef} navigation={navigation} />,
+          <DriversGrid drivers={drivers} signings={grid?.nextSeasonSignings || NO_SIGNINGS} nextSeason={grid?.nextSeason || null} listRef={driversListRef} navigation={navigation} />,
           <ScrollView
             ref={teamsListRef}
             contentContainerStyle={{padding: 16, paddingBottom: 20 + CHAT_FAB_CLEARANCE, gap: 10}}>

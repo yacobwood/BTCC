@@ -197,9 +197,10 @@ describe('DriversScreen', () => {
     });
   });
 
-  describe('offseason confirmed/unconfirmed grid (nextSeason set)', () => {
+  describe('offseason confirmed / 2026 drivers grid (nextSeason set)', () => {
     // After the season finale, drivers.json gets nextSeason (e.g. 2027) and
-    // the grid splits by who has announced a seat for next year instead.
+    // the grid splits into who has a confirmed seat for next year (returning
+    // drivers plus rookie signings) and every other 2026 driver.
     const offseasonGrid = {
       ...MOCK_GRID,
       nextSeason: 2027,
@@ -210,6 +211,10 @@ describe('DriversScreen', () => {
         {name: 'Tom Chilton', number: 3, team: 'Team VERTU', imageUrl: null, cardBgUrl: null, nextSeasonStatus: 'leaving'},
         {name: 'Senna Proctor', number: 18, team: 'NAPA Racing UK', imageUrl: null, cardBgUrl: null, reserveOnly: true, nextSeasonStatus: 'unconfirmed'},
       ],
+      nextSeasonSignings: [
+        {name: 'Noah Young', number: 95, team: 'Team VERTU', imageUrl: '', cardBgUrl: '', numberImageUrl: '', nextSeasonStatus: 'confirmed', signing: true},
+        {name: 'Tom Ovenden', number: null, team: 'Team VERTU', imageUrl: '', cardBgUrl: '', numberImageUrl: '', nextSeasonStatus: 'confirmed', signing: true},
+      ],
     };
 
     async function renderOffseason(grid = offseasonGrid) {
@@ -219,17 +224,49 @@ describe('DriversScreen', () => {
       return utils;
     }
 
-    it('shows confirmed and unconfirmed counts for next season', async () => {
-      const {getByText} = await renderOffseason();
-      expect(getByText('1 CONFIRMED FOR 2027')).toBeTruthy();
-      // rest of the mock grid + Buxton (lost his seat mid-season but could still sign)
-      expect(getByText(`${MOCK_DRIVERS_RAW.length} UNCONFIRMED FOR 2027`)).toBeTruthy();
+    it('counts returning drivers and rookie signings as confirmed', async () => {
+      const {getByText, getByLabelText} = await renderOffseason();
+      expect(getByText('3 CONFIRMED FOR 2027')).toBeTruthy();
+      expect(getByLabelText('Noah Young, Team VERTU, number 95')).toBeTruthy();
     });
 
-    it('puts retiring drivers in their own NOT RETURNING section', async () => {
-      const {getByText, getByLabelText} = await renderOffseason();
-      expect(getByText('NOT RETURNING IN 2027')).toBeTruthy();
+    it('puts every other 2026 driver, retirees included, under 2026 DRIVERS', async () => {
+      const {getByText, getByLabelText, queryByText} = await renderOffseason();
+      expect(getByText('2026 DRIVERS')).toBeTruthy();
       expect(getByLabelText('Tom Chilton, Team VERTU, number 3')).toBeTruthy();
+      // lost his seat mid-season but is still a 2026 driver
+      expect(getByLabelText('Max Buxton, Speedworks Corolla Racing, number 21')).toBeTruthy();
+      expect(queryByText(/UNCONFIRMED/)).toBeNull();
+      expect(queryByText(/NOT RETURNING/)).toBeNull();
+    });
+
+    it('groups confirmed drivers by team with returning drivers ahead of rookies', async () => {
+      const grid = {
+        ...offseasonGrid,
+        nextSeasonSignings: [
+          ...offseasonGrid.nextSeasonSignings,
+          {name: 'Ava Rookie', number: 7, team: 'Laser Tools', imageUrl: '', cardBgUrl: '', numberImageUrl: '', nextSeasonStatus: 'confirmed', signing: true},
+        ],
+      };
+      const {getAllByText} = await renderOffseason(grid);
+      const order = getAllByText(/^(Ava ROOKIE|Tom INGRAM|Noah YOUNG|Tom OVENDEN)$/).map(n => n.props.children);
+      expect(order).toEqual(['Ava ROOKIE', 'Tom INGRAM', 'Noah YOUNG', 'Tom OVENDEN']);
+    });
+
+    it('gives rookie signing cards no tap target', async () => {
+      const {getByLabelText} = await renderOffseason();
+      nav.navigate.mockClear();
+      const card = getByLabelText('Noah Young, Team VERTU, number 95');
+      expect(card.props.accessibilityRole).toBeUndefined();
+      await act(async () => { fireEvent.press(card); });
+      expect(nav.navigate).not.toHaveBeenCalled();
+    });
+
+    it('shows an unannounced number as no number at all', async () => {
+      const {getByLabelText, queryByText} = await renderOffseason();
+      expect(getByLabelText('Tom Ovenden, Team VERTU')).toBeTruthy();
+      expect(queryByText('null')).toBeNull();
+      expect(queryByText('0')).toBeNull();
     });
 
     it('drops the in-season "not currently racing" section', async () => {
@@ -242,17 +279,12 @@ describe('DriversScreen', () => {
       expect(queryByLabelText('Senna Proctor, NAPA Racing UK, number 18')).toBeNull();
     });
 
-    it('shows an empty-state line when nobody is confirmed yet', async () => {
-      const grid = {...offseasonGrid, drivers: offseasonGrid.drivers.map(d => ({...d, nextSeasonStatus: d.nextSeasonStatus === 'confirmed' ? 'unconfirmed' : d.nextSeasonStatus}))};
+    it('shows an empty-state line when nobody is confirmed yet (and copes with no signings key)', async () => {
+      const {nextSeasonSignings, ...withoutSignings} = offseasonGrid;
+      const grid = {...withoutSignings, drivers: offseasonGrid.drivers.map(d => ({...d, nextSeasonStatus: d.nextSeasonStatus === 'confirmed' ? 'unconfirmed' : d.nextSeasonStatus}))};
       const {getByText} = await renderOffseason(grid);
       expect(getByText('0 CONFIRMED FOR 2027')).toBeTruthy();
       expect(getByText('No 2027 seats announced yet.')).toBeTruthy();
-    });
-
-    it('omits NOT RETURNING when nobody is leaving', async () => {
-      const grid = {...offseasonGrid, drivers: offseasonGrid.drivers.filter(d => d.nextSeasonStatus !== 'leaving')};
-      const {queryByText} = await renderOffseason(grid);
-      expect(queryByText('NOT RETURNING IN 2027')).toBeNull();
     });
   });
 
