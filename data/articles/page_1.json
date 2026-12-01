@@ -1,5 +1,28 @@
 [
   {
+    "id": "cataclean-racing-to-compete-in-2027-british-touring-car-championship",
+    "slug": "cataclean-racing-to-compete-in-2027-british-touring-car-championship",
+    "link": "https://btcc.net/cataclean-racing-to-compete-in-2027-british-touring-car-championship/",
+    "date": "2026-12-01T00:00:00",
+    "firstSeenAt": "2026-12-01T17:03:53.493065+00:00",
+    "title": {
+      "rendered": "Cataclean Racing to compete in 2027 British Touring Car Championship"
+    },
+    "excerpt": {
+      "rendered": "Cataclean Racing will compete in the 2027 British Touring Car..."
+    },
+    "content": {
+      "rendered": "<p>Cataclean Racing will compete in the 2027 British Touring Car Championship (BTCC), having this week secured two TOCA BTCC Licences.</p><p>Cataclean has been involved in British motorsport for more than a decade, with Cataclean Racing set to field two Mercedes-AMG A35 saloons in the 2027 British Touring Car Championship. Developed and built by total engineering solutions provider RML Group, the cars enjoyed a strong debut campaign in 2026, regularly challenging at the front of the field.</p><p>Official BTCC pre-season activity begins in March with two-day tests at Snetterton (9/10 March) and Croft (18/19 March), before the annual Season Launch at Donington Park on 31 March. The Leicestershire venue will also host the opening rounds of the 2027 campaign on 10/11 April.</p><p>Commenting on the announcement, Paul Reid, Managing Director at Cataclean, said: \u201cWe\u2019re looking forward to racing in the British Touring Car Championship and continuing Cataclean\u2019s long-running involvement in British motorsports. RML Group\u2019s Mercedes-AMG A35 proved to be strong performers and we\u2019re happy to run those cars in 2027. We look forward to taking this next step for Cataclean Racing.\u201d</p><p>Further updates regarding Cataclean Racing will be announced in due course. For more information about Cataclean, one of the leading automotive additives in the United Kingdom and North America, please visit <a href=\"https://cataclean.com\" target=\"_blank\" rel=\"noopener noreferrer\" data-inline-content-type=\"link\">cataclean.com</a>.</p>"
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/d42117a0-654a-4a88-88ca-f31d4b4a85dc.jpg"
+        }
+      ]
+    }
+  },
+  {
     "id": "2027-btcc-tbl-holders-confirmed",
     "slug": "2027-btcc-tbl-holders-confirmed",
     "link": "https://btcc.net/2027-btcc-tbl-holders-confirmed/",
@@ -432,29 +455,6 @@
       "wp:featuredmedia": [
         {
           "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/349ad36e-9ff5-48b5-9239-290c6abdfb7f.jpg"
-        }
-      ]
-    }
-  },
-  {
-    "id": "sutton-stars-as-mn-s-racer-s-racer-of-the-year",
-    "slug": "sutton-stars-as-mn-s-racer-s-racer-of-the-year",
-    "link": "https://btcc.net/sutton-stars-as-mn-s-racer-s-racer-of-the-year/",
-    "date": "2026-11-05T00:00:00",
-    "firstSeenAt": "2026-11-05T17:04:17.338041+00:00",
-    "title": {
-      "rendered": "Sutton stars as MN\u2019s \u2018Racer\u2019s Racer of the Year\u2019"
-    },
-    "excerpt": {
-      "rendered": "Motorsport News has conducted an exclusive poll of the top..."
-    },
-    "content": {
-      "rendered": "<p>Motorsport News has conducted an exclusive poll of the top ten finishers in the 2026 British Touring Car Championship to unearth the \u2018Racer\u2019s Racer of the Year\u2019.</p><p>Unsurprisingly, record-breaking champion Ash Sutton topped the rankings from his peers in his NAPA UK Ford Focus Titanium, whilst the likes of Team VERTU\u2019s Tom Ingram and CPRL\u2019s Mercedes racer Adam Morgan also finished highly.</p><p>Others to feature in the top ten include Team VERTU Hyundai racer Nic Hamilton and Jack Sears Trophy winner Dexter Patterson in his Power Maxed Racing Audi A3, but to see the full rundown you\u2019ll have to purchase this week\u2019s Motorsport News.</p><p><strong><em>Matt James, Motorsport News editor and BTCC reporter, said:</em></strong> \u201cThis is me dipping my responsibility to rate the drivers in print, but who better to ask than those strapped into the cockpit themselves? It is a really strong insight into the drivers who earn respect from their on-track rivals.</p><p>\u201cConducting this poll gives readers an insight into who the men on the grid think are those performing excellently. And the drivers themselves don\u2019t generally tend to get things wrong.\u201d</p>"
-    },
-    "_embedded": {
-      "wp:featuredmedia": [
-        {
-          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/eb4696a0-981d-4ea4-a079-50a69535bfa3.jpg"
         }
       ]
     }
