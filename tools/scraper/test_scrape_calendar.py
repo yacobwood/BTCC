@@ -16,7 +16,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import scrape_calendar as scrape_calendar_module
-from scrape_calendar import merge_into_calendar, parse_date_range, scrape_calendar
+from scrape_calendar import (
+    detect_season_year,
+    merge_into_calendar,
+    parse_date_range,
+    scrape_calendar,
+    with_year,
+)
 
 
 class TestParseDateRange(unittest.TestCase):
@@ -204,6 +210,85 @@ class TestMergeIntoCalendarCountMismatch(unittest.TestCase):
         merge_into_calendar(schedule, dry_run=False)
         written = json.loads(self._calendar_path.read_text())
         self.assertEqual(written["rounds"][1]["endDate"], "2026-05-11")
+
+
+# The real published calendars as (venue, start, end) - btcc.net shows only
+# the day and month, so a scrape can't read the year off the page.
+REAL_2026 = [
+    ("Donington Park", "04-18", "04-19"), ("Brands Hatch Indy", "05-09", "05-10"),
+    ("Snetterton", "05-23", "05-24"), ("Oulton Park", "06-06", "06-07"),
+    ("Thruxton", "07-25", "07-26"), ("Knockhill", "08-08", "08-09"),
+    ("Donington Park GP", "08-22", "08-23"), ("Croft", "09-05", "09-06"),
+    ("Silverstone", "09-26", "09-27"), ("Brands Hatch GP", "10-10", "10-11"),
+]
+REAL_2027 = [
+    ("Donington Park", "04-10", "04-11"), ("Brands Hatch Indy", "05-08", "05-09"),
+    ("Snetterton", "05-29", "05-30"), ("Oulton Park", "06-12", "06-13"),
+    ("Thruxton", "07-24", "07-25"), ("Knockhill", "08-07", "08-08"),
+    ("Croft", "08-14", "08-15"), ("Donington Park GP", "09-11", "09-12"),
+    ("Silverstone", "09-25", "09-26"), ("Brands Hatch GP", "10-09", "10-10"),
+]
+
+
+def stamped(rows, year):
+    return [
+        {"round": i, "venue": v, "startDate": f"{year}-{s}", "endDate": f"{year}-{e}"}
+        for i, (v, s, e) in enumerate(rows, start=1)
+    ]
+
+
+class TestDetectSeasonYear(unittest.TestCase):
+    """Regression (2026-11-23): btcc.net switched its calendar page to 2027
+    after the 2026 finale and the workflow stamped the clock's year (2026)
+    onto those yearless dates, overwriting every 2026 date and the round 7/8
+    venues in calendar.json. The season is now read off the dates: every
+    BTCC weekend ends on a Sunday and a day-month's weekday shifts each year."""
+
+    def test_2027_page_scraped_in_2026_is_detected_as_2027(self):
+        # Exactly what the bad run produced: 2027 day-months stamped 2026.
+        self.assertEqual(detect_season_year(stamped(REAL_2027, 2026), [2026, 2027]), 2027)
+
+    def test_2026_page_is_detected_as_2026(self):
+        self.assertEqual(detect_season_year(stamped(REAL_2026, 2026), [2026, 2027]), 2026)
+
+    def test_provisional_year_does_not_matter(self):
+        self.assertEqual(detect_season_year(stamped(REAL_2026, 2027), [2026, 2027]), 2026)
+
+    def test_returns_none_when_no_candidate_puts_end_dates_on_sundays(self):
+        # 2026's real dates offered only 2027 as a candidate: all Mondays.
+        self.assertIsNone(detect_season_year(stamped(REAL_2026, 2026), [2027]))
+
+    def test_with_year_restamps_every_date(self):
+        restamped = with_year(stamped(REAL_2027, 2026), 2027)
+        self.assertEqual(restamped[0]["startDate"], "2027-04-10")
+        self.assertEqual(restamped[-1]["endDate"], "2027-10-10")
+        self.assertEqual(restamped[6]["venue"], "Croft")
+
+
+class TestMergeIntoCalendarTargetPath(unittest.TestCase):
+    """Next season's dates go to calendar{YEAR}.json, never calendar.json."""
+
+    def setUp(self):
+        self._orig_calendar_json = scrape_calendar_module.CALENDAR_JSON
+        self._tmpdir = tempfile.TemporaryDirectory()
+        tmp = Path(self._tmpdir.name)
+        self._current = tmp / "calendar.json"
+        self._next = tmp / "calendar2027.json"
+        self._current.write_text(json.dumps({"season": 2026, "rounds": stamped(REAL_2026, 2026)}))
+        self._next.write_text(json.dumps({"season": 2027, "rounds": stamped(REAL_2027, 2027)}))
+        scrape_calendar_module.CALENDAR_JSON = self._current
+
+    def tearDown(self):
+        scrape_calendar_module.CALENDAR_JSON = self._orig_calendar_json
+        self._tmpdir.cleanup()
+
+    def test_writes_only_the_given_path(self):
+        before_current = self._current.read_text()
+        schedule = stamped(REAL_2027, 2027)
+        schedule[0]["endDate"] = "2027-04-12"  # a change to prove the write landed
+        merge_into_calendar(schedule, dry_run=False, path=self._next)
+        self.assertEqual(self._current.read_text(), before_current)
+        self.assertEqual(json.loads(self._next.read_text())["rounds"][0]["endDate"], "2027-04-12")
 
 
 if __name__ == "__main__":

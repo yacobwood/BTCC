@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """
 BTCC Calendar Scraper — race schedule from btcc.net/calendar/.
-Parses round order, venue names, and date ranges, then merges them into
-data/calendar.json (updating only dates and venues; keeps track guides, images, etc.).
+Parses round order, venue names, and date ranges, then merges them into the
+calendar file for whichever season the page is showing (updating only dates and
+venues; keeps track guides, images, etc.): data/calendar.json for its own
+`season`, or data/calendar{YEAR}.json for the next one.
+
+btcc.net shows dates as "10 Apr" with no year and switches to next season's
+calendar soon after a finale. Stamping the clock's year onto those dates is how
+the 2027 calendar ended up in the 2026 calendar.json on 2026-11-23 (every date
+and the round 7/8 venues overwritten). The year is now detected from the dates
+themselves - see detect_season_year().
 
 Usage:
     python scrape_calendar.py [--season YEAR] [--dry-run]
@@ -15,6 +23,7 @@ import importlib.util
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from scrapfly_fallback import fetch_via_scrapfly
@@ -107,17 +116,47 @@ def scrape_calendar(year: int) -> list[dict] | None:
     return events
 
 
-def merge_into_calendar(schedule: list[dict], dry_run: bool) -> None:
-    """Update data/calendar.json rounds with schedule (dates + venue)."""
-    if not CALENDAR_JSON.exists():
-        print(f"{CALENDAR_JSON} not found — write schedule only to {SCHEDULE_JSON}", file=sys.stderr)
+def with_year(schedule: list[dict], year: int) -> list[dict]:
+    """Returns schedule with every date re-stamped to year."""
+    return [
+        {**s, "startDate": f"{year}{s['startDate'][4:]}", "endDate": f"{year}{s['endDate'][4:]}"}
+        for s in schedule
+    ]
+
+
+def sunday_share(schedule: list[dict], year: int) -> float:
+    """Fraction of rounds whose end day-month falls on a Sunday in year."""
+    ends = [date(year, int(s["endDate"][5:7]), int(s["endDate"][8:10])) for s in schedule]
+    return sum(d.weekday() == 6 for d in ends) / len(ends)
+
+
+def detect_season_year(schedule: list[dict], candidates: list[int]) -> int | None:
+    """Which candidate year the scraped (yearless) dates belong to.
+
+    Every BTCC race weekend is Saturday-Sunday, so each round ends on a
+    Sunday, and the same day-month lands on a different weekday from one
+    year to the next (2027's "11 Apr" is a Sunday, 2026's a Saturday). The
+    candidate that puts the end dates on Sundays is the season the page is
+    showing. Allows one odd round in five; None when no candidate fits, so
+    the run fails loudly for a human look instead of guessing.
+    """
+    best = max(candidates, key=lambda y: sunday_share(schedule, y))
+    return best if sunday_share(schedule, best) >= 0.8 else None
+
+
+def merge_into_calendar(schedule: list[dict], dry_run: bool, path: Path | None = None) -> None:
+    """Update a calendar file's rounds with schedule (dates + venue).
+    path defaults to data/calendar.json (the current season)."""
+    path = path or CALENDAR_JSON
+    if not path.exists():
+        print(f"{path} not found — write schedule only to {SCHEDULE_JSON}", file=sys.stderr)
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         with open(SCHEDULE_JSON, "w") as f:
             json.dump({"season": schedule[0]["startDate"][:4], "rounds": schedule}, f, indent=2)
         print(f"Wrote {SCHEDULE_JSON}")
         return
 
-    with open(CALENDAR_JSON) as f:
+    with open(path) as f:
         data = json.load(f)
 
     rounds = data.get("rounds", [])
@@ -158,16 +197,26 @@ def merge_into_calendar(schedule: list[dict], dry_run: bool) -> None:
         print("Dry run — no file written.")
         return
 
-    with open(CALENDAR_JSON, "w") as f:
+    with open(path, "w") as f:
         json.dump(data, f, indent=2)
-    print(f"\nUpdated {min(len(schedule), len(rounds))} rounds in {CALENDAR_JSON}")
+    print(f"\nUpdated {min(len(schedule), len(rounds))} rounds in {path}")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Scrape BTCC calendar and merge into data/calendar.json")
-    ap.add_argument("--season", type=int, default=2026, help="Season year (default 2026)")
+    ap = argparse.ArgumentParser(description="Scrape the BTCC calendar into the calendar file for the season it shows")
+    ap.add_argument(
+        "--season", type=int, default=None,
+        help="An extra candidate season. The season is always detected from the dates, "
+             "out of calendar.json's season, the next one and this (the admin panel always sends one)",
+    )
     ap.add_argument("--dry-run", action="store_true", help="Print updates only, do not write")
     args = ap.parse_args()
+
+    with open(CALENDAR_JSON) as f:
+        current_season = int(json.load(f)["season"])
+    candidates = [current_season, current_season + 1]
+    if args.season and args.season not in candidates:
+        candidates.append(args.season)
 
     _spec = importlib.util.spec_from_file_location(
         "scrape_full_timetable",
@@ -176,27 +225,50 @@ def main():
     _ft = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_ft)
 
-    schedule = scrape_calendar(args.season)
+    # Dates are stamped with a provisional year here, then corrected below
+    # once the real season is known (round order is the same either way).
+    schedule = scrape_calendar(candidates[0])
     if schedule is None:
         sys.exit(1)
     if not schedule:
         print("ERROR: no calendar events parsed - page structure may have changed", file=sys.stderr)
         sys.exit(1)
 
-    print(f"\nScraped {len(schedule)} rounds for {args.season}")
+    season = detect_season_year(schedule, candidates)
+    if season is None:
+        print(
+            f"ERROR: the scraped end dates don't fall on Sundays in any of {candidates} - "
+            "can't tell which season btcc.net is showing. Investigate before re-running.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    schedule = with_year(schedule, season)
+    target = CALENDAR_JSON if season == current_season else DATA_DIR / f"calendar{season}.json"
+    if not target.exists():
+        print(f"ERROR: btcc.net shows the {season} calendar but {target} doesn't exist - create it first.", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"\nScraped {len(schedule)} rounds for {season} -> {target.name}")
     for s in schedule:
         print(f"  {s['round']}. {s['venue']}  {s['startDate']} – {s['endDate']}")
 
-    print("\nScraping full weekend timetables …")
-    for s in schedule:
-        slug = _ft.VENUE_SLUG.get(s["venue"])
-        if not slug:
-            continue
-        entries = _ft.scrape_circuit_timetable(slug, referer=CALENDAR_URL)
-        if entries:
-            s["fullTimetable"] = entries
+    # Circuit pages carry no year either, and they can still show last
+    # season's timetable after the calendar page has moved on (2027 also
+    # changes the weekend format), so timetables are only merged for the
+    # current season's calendar.json.
+    if target == CALENDAR_JSON:
+        print("\nScraping full weekend timetables …")
+        for s in schedule:
+            slug = _ft.VENUE_SLUG.get(s["venue"])
+            if not slug:
+                continue
+            entries = _ft.scrape_circuit_timetable(slug, referer=CALENDAR_URL)
+            if entries:
+                s["fullTimetable"] = entries
+    else:
+        print(f"\nSkipping weekend timetables for next season's {target.name}.")
 
-    merge_into_calendar(schedule, args.dry_run)
+    merge_into_calendar(schedule, args.dry_run, target)
 
 
 if __name__ == "__main__":

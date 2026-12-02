@@ -24,9 +24,9 @@ on:
   workflow_dispatch:
     inputs:
       season:
-        description: "Season year (e.g. 2026)"
-        type: number
-        default: 2026
+        description: "Extra candidate season (optional - the season is detected from the scraped dates)"
+        type: string
+        default: ""
       is_retry:
         description: "internal - marks this run as an automated retry (do not set manually)"
         type: boolean
@@ -57,10 +57,14 @@ jobs:
         env:
           SCRAPFLY_API_KEY: ${{ secrets.SCRAPFLY_API_KEY }}
         working-directory: tools/scraper
+        # No clock-year default any more: btcc.net's dates carry no year and
+        # the page shows next season soon after a finale, so stamping
+        # $(date +%Y) on them wrote the 2027 calendar into the 2026
+        # calendar.json on 2026-11-23. scrape_calendar.py detects the season
+        # itself and writes calendar.json or calendar{YEAR}.json to match.
         run: |
           SEASON="${{ github.event.inputs.season }}"
-          [ -z "$SEASON" ] && SEASON=$(date +%Y)
-          python3 scrape_calendar.py --season "$SEASON"
+          if [ -n "$SEASON" ]; then python3 scrape_calendar.py --season "$SEASON"; else python3 scrape_calendar.py; fi
 
       - name: Derive session schedule (no network - reuses calendar.json's fullTimetable)
         working-directory: tools/scraper
@@ -74,7 +78,7 @@ jobs:
         uses: ./.github/actions/commit-and-push
         with:
           commit_message: "chore: update calendar and schedule from btcc.net [skip ci]"
-          file_pattern: "data/calendar.json data/schedule.json"
+          file_pattern: "data/calendar.json data/calendar2*.json data/schedule.json"
 
       # Covers a genuine script failure() as well as cancelled(). This only
       # runs weekly, so a failure here would otherwise wait a full week for
@@ -90,7 +94,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           SEASON="${{ github.event.inputs.season }}"
-          [ -z "$SEASON" ] && SEASON=$(date +%Y)
           curl -sf --retry 3 --retry-delay 5 --retry-all-errors -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
