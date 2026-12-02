@@ -81,7 +81,7 @@ open class CountdownWidget : AppWidgetProvider() {
     private suspend fun fetchCal(ctx: Context): Cal? {
         val prefs = ctx.getSharedPreferences("widget_cache", Context.MODE_PRIVATE)
         val body = try {
-            val text = WidgetHttp.fetchText("https://raw.githubusercontent.com/yacobwood/BTCC/main/data/calendar.json")
+            val text = WidgetCalendar.fetchUpcomingCalendarText()
             prefs.edit().putString("calendar_json", text).apply()
             text
         } catch (_: Exception) {

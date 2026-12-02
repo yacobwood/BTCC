@@ -488,6 +488,31 @@ describe('RoundResultsScreen', () => {
       expect(getByText('12')).toBeTruthy();
     });
 
+    it('says the 2026 draw picks 6-12', () => {
+      const {getByText} = renderRound({round: REVERSE_GRID_ROUND, initialRace: 5});
+      expect(getByText(/Draw picks 6–12/)).toBeTruthy();
+    });
+
+    describe('2027 draw range (10th to 16th)', () => {
+      it('says the draw picks 10-16 and starts the stepper at 13', () => {
+        const {getByText} = renderRound({round: REVERSE_GRID_ROUND, initialRace: 5, year: 2027});
+        expect(getByText(/Draw picks 10–16/)).toBeTruthy();
+        expect(getByText('13')).toBeTruthy();
+      });
+
+      it('stepper stops at 16 and at 10', async () => {
+        const {getByText, getByLabelText} = renderRound({round: REVERSE_GRID_ROUND, initialRace: 5, year: 2027});
+        const inc = getByLabelText('Increase reversal count');
+        const dec = getByLabelText('Decrease reversal count');
+        // 13 → 14 → 15 → 16 → (blocked)
+        await act(async () => { fireEvent.press(inc); fireEvent.press(inc); fireEvent.press(inc); fireEvent.press(inc); });
+        expect(getByText('16')).toBeTruthy();
+        // 16 → ... → 10 → (blocked)
+        await act(async () => { for (let i = 0; i < 8; i++) fireEvent.press(dec); });
+        expect(getByText('10')).toBeTruthy();
+      });
+    });
+
     it('shows fallback message when Race 2 also has no results', () => {
       const noR2Round = {
         ...REVERSE_GRID_ROUND,
@@ -497,6 +522,25 @@ describe('RoundResultsScreen', () => {
       };
       const {getByText} = renderRound({round: noR2Round, initialRace: 5});
       expect(getByText('Nothing to see here. Literally.')).toBeTruthy();
+    });
+  });
+
+  // ── Qualifying groups preview (FP done, qualifying not yet run) ──────────────
+
+  describe('qualifying groups preview', () => {
+    const PRE_QUALI_ROUND = {
+      ...MOCK_ROUND,
+      races: MOCK_ROUND.races.map(r => (r.label === 'Qualifying' ? {...r, results: []} : r)),
+    };
+
+    it('splits FP finishers into groups for 2026', () => {
+      const {getByText} = renderRound({round: PRE_QUALI_ROUND, initialRace: 1, year: 2026});
+      expect(getByText('Qualifying Groups')).toBeTruthy();
+    });
+
+    it('is not shown for 2027, which has one all-cars qualifying session', () => {
+      const {queryByText} = renderRound({round: PRE_QUALI_ROUND, initialRace: 1, year: 2027});
+      expect(queryByText('Qualifying Groups')).toBeNull();
     });
   });
 

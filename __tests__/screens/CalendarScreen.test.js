@@ -24,8 +24,19 @@ jest.mock('../../src/utils/broadcaster', () => ({
 jest.mock('../../src/api/parsers', () => ({
   parseCalendar: jest.fn(),
 }));
+// Pin "today" so the default season doesn't depend on when the suite runs.
+jest.mock('../../src/utils/season', () => ({
+  ...jest.requireActual('../../src/utils/season'),
+  todayIso: jest.fn(),
+}));
 
 const {fetchCalendar, fetchLiveStatus} = require('../../src/api/client');
+const {todayIso} = require('../../src/utils/season');
+const BUNDLED_CALENDAR = require('../../data/calendar.json');
+const BUNDLED_SEASON = BUNDLED_CALENDAR.season;
+const BUNDLED_FIRST_START = BUNDLED_CALENDAR.rounds[0].startDate;
+const BUNDLED_LAST_END = BUNDLED_CALENDAR.rounds[BUNDLED_CALENDAR.rounds.length - 1].endDate;
+const dayAfter = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
 const {parseCalendar} = require('../../src/api/parsers');
 const {useBroadcaster} = require('../../src/utils/broadcaster');
 
@@ -45,6 +56,8 @@ const nav = makeNav();
 describe('CalendarScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    // Mid-season by default: the bundled season's opening weekend.
+    todayIso.mockReturnValue(BUNDLED_FIRST_START);
     setupCalendar();
   });
 
@@ -72,11 +85,30 @@ describe('CalendarScreen', () => {
     });
   });
 
-  it('calls fetchCalendar with 2026 on mount', async () => {
+  it('opens on the current season while it is running', async () => {
     renderWithProviders(<CalendarScreen navigation={nav} />);
     await waitFor(() => {
-      expect(fetchCalendar).toHaveBeenCalledWith(2026);
+      expect(fetchCalendar).toHaveBeenCalledWith(BUNDLED_SEASON);
     });
+  });
+
+  it('still opens on the current season on the day of its final round', async () => {
+    todayIso.mockReturnValue(BUNDLED_LAST_END);
+    renderWithProviders(<CalendarScreen navigation={nav} />);
+    await waitFor(() => {
+      expect(fetchCalendar).toHaveBeenCalledWith(BUNDLED_SEASON);
+    });
+  });
+
+  it('opens on next season from the day after the final round, with both pills shown', async () => {
+    todayIso.mockReturnValue(dayAfter(BUNDLED_LAST_END));
+    const {getByLabelText} = renderWithProviders(<CalendarScreen navigation={nav} />);
+    await waitFor(() => {
+      expect(fetchCalendar).toHaveBeenCalledWith(BUNDLED_SEASON + 1);
+    });
+    expect(fetchCalendar).not.toHaveBeenCalledWith(BUNDLED_SEASON);
+    expect(getByLabelText(`${BUNDLED_SEASON} season`)).toBeTruthy();
+    expect(getByLabelText(`${BUNDLED_SEASON + 1} season`)).toBeTruthy();
   });
 
   it('calls parseCalendar with the fetched data', async () => {

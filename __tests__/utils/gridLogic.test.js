@@ -119,6 +119,28 @@ describe('detectReversalCount', () => {
     expect(detectReversalCount(null, [])).toBeNull();
     expect(detectReversalCount(undefined, [])).toBeNull();
   });
+
+  describe('2027 draw range (10th to 16th)', () => {
+    const r2Of16 = Array.from({length: 18}, (_, i) => makeResult(`Driver${i + 1}`, i + 1));
+    const races16 = [makeRace('Race 2', r2Of16)];
+    const gridReversing = n => [
+      ...Array.from({length: n}, (_, i) => n - i),
+      ...Array.from({length: 18 - n}, (_, i) => n + 1 + i),
+    ].map(k => `Driver${k}`);
+
+    it('detects draws of 13 and 16 for 2027', () => {
+      expect(detectReversalCount(races16, gridReversing(13), 2027)).toBe(13);
+      expect(detectReversalCount(races16, gridReversing(16), 2027)).toBe(16);
+    });
+
+    it('a 2027 draw above 12 is not found with the 2026 range', () => {
+      expect(detectReversalCount(races16, gridReversing(14), 2026)).toBeNull();
+    });
+
+    it('a reversal of 6 is outside the 2027 range', () => {
+      expect(detectReversalCount(races16, gridReversing(6), 2027)).toBeNull();
+    });
+  });
 });
 
 // ── buildReverseGrid ──────────────────────────────────────────────────────────

@@ -28,6 +28,7 @@ import {maybeShowShareNudge, markShareNudgeShown} from '../utils/shareNudge';
 import {shareApp, shareContent} from '../utils/appShare';
 import {detectBroadcaster} from '../utils/broadcaster';
 import {ttbPositionMapForRace, isTtbSeasonOpener, getTtbBadge} from '../utils/ttb';
+import {seasonFormat} from '../utils/season';
 import {
   TeamStripe, RankBadge, ValueBar, DriverName, closeness,
   favRowStyle, tableStyles, ColumnHeader,
@@ -55,7 +56,8 @@ function shortLabel(label) {
 }
 
 // Compute the predicted R3 grid per reg 3.4.1.b:
-// - Top `reversalCount` classified R2 finishers are reversed (draw picks 6–12 inclusive)
+// - Top `reversalCount` classified R2 finishers are reversed (the draw's range
+//   is per season, see seasonFormat(): 6-12 up to 2026, 10-16 from 2027)
 // - Remaining classified finishers follow in R2 order
 // - Non-classified (DNFs) start after the last classified, ordered by laps covered (desc)
 export function buildReverseGrid(races, reversalCount) {
@@ -342,13 +344,16 @@ export default function RoundResultsScreen({route, navigation}) {
                   allRounds={allRounds}
                   pointsAdjustments={pointsAdjustments}
                   showTtb={year === CURRENT_SEASON}
+                  year={year}
                 />
               );
             }
             if (isR3) {
-              return <ReverseGridTab key={i} races={races} isFavourite={isFavourite} />;
+              return <ReverseGridTab key={i} races={races} isFavourite={isFavourite} year={year} />;
             }
-            if (isQual) {
+            // Group preview only for seasons that split qualifying into
+            // groups (2026 and earlier); 2027 runs one all-cars session.
+            if (isQual && seasonFormat(year).qualifyingGroups) {
               const fp = races.find(r => r.label === 'Free Practice');
               if (fp?.results?.length) {
                 return <QualGroupsTab key={i} races={races} isFavourite={isFavourite} />;
@@ -876,30 +881,31 @@ function PenaltyField({label, value}) {
   );
 }
 
-const REVERSAL_MIN = 6;
-const REVERSAL_MAX = 12;
-
 const GRID_CARD_HEIGHT = 52;
 const GRID_GAP = 6;
 
-export function detectReversalCount(races, gridDrivers) {
+// Infers the drawn number from how the R3 grid's front matches the R2 order,
+// trying only that season's draw range (a 2027 draw of 13-16 would never be
+// found by the 2026 range of 6-12). No year falls back to the 2026 range.
+export function detectReversalCount(races, gridDrivers, year) {
   const r2 = races?.find(r => r.label === 'Race 2');
   if (!r2?.results?.length) return null;
+  const {reversalMin, reversalMax} = seasonFormat(year);
   const r2Order = [...r2.results].filter(d => d.position > 0).sort((a, b) => a.position - b.position).map(d => d.driver);
-  for (let n = 12; n >= 6; n--) {
+  for (let n = reversalMax; n >= reversalMin; n--) {
     const reversed = r2Order.slice(0, n).reverse();
     if (reversed.length === n && reversed.every((driver, i) => gridDrivers[i] === driver)) return n;
   }
   return null;
 }
 
-function StartingGridTab({race, races, isFavourite, predicted, sourceLabel, venue, roundNumber, allRounds, pointsAdjustments, showTtb}) {
+function StartingGridTab({race, races, isFavourite, predicted, sourceLabel, venue, roundNumber, allRounds, pointsAdjustments, showTtb, year}) {
   const sorted = [...race.grid].sort((a, b) => a.pos - b.pos);
   const isR3 = race.label === 'Race 3';
   // Use explicit draw number if set (covers TSL grid PDF amendments caught after the window);
   // fall back to inferring from grid vs R2 order.
   const reversalCount = isR3
-    ? (race.reverseGridDraw ?? detectReversalCount(races, sorted.map(g => g.driver)))
+    ? (race.reverseGridDraw ?? detectReversalCount(races, sorted.map(g => g.driver), year))
     : null;
   const teamMap = {};
   races.forEach(r => (r.results || []).forEach(d => { if (d.driver && d.team) teamMap[d.driver] = d.team; }));
@@ -1025,8 +1031,9 @@ function GridSlot({item, isFavourite, reversed, team, ttbBadge}) {
   );
 }
 
-function ReverseGridTab({races, isFavourite}) {
-  const [reversalCount, setReversalCount] = useState(8);
+function ReverseGridTab({races, isFavourite, year}) {
+  const {reversalMin: REVERSAL_MIN, reversalMax: REVERSAL_MAX, reversalInitial} = seasonFormat(year);
+  const [reversalCount, setReversalCount] = useState(reversalInitial);
   const grid = buildReverseGrid(races, reversalCount);
 
   if (!grid) {
@@ -1037,7 +1044,7 @@ function ReverseGridTab({races, isFavourite}) {
     <View style={{flex: 1}}>
       <View style={styles.reverseHeader}>
         <Text style={styles.reverseTitle}>Predicted R3 Grid</Text>
-        <Text style={styles.reverseSubtitle}>Draw picks 6–12 at random after R2  -  explore each scenario</Text>
+        <Text style={styles.reverseSubtitle}>Draw picks {REVERSAL_MIN}–{REVERSAL_MAX} at random after R2  -  explore each scenario</Text>
         <View style={styles.reversalToggle}>
           <Text style={styles.reversalLabel}>Reverse top</Text>
           <TouchableOpacity

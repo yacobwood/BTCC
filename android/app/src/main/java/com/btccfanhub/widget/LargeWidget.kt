@@ -247,7 +247,7 @@ class LargeWidget : AppWidgetProvider() {
     private suspend fun fetchCalendar(context: Context): CalInfo? {
         val prefs = context.getSharedPreferences(WidgetPrefs.PREFS_NAME, Context.MODE_PRIVATE)
         val body = try {
-            val text = WidgetHttp.fetchText("https://raw.githubusercontent.com/yacobwood/BTCC/main/data/calendar.json")
+            val text = WidgetCalendar.fetchUpcomingCalendarText()
             prefs.edit().putString("calendar_json", text).apply()
             text
         } catch (_: Exception) {

@@ -19,6 +19,7 @@ import {useLiveUrls, ensureHttps} from '../store/liveUrls';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
 import {useFeatureFlags} from '../store/featureFlags';
 import {useTabPressReset} from '../navigation/useTabPressReset';
+import {defaultCalendarYear, todayIso} from '../utils/season';
 
 const BUNDLED_CALENDAR = require('../../data/calendar.json');
 const CURRENT_SEASON = BUNDLED_CALENDAR.season;
@@ -52,7 +53,9 @@ function firstRaceNumber(round) {
 export default function CalendarScreen({navigation}) {
   const liveUrls = useLiveUrls();
   const {broadcaster_override} = useFeatureFlags();
-  const [selectedYear, setSelectedYear] = useState(CURRENT_SEASON);
+  // Opens on next season once the current one's final round is over (e.g.
+  // 2027 from the day after the 2026 finale). The 2026 pill stays available.
+  const [selectedYear, setSelectedYear] = useState(() => defaultCalendarYear(BUNDLED_CALENDAR, todayIso()));
   const [calendar, setCalendar] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
