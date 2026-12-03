@@ -220,6 +220,17 @@
       "capturedCount": 54,
       "totalCount": 54,
       "complete": true
+    },
+    {
+      "slug": "2026-napa-racing-uk-wrapped",
+      "title": "2026: NAPA Racing UK Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/84be2781-a7fc-4894-9940-ee0c79215e2e/ca0b07eb-be35-4895-9747-60638a0eb7ec/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
     }
   ]
 }
