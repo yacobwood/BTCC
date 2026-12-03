@@ -1,5 +1,28 @@
 [
   {
+    "id": "btcc-wrapped-team-vertu-sets-sights-on-reclaiming-the-crown",
+    "slug": "btcc-wrapped-team-vertu-sets-sights-on-reclaiming-the-crown",
+    "link": "https://btcc.net/btcc-wrapped-team-vertu-sets-sights-on-reclaiming-the-crown/",
+    "date": "2026-12-03T00:00:00",
+    "firstSeenAt": "2026-12-03T13:13:39.782116+00:00",
+    "title": {
+      "rendered": "BTCC WRAPPED: Team VERTU sets sights on reclaiming the crown"
+    },
+    "excerpt": {
+      "rendered": "An upgraded Hyundai, a double champion and two exciting newcomers..."
+    },
+    "content": {
+      "rendered": "<p>An upgraded Hyundai, a double champion and two exciting newcomers will form part of Team VERTU\u2019s challenge for honours in the 2027 Kwik Fit British Touring Car Championship.</p><p>The EXCELR8-run outfit ended 2026 on a high with a double victory for Tom Ingram at Brands Hatch, finishing runner-up in both the Drivers\u2019 and Teams\u2019 Championships.</p><p>Ingram\u2019s pursuit of a third BTCC title will continue with the team having agreed a new deal through to the end of 2029, extending a partnership that has already yielded 29 race victories and two Drivers\u2019 crowns.</p><p>\u201cAsh deserved the championship this season as he\u2019s had a fantastic year, but I don\u2019t plan to let him have it all his own way in 2027,\u201d said Ingram following the season finale.</p><p>There will be two new faces alongside Ingram in the garage, with double MINI CHALLENGE JCW champion Tom Ovenden stepping up to the BTCC and teenage racer Noah Young set to become the youngest driver to undertake a full season in the championship.</p><p>Having spent 2026 as the team\u2019s reserve and development driver, Ovenden already has experience behind the wheel of the Hyundai and will embark on a winter testing programme ahead of his competitive debut.</p><p>\u201cThe Jack Sears Trophy will be an obvious aim, and if I could push for a podium finish then it would be amazing,\u201d said Ovenden.</p><p>Changes are also taking place under the bonnet, with EXCELR8 ending its association with Swindon Powertrain and switching to the TOCA engine as part of its preparations for 2027. The team will also be running an upgraded Hyundai next season.</p><p>With Vertu having extended its title partnership through to the end of 2029, much of the team\u2019s long-term future is already mapped out, although the identity of its fourth driver remains to be revealed.</p><p>A blend of championship-winning experience and emerging talent makes Team VERTU an intriguing proposition for 2027, with Ingram leading the charge to bring the BTCC\u2019s biggest prize back to the Hyundai stable.</p>"
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/b58e1d39-f3bb-484e-b867-5f13bae94ac1.jpg"
+        }
+      ]
+    }
+  },
+  {
     "id": "louise-goodman-closes-her-btcc-career-in-style",
     "slug": "louise-goodman-closes-her-btcc-career-in-style",
     "link": "https://btcc.net/louise-goodman-closes-her-btcc-career-in-style/",
@@ -432,29 +455,6 @@
       "wp:featuredmedia": [
         {
           "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/33f0ae51-690e-40ab-af32-d589a8b5199f.jpg"
-        }
-      ]
-    }
-  },
-  {
-    "id": "format-changes-for-2027-btcc",
-    "slug": "format-changes-for-2027-btcc",
-    "link": "https://btcc.net/format-changes-for-2027-btcc/",
-    "date": "2026-11-09T00:00:00",
-    "firstSeenAt": "2026-11-09T14:04:30.969152+00:00",
-    "title": {
-      "rendered": "Format changes for 2027 BTCC"
-    },
-    "excerpt": {
-      "rendered": "Following the annual end-of-season meeting between TOCA, the BTCC Series..."
-    },
-    "content": {
-      "rendered": "<p>Following the annual end-of-season meeting between TOCA, the BTCC Series Organiser, and the teams, a revised race weekend format has been agreed for the 2027 Kwik Fit British Touring Car Championship.</p><p><strong>Practice Sessions</strong></p><p>Saturday will begin with two 25-minute practice sessions.</p><p>These replace the single sessions used in 2026, giving teams and drivers two separate sessions to prepare for Qualifying.</p><p><strong>Qualifying</strong></p><p>A single 20-minute Qualifying session, with all cars running in one group, will set the grid for the Qualifying Race. Teams will be able to run with the minimum fuel needed for the session.</p><p>In 2026, the field was split into two groups, each with a 15-minute session, and cars were under parc ferm\u00e9 conditions from the start of Qualifying until after the Qualifying Race.</p><p><strong>Qualifying Race</strong></p><p>The Qualifying Race, known as the \u2018Race to Pole\u2019, will run over approximately half the distance of a standard BTCC race. A longer break will take place between qualifying and the \u2018Race to Pole\u2019, giving teams more time between sessions.</p><p>In 2026, the pit lane opened for the Qualifying Race 15 minutes after the second qualifying group finished.</p><p><strong>Reverse Grid Draw</strong></p><p>The reverse-grid draw for Sunday\u2019s final race will cover drivers who finish tenth to 16th in race two.</p><p>The 2026 draw covered drivers who finished sixth to 12th.</p><p><strong>Friday Shakedowns</strong></p><p>Friday shakedowns will return at selected events, giving teams the option to run ahead of Saturday practice.</p><p>In recent seasons, all shakedowns took place earlier in the week outside of the circuit venues - at a time and location of each team\u2019s choosing.</p><p>TOCA is finalising further changes, including revisions to the boost regulations, and will confirm the details in due course.</p>"
-    },
-    "_embedded": {
-      "wp:featuredmedia": [
-        {
-          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/ef3dac3e-c148-4be7-9ee2-337ce067d9b6.jpg"
         }
       ]
     }
