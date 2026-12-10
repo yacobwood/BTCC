@@ -231,6 +231,28 @@
       "capturedCount": 25,
       "totalCount": 25,
       "complete": true
+    },
+    {
+      "slug": "team-lkq-euro-car-parts-with-power-maxed-racing-wrapped",
+      "title": "2026: Team LKQ Euro Car Parts With Power Maxed Racing Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/9b210ec7-b27b-4b97-a5a9-78d9f0cd7200/31219b29-27ee-4030-8efe-e490bdbf6448/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
+    },
+    {
+      "slug": "2026-team-vertu-wrapped",
+      "title": "2026: Team VERTU Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/9e29561d-ff57-416d-ae8b-0909ff61bb3e/ae819eff-7151-4dae-8739-ac7b2945410a/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
     }
   ]
 }
