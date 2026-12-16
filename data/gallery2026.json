@@ -253,6 +253,28 @@
       "capturedCount": 25,
       "totalCount": 25,
       "complete": true
+    },
+    {
+      "slug": "2026-team-speedworks-corolla-racing-wrapped",
+      "title": "2026: Team Speedworks Corolla Racing Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/418cbe7e-ec89-41a1-9231-42cfb58cbd3a/e26642c0-b395-4672-8219-51a809c77ce0/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
+    },
+    {
+      "slug": "2026-team-wsr-wrapped",
+      "title": "2026: Team WSR Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/7f6e333f-6daa-4816-892a-897454ad403c/e2207a4c-fdfa-4106-a3a7-0a12a5a03c6f/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
     }
   ]
 }
