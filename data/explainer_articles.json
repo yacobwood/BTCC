@@ -328,7 +328,8 @@
       "status": "staged",
       "scheduledDate": "2027-01-12",
       "pubDate": null,
-      "order": 24
+      "order": 24,
+      "accepted": true
     },
     {
       "id": "explainer-cooling-devices",
