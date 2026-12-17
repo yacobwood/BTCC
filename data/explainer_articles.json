@@ -427,7 +427,8 @@
       "status": "staged",
       "scheduledDate": "2027-01-08",
       "pubDate": null,
-      "order": 23
+      "order": 23,
+      "accepted": true
     },
     {
       "id": "explainer-race-finishes-results",
