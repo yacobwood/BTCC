@@ -345,7 +345,8 @@
       "status": "staged",
       "scheduledDate": "2027-01-19",
       "pubDate": null,
-      "order": 26
+      "order": 26,
+      "accepted": true
     },
     {
       "id": "explainer-emissions-testing",
