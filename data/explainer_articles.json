@@ -376,7 +376,8 @@
       "status": "staged",
       "scheduledDate": "2027-01-05",
       "pubDate": null,
-      "order": 22
+      "order": 22,
+      "accepted": true
     },
     {
       "id": "explainer-pit-equipment-speed-control",
