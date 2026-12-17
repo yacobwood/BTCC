@@ -294,7 +294,8 @@
       "status": "staged",
       "scheduledDate": "2026-12-22",
       "pubDate": null,
-      "order": 21
+      "order": 21,
+      "accepted": true
     },
     {
       "id": "explainer-weighing-ride-height",
