@@ -461,7 +461,8 @@
       "status": "staged",
       "scheduledDate": "2027-01-15",
       "pubDate": null,
-      "order": 25
+      "order": 25,
+      "accepted": true
     },
     {
       "id": "explainer-scrutineering",
