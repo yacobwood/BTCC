@@ -391,7 +391,8 @@
       "status": "staged",
       "scheduledDate": "2026-12-18",
       "pubDate": null,
-      "order": 20
+      "order": 20,
+      "accepted": true
     },
     {
       "id": "explainer-starts-false-starts",
