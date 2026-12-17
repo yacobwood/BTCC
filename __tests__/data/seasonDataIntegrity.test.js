@@ -180,6 +180,110 @@ describe('Season data integrity', () => {
     });
   }
 
+  // Team names come from the entrant column of the TSL timing book for each
+  // round (local archive, Post Race Docs/Full timings). Before 2026-12-17 the
+  // 2014-2023 archives carried the car model in the team field and most
+  // seasons carried shortened or wrong-year names. 2004-2009 books are MST
+  // timing and print no entrant, so those seasons are not covered here.
+  describe('team names', () => {
+    const CAR_MODELS = new Set([
+      'Alfa Romeo Giulietta', 'Audi A4', 'Audi S3 Saloon', 'BMW 125i M Sport',
+      'BMW 330e M Sport', 'BMW 330i M Sport', 'Chevrolet Cruze 4dr',
+      'Chevrolet Cruze 5dr', 'Cupra Leon', 'Ford Focus RS', 'Ford Focus ST MK.III',
+      'Ford Focus ST Mk 4', 'Honda Civic', 'Honda Civic Tourer', 'Honda Civic Type R',
+      'Hyundai i30N', 'Infiniti Q50', 'Mercedes-Benz A-Class', 'Proton Persona',
+      'Subaru Levorg GT', 'Toyota Avensis', 'Toyota Corolla GR Sport',
+      'Vauxhall Astra', 'Vauxhall Insignia', 'Volkswagen CC',
+    ]);
+    const TSL_SEASONS = SEASONS.filter(y => y >= 2010);
+
+    // Every {team} value in a document, with the driver it belongs to.
+    function teamValues(doc) {
+      const out = [];
+      const walk = o => {
+        if (Array.isArray(o)) {
+          o.forEach(walk);
+        } else if (o && typeof o === 'object') {
+          for (const [k, v] of Object.entries(o)) {
+            if (k === 'team') out.push({team: v, driver: o.driver || o.name});
+            else walk(v);
+          }
+        }
+      };
+      walk(doc);
+      return out;
+    }
+
+    for (const year of TSL_SEASONS) {
+      it(`${year}: no car model stands in for a team name (bundled + GitHub copy)`, () => {
+        const docs = [
+          require(`../../src/assets/data/season_${year}.json`),
+          require(`../../data/results${year}.json`),
+        ];
+        const bad = docs.flatMap(teamValues).filter(v => CAR_MODELS.has(v.team));
+        expect(bad).toEqual([]);
+      });
+
+      it(`${year}: every driver in the standings has a team`, () => {
+        const season = require(`../../src/assets/data/season_${year}.json`);
+        expect(season.drivers.filter(d => !d.team).map(d => d.name)).toEqual([]);
+      });
+    }
+
+    it('no team name contains a line break (any season)', () => {
+      for (const year of SEASONS) {
+        const season = require(`../../src/assets/data/season_${year}.json`);
+        const names = [
+          ...teamValues(season).map(v => v.team),
+          ...(season.teams || []).map(t => t.name),
+        ];
+        expect(names.filter(n => /[\r\n]/.test(n || ''))).toEqual([]);
+      }
+    });
+
+    it('2025: Nicolas Hamilton is "Powder Monkey Brewing Co with Esidock" everywhere', () => {
+      for (const doc of [
+        require('../../src/assets/data/season_2025.json'),
+        require('../../data/results2025.json'),
+      ]) {
+        const teams = new Set(teamValues(doc)
+          .filter(v => normName(v.driver) === 'nicolas hamilton')
+          .map(v => v.team));
+        expect([...teams]).toEqual(['Powder Monkey Brewing Co with Esidock']);
+      }
+    });
+
+    it('drivers.json career history: every team is set, single-line, plain-spaced', () => {
+      const {drivers} = require('../../data/drivers.json');
+      const bad = drivers.flatMap(d => (d.history || [])
+        .filter(h => !(h.team || '').trim() || /[ \r\n\t]/.test(h.team))
+        .map(h => `${d.name} ${h.year}: ${JSON.stringify(h.team)}`));
+      expect(bad).toEqual([]);
+    });
+
+    it('drivers.json career history: Nicolas Hamilton 2025 matches the season archive', () => {
+      const {drivers} = require('../../data/drivers.json');
+      const h = drivers.find(d => normName(d.name) === 'nicolas hamilton')
+        .history.find(e => e.year === 2025);
+      expect(h.team).toBe('Powder Monkey Brewing Co with Esidock');
+    });
+
+    it('2018: Colin Turkington is "Team BMW", not a car model or another year\'s team', () => {
+      const season = require('../../src/assets/data/season_2018.json');
+      expect(season.drivers.find(d => normName(d.name) === 'colin turkington').team).toBe('Team BMW');
+    });
+
+    it('2025: Josh Cook keeps his mid-season move (One Motorsport, then Toyota from round 8)', () => {
+      const season = require('../../src/assets/data/season_2025.json');
+      const teamIn = n => season.rounds.find(r => r.round === n).races[0].results
+        .find(x => normName(x.driver) === 'josh cook').team;
+      expect(teamIn(1)).toBe('One Motorsport');
+      expect(teamIn(8)).toBe('Toyota Gazoo Racing UK with IAA');
+      expect(season.drivers.find(d => normName(d.name) === 'josh cook').team)
+        .toBe('Toyota Gazoo Racing UK with IAA');
+    });
+  });
+
   // Regression anchors — pin known correct values
   describe('spot checks', () => {
     it('2025: Tom Ingram — 462 points, 7 wins, 8 seconds, 3 thirds', () => {

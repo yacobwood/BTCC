@@ -12,6 +12,12 @@ Two different kinds of file live here side by side, on purpose:
   progresses; it is not a smaller/broken version of the `season_*.json`
   format, it's a different pipeline's output.
 
+Team names (2026-12-17): for 2010-2025 every `team` value is the entrant
+printed in that round's TSL timing book (corrected in bulk on that date,
+see the "Historical team names" entry in the root README). 2004-2009 are
+unverified. The `season_*.json` archives are "never touched again" except
+for corrections like this one.
+
 When 2026 ends, expect `results2026.json` to be promoted into a
 `season_2026.json` in the richer format, and a fresh `results2027.json` to
 take its place as the live mirror.

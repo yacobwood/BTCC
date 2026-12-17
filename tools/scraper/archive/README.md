@@ -76,3 +76,39 @@ entries; `backfill_team_names.py` then consumed that map to rewrite the
 that had since been renamed. `team_name_map.json` moved here with them,
 since it only ever had these two scripts as producer/consumer. No test
 files existed for either (neither had one before archiving).
+
+Correction (2026-12-17): "already run" above did not hold for the files
+the app ships. On that date every race row in 2014-2023 (bundled
+`season_{year}.json` and `data/results{year}.json` alike) still carried
+the car model in `team`. The map's approach was also too coarse to be
+right: one team per car model per year, e.g. every 2014-2022 "Ford Focus
+ST MK.III" became "Motorbase Performance". Superseded by
+`entrant_names/` below.
+
+## entrant_names/ (tsl_entrants.py, compare.py, apply.py)
+
+One-off, run 2026-12-17 for 2010-2025 after a user reported wrong
+historical team names in the app (Nicolas Hamilton's 2025 entry showed
+"Powder Monkey Racing" instead of "Powder Monkey Brewing Co with
+Esidock"). Reads the entrant printed under each driver in every race
+classification of the local TSL book PDFs (`Post Race Docs/Full timings`,
+gitignored) and rewrites only the `team` string values in
+`src/assets/data/season_{year}.json` and `data/results{year}.json`. Every
+other byte is left as is (a text splice, not a `json.dump` round trip).
+Re-running it on the corrected files changes nothing.
+
+How names are chosen:
+- Per race: the entrant the book prints for that driver in that race,
+  else the same weekend, else the nearest round the driver ran (the
+  archives list some drivers as `pos: 0` in races they never entered).
+- One spelling per team per season: the team-standings spelling when it
+  is the same name ignoring case and punctuation, TSL's "Msport" written
+  out as "Motorsport" and the 2010 misprint "Unique" read as "Uniq Racing
+  with Triple Eight".
+- Season-level lists (`drivers`, `driverStats`, `progression`): the
+  driver's entrant at the last round they ran.
+
+2004-2009 are not covered: those books are MST timing and print no
+entrant column. Run from the main checkout (the only place the PDFs
+are), steps in order: `tsl_entrants.py YEAR...`, then
+`apply.py . YEAR...` (dry run) and `apply.py . --write YEAR...`.

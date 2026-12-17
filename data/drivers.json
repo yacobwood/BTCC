@@ -305,7 +305,7 @@
       "history": [
         {
           "year": 2023,
-          "team": "Toyota GAZOO Racing UK with Speedworks",
+          "team": "TOYOTA GAZOO Racing UK",
           "car": "Toyota Corolla GR Sport",
           "pos": 8,
           "points": 217,
@@ -317,7 +317,7 @@
         },
         {
           "year": 2022,
-          "team": "Toyota GAZOO Racing UK with Speedworks",
+          "team": "Toyota Gazoo Racing UK",
           "car": "Toyota Corolla GR Sport",
           "pos": 16,
           "points": 81,
@@ -329,7 +329,7 @@
         },
         {
           "year": 2018,
-          "team": "West Surrey Racing",
+          "team": "Team BMW",
           "car": "BMW 125i M Sport",
           "pos": 25,
           "points": 46,
@@ -928,7 +928,7 @@
       "history": [
         {
           "year": 2025,
-          "team": "Un-Limited Motorsport",
+          "team": "Powder Monkey Brewing Co with Esidock",
           "car": "CUPRA Leon",
           "pos": 28,
           "points": 0,
@@ -976,7 +976,7 @@
         },
         {
           "year": 2020,
-          "team": "Team HARD",
+          "team": "ROKiT Racing with Team HARD",
           "car": "Volkswagen CC",
           "pos": 29,
           "points": 1,
@@ -988,7 +988,7 @@
         },
         {
           "year": 2019,
-          "team": "ROKiT Motorbase",
+          "team": "RoKit Racing with Motorbase",
           "car": "Ford Focus ST",
           "pos": 32,
           "points": 0,
@@ -1218,7 +1218,7 @@
         },
         {
           "year": 2017,
-          "team": "Ciceley Motorsport with MAC Tools",
+          "team": "Ciceley Motorsport",
           "car": "Mercedes-Benz A-Class",
           "pos": 10,
           "points": 187,
@@ -1368,7 +1368,7 @@
         },
         {
           "year": 2017,
-          "team": "MG RCiB Insurance Racing",
+          "team": "MG Racing RCIB Insurance",
           "car": "MG6 GT",
           "pos": 26,
           "points": 25,
@@ -1440,7 +1440,7 @@
         },
         {
           "year": 2011,
-          "team": "",
+          "team": "888 with Collins Contractors",
           "car": "",
           "pos": 31,
           "points": 1,
@@ -2147,7 +2147,7 @@
         },
         {
           "year": 2020,
-          "team": "Toyota Gazoo Racing UK with Ginsters",
+          "team": "Toyota Gazoo Racing UK with Ginsters",
           "car": "Toyota Corolla",
           "pos": 4,
           "points": 326,
@@ -2590,7 +2590,7 @@
         },
         {
           "year": 2017,
-          "team": "MG RCiB Insurance Racing",
+          "team": "MG Racing RCIB Insurance",
           "car": "MG6 GT",
           "pos": 33,
           "points": 5,
