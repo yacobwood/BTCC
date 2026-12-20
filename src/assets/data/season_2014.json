@@ -297,13 +297,13 @@
     },
     {
       "position": 28,
-      "name": "Ollie Jackson",
-      "team": "STP Racing with Sopp & Sopp",
+      "name": "Simon Belcher",
+      "team": "Handy Motorsport",
       "points": 0,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
-      "car": "48",
+      "car": "11",
       "cls": "I"
     },
     {
@@ -319,17 +319,6 @@
     },
     {
       "position": 30,
-      "name": "Simon Belcher",
-      "team": "Handy Motorsport",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "car": "11",
-      "cls": "I"
-    },
-    {
-      "position": 31,
       "name": "Chris Stockton",
       "team": "Power Maxed Racing",
       "points": 0,
@@ -340,10 +329,21 @@
       "cls": "I"
     },
     {
+      "position": 31,
+      "name": "Ollie Jackson",
+      "team": "STP Racing with Sopp & Sopp",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "car": "48",
+      "cls": "I"
+    },
+    {
       "position": 32,
       "name": "Daniel Welch",
       "team": "STP Racing with Sopp & Sopp",
-      "points": 0,
+      "points": -40,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,

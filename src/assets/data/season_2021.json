@@ -264,8 +264,8 @@
     },
     {
       "position": 27,
-      "name": "Rick Parfitt Jr.",
-      "team": "Excelr8 with TradePriceCars.com",
+      "name": "Jack Mitchell",
+      "team": "Team HARD with Autobrite Direct",
       "points": 0,
       "wins": 0,
       "seconds": 0,
@@ -274,13 +274,23 @@
     },
     {
       "position": 28,
-      "name": "Jack Mitchell",
-      "team": "Team HARD with Autobrite Direct",
+      "name": "Paul Rivett",
+      "team": "Racing with Wera & Photon Group",
       "points": 0,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
-      "cls": "I"
+      "cls": "M"
+    },
+    {
+      "position": 29,
+      "name": "Jessica Hawkins",
+      "team": "Racing with Wera & Photon Group",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "M"
     },
     {
       "position": 30,
@@ -293,7 +303,17 @@
       "cls": "I"
     },
     {
-      "position": 30,
+      "position": 31,
+      "name": "Nick Halstead",
+      "team": "Excelr8 with TradePriceCars.com",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 32,
       "name": "Andy Neate",
       "team": "Racing with Wera & Photon Group",
       "points": 0,
@@ -303,17 +323,7 @@
       "cls": "M"
     },
     {
-      "position": 31,
-      "name": "Paul Rivett",
-      "team": "Racing with Wera & Photon Group",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "M"
-    },
-    {
-      "position": 32,
+      "position": 33,
       "name": "Andy Wilmot",
       "team": "Excelr8 with TradePriceCars.com",
       "points": 0,
@@ -323,18 +333,8 @@
       "cls": "I"
     },
     {
-      "position": 33,
-      "name": "Jessica Hawkins",
-      "team": "Racing with Wera & Photon Group",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "M"
-    },
-    {
       "position": 34,
-      "name": "Nick Halstead",
+      "name": "Rick Parfitt Jr.",
       "team": "Excelr8 with TradePriceCars.com",
       "points": 0,
       "wins": 0,

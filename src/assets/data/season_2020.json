@@ -233,8 +233,8 @@
     },
     {
       "position": 24,
-      "name": "Ollie Brown",
-      "team": "RCIB Insurance with Fox Transport",
+      "name": "Andy Neate",
+      "team": "Motorbase Performance",
       "points": 3,
       "wins": 0,
       "seconds": 0,
@@ -243,8 +243,8 @@
     },
     {
       "position": 25,
-      "name": "Andy Neate",
-      "team": "Motorbase Performance",
+      "name": "Ollie Brown",
+      "team": "RCIB Insurance with Fox Transport",
       "points": 3,
       "wins": 0,
       "seconds": 0,
@@ -273,16 +273,6 @@
     },
     {
       "position": 28,
-      "name": "Paul Rivett",
-      "team": "GKR TradePriceCars.com",
-      "points": 1,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
-    },
-    {
-      "position": 28,
       "name": "Nicolas Hamilton",
       "team": "ROKiT Racing with Team HARD",
       "points": 1,
@@ -292,9 +282,19 @@
       "cls": "I"
     },
     {
-      "position": 30,
+      "position": 29,
       "name": "Glynn Geddie",
       "team": "RCIB Insurance with Fox Transport",
+      "points": 1,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 30,
+      "name": "Paul Rivett",
+      "team": "GKR TradePriceCars.com",
       "points": 1,
       "wins": 0,
       "seconds": 0,
@@ -313,6 +313,17 @@
     },
     {
       "position": 32,
+      "name": "Jade Edwards",
+      "team": "Power Maxed Car Care Racing",
+      "points": 0,
+      "wins": 0,
+      "car": "99",
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 33,
       "name": "Ethan Hammerton",
       "team": "GKR TradePriceCars.com",
       "points": 0,
@@ -322,18 +333,8 @@
       "cls": "I"
     },
     {
-      "position": 33,
-      "name": "Jessica Hawkins",
-      "team": "Power Maxed Car Care Racing",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
-    },
-    {
       "position": 34,
-      "name": "Bradley Philpot",
+      "name": "Jac Constable",
       "team": "Power Maxed Car Care Racing",
       "points": 0,
       "wins": 0,
@@ -343,11 +344,20 @@
     },
     {
       "position": 35,
-      "name": "Jade Edwards",
+      "name": "Jessica Hawkins",
       "team": "Power Maxed Car Care Racing",
       "points": 0,
       "wins": 0,
-      "car": "99",
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 36,
+      "name": "Bradley Philpot",
+      "team": "Power Maxed Car Care Racing",
+      "points": 0,
+      "wins": 0,
       "seconds": 0,
       "thirds": 0,
       "cls": "I"

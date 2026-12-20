@@ -153,16 +153,6 @@
     },
     {
       "position": 16,
-      "name": "Josh Cook",
-      "team": "MG Racing RCIB Insurance",
-      "points": 84,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
-    },
-    {
-      "position": 17,
       "name": "James Cole",
       "team": "Adrian Flux Subaru Racing",
       "points": 79,
@@ -172,10 +162,20 @@
       "cls": "M"
     },
     {
-      "position": 18,
+      "position": 17,
       "name": "Michael Epps",
       "team": "Autoaid/RCIB Insurance Racing",
       "points": 77,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 18,
+      "name": "Josh Cook",
+      "team": "MG Racing RCIB Insurance",
+      "points": 75,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
@@ -253,6 +253,16 @@
     },
     {
       "position": 26,
+      "name": "Jeff Smith",
+      "team": "Eurotech Racing",
+      "points": 25,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
       "name": "Árón Taylor-Smith",
       "team": "MG Racing RCIB Insurance",
       "points": 25,
@@ -260,16 +270,6 @@
       "seconds": 0,
       "thirds": 0,
       "cls": "M"
-    },
-    {
-      "position": 27,
-      "name": "Jeff Smith",
-      "team": "Eurotech Racing",
-      "points": 24,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
     },
     {
       "position": 28,
@@ -353,7 +353,7 @@
     },
     {
       "position": 36,
-      "name": "Dennis Strandberg",
+      "name": "Stewart Lines",
       "team": "Team Parker with Maximum Motorsport",
       "points": 0,
       "wins": 0,
@@ -363,7 +363,7 @@
     },
     {
       "position": 37,
-      "name": "Stewart Lines",
+      "name": "Dennis Strandberg",
       "team": "Team Parker with Maximum Motorsport",
       "points": 0,
       "wins": 0,

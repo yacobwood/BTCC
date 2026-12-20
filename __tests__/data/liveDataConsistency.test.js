@@ -987,38 +987,10 @@ describe('drivers.json history champion identification', () => {
 });
 
 // ── 10e. Driver history pos/points <-> official standings (2010-2025) ─────────
-// The Season tab shows each season file's standings table. From 2010 a
-// profile's season rows must agree with it, so the two screens never show a
+// The Season tab shows each season file's standings table, which for 2010-2025
+// is the official TSL championship standings (see seasonDataIntegrity.test.js).
+// A profile's season rows must agree with it, so the two screens never show a
 // different place or total for the same season.
-//
-// OFFICIAL_CORRECTIONS lists the driver-years where the season file's table is
-// itself wrong. Source: the TSL championship standings PDFs. The archive has
-// none for 2011-2012 or 2019-2021, so for 2019-2021 the order is Wikipedia's,
-// confirmed by countback of the race results (the season file shows those ties
-// as shared places). The season files are bundled in the app, so fixing one
-// needs a release. Once one is fixed its entries here fail the stale check
-// below and should be deleted.
-const OFFICIAL_CORRECTIONS = {
-  2017: {
-    'Árón Taylor-Smith': {pos: 27, points: 25},
-    'Josh Cook': {pos: 18, points: 75},
-  },
-  2018: {
-    'Aiden Moffat': {pos: 16, points: 117},
-    'Dan Cammish': {pos: 10, points: 218},
-    'Josh Cook': {pos: 6, points: 246},
-  },
-  2019: {'Daniel Rowbottom': {pos: 28, points: 5}},
-  2020: {'Nicolas Hamilton': {pos: 29, points: 1}},
-  2021: {'Nicolas Hamilton': {pos: 29, points: 0}},
-  2022: {'Nicolas Hamilton': {pos: 30, points: 0}},
-  2023: {
-    'Tom Chilton': {pos: 14, points: 97},
-    'Aiden Moffat': {pos: 16, points: 87},
-    'Nick Halstead': {pos: 30, points: -5},
-    'Mikey Doble': {pos: 20, points: 62},
-  },
-};
 
 describe('drivers.json history pos/points <-> official standings (2010-2025)', () => {
   function tableRows(year) {
@@ -1037,12 +1009,11 @@ describe('drivers.json history pos/points <-> official standings (2010-2025)', (
   for (const year of BUNDLE_YEARS.filter(y => y >= OFFICIAL_TABLE_FROM)) {
     it(`${year}: driver history pos and points match the official standings`, () => {
       const table = tableRows(year);
-      const corrections = OFFICIAL_CORRECTIONS[year] || {};
       const mismatches = [];
       for (const d of DRIVERS) {
         const h = (d.history || []).find(e => e.year === year);
         if (!h) continue;
-        const official = corrections[d.name] || table[aliasedName(d.name)];
+        const official = table[aliasedName(d.name)];
         if (!official) {
           mismatches.push(`${d.name}: no row in the ${year} standings table`);
         } else if (h.pos !== official.pos || h.points !== official.points) {
@@ -1053,30 +1024,18 @@ describe('drivers.json history pos/points <-> official standings (2010-2025)', (
     });
   }
 
-  it('every correction is for a drivers.json row the season table still gets wrong', () => {
-    const stale = [];
-    for (const [yearKey, byName] of Object.entries(OFFICIAL_CORRECTIONS)) {
-      const year = Number(yearKey);
-      const table = tableRows(year);
-      for (const [name, official] of Object.entries(byName)) {
-        if (!historyRow(name, year)) stale.push(`${year} ${name}: no drivers.json history row`);
-        const row = table[aliasedName(name)];
-        if (row && row.pos === official.pos && row.points === official.points) {
-          stale.push(`${year} ${name}: the season table now agrees, delete this correction`);
-        }
-      }
-    }
-    expect(stale).toEqual([]);
-  });
-
   it('pins rows checked by hand against the official standings PDFs', () => {
     // Regression: these showed race sums or naive ranks (Chilton 2018 P4 255,
-    // Cook 2025 P8 190 before 30 points of penalties).
+    // Cook 2025 P8 190 before 30 points of penalties) or tied places the
+    // Wikipedia order got wrong (2019-2021).
     expect(historyRow('Tom Chilton', 2018)).toMatchObject({pos: 3, points: 266});
     expect(historyRow('Josh Cook', 2025)).toMatchObject({pos: 12, points: 160});
     expect(historyRow('Ashley Sutton', 2017)).toMatchObject({pos: 1, points: 372});
     expect(historyRow('Nick Halstead', 2023)).toMatchObject({pos: 30, points: -5});
     expect(historyRow('Mikey Doble', 2023)).toMatchObject({pos: 20, points: 62});
+    expect(historyRow('Daniel Rowbottom', 2019)).toMatchObject({pos: 27, points: 5});
+    expect(historyRow('Nicolas Hamilton', 2021)).toMatchObject({pos: 30, points: 0});
+    expect(historyRow('Nick Halstead', 2021)).toMatchObject({pos: 31, points: 0});
   });
 });
 

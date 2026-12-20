@@ -201,8 +201,8 @@
     },
     {
       "position": 19,
-      "name": "Martin Johnson",
-      "team": "Boulevard Team Racing",
+      "name": "John George",
+      "team": "Sunshine.co.uk with Tech-Speed Motorsport",
       "points": 2,
       "wins": 0,
       "seconds": 0,
@@ -212,8 +212,8 @@
     },
     {
       "position": 20,
-      "name": "John George",
-      "team": "Sunshine.co.uk with Tech-Speed Motorsport",
+      "name": "Martin Johnson",
+      "team": "Boulevard Team Racing",
       "points": 2,
       "wins": 0,
       "seconds": 0,
@@ -252,6 +252,66 @@
       "seconds": 0,
       "thirds": 0,
       "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 24,
+      "name": "Ben Collins",
+      "team": "Airwaves BMW",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 25,
+      "name": "Jeff Smith",
+      "team": "Uniq Racing with Triple Eight",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Martin Depper",
+      "team": "Forster Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
+      "name": "Arthur Forster",
+      "team": "Forster Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 28,
+      "name": "Lea Wood",
+      "team": "Central Group Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 29,
+      "name": "Shaun Hollamby",
+      "team": "AmD Milltek Racing.com",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
       "cls": "I"
     }
   ],

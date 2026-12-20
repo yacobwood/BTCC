@@ -62,6 +62,37 @@ const KNOWN_POINTS_GAPS = {
   '2011_rob austin': -8,        // 26 standings vs 34 results
   '2011_andy neate': -24,       // 15 standings vs 39 results
   '2011_daniel welch': -11,     // 1 standings vs 12 results
+  // Since 2026-12-20 the 2010-2025 standings tables are the official TSL
+  // championship standings (Post Race Docs/Chapionship points + TSL ptstrg
+  // PDFs). Each official total equals its PDF race cells minus penalties.
+  // Post-race penalties (PDF marks each with *):
+  '2014_daniel welch': -40,     // -40 standings vs 0 results
+  '2016_matt simpson': -6,      // 1 standings vs 7 results
+  '2017_josh cook': -9,         // 75 standings vs 84 results
+  '2023_bobby thompson': -30,   // 74 standings vs 104 results
+  '2023_george gamble': -15,    // 50 standings vs 65 results
+  '2023_nick halstead': -15,    // -5 standings vs 10 results
+  '2023_jade edwards': -5,      // -5 standings vs 0 results
+  // 2018: the PDF's race cells add up to the official total but the results
+  // JSON is short (same fault as the 2018 entries above)
+  '2018_andrew jordan': 13,     // 247 standings vs 234 results
+  '2018_jack goff': 20,         // 228 standings vs 208 results
+  '2018_matt neal': 22,         // 223 standings vs 201 results
+  '2018_matt simpson': 8,       // 120 standings vs 112 results
+  '2018_ollie jackson': 5,      // 59 standings vs 54 results
+  // 2010-2011: 0-point championship entrants (every PDF race cell is 0) whose
+  // results JSON rows still carry points, as with the 2011 entries above
+  '2010_ben collins': -6,
+  '2010_jeff smith': -5,
+  '2010_martin depper': -18,
+  '2010_arthur forster': -13,
+  '2010_lea wood': -37,
+  '2010_shaun hollamby': -14,
+  '2011_john george': -19,
+  '2011_ollie jackson': -13,
+  '2011_chris james': -7,
+  '2011_shaun hollamby': -4,
+  '2011_martin byford': -4,
   // Small bonus-point rounding in older seasons — allow ±3
 };
 const POINTS_TOLERANCE = 3; // FL+lead+pole = max 3 bonus pts per race
@@ -179,6 +210,45 @@ describe('Season data integrity', () => {
       });
     });
   }
+
+  // The 2010-2025 standings tables are the official TSL championship
+  // standings, fixed 2026-12-20 from the PDFs (local Post Race Docs/Chapionship
+  // points, plus TSL's own ptstrg files for 2011-2012 and 2019-2021, where the
+  // local copies are other series). Before that several seasons ranked by
+  // summed race points (no penalties), shared tied places, skipped 0-point
+  // entrants or listed two drivers TSL leaves out.
+  describe('official standings tables (2010-2025)', () => {
+    const OFFICIAL_ROWS = {
+      2010: 29, 2011: 34, 2012: 28, 2013: 40, 2014: 32, 2015: 38, 2016: 35, 2017: 37,
+      2018: 41, 2019: 32, 2020: 36, 2021: 35, 2022: 32, 2023: 31, 2024: 22, 2025: 29,
+    };
+    const row = (year, name) =>
+      require(`../../src/assets/data/season_${year}.json`).drivers.find(d => d.name === name);
+
+    for (const [yearKey, count] of Object.entries(OFFICIAL_ROWS)) {
+      it(`${yearKey}: ${count} rows, places 1-${count} with no shared place, totals in order`, () => {
+        const drivers = require(`../../src/assets/data/season_${yearKey}.json`).drivers;
+        expect(drivers.map(d => d.position)).toEqual(Array.from({length: count}, (_, i) => i + 1));
+        for (let i = 1; i < drivers.length; i++) {
+          expect({driver: drivers[i].name, ok: drivers[i].points <= drivers[i - 1].points})
+            .toEqual({driver: drivers[i].name, ok: true});
+        }
+      });
+    }
+
+    it('pins rows checked by hand against the PDFs', () => {
+      expect(row(2018, 'Andrew Jordan')).toMatchObject({position: 5, points: 247});
+      expect(row(2018, 'Matt Neal')).toMatchObject({position: 9, points: 223});
+      expect(row(2018, 'Dan Cammish')).toMatchObject({position: 10, points: 218});
+      expect(row(2014, 'Daniel Welch')).toMatchObject({position: 32, points: -40});
+      expect(row(2023, 'Bobby Thompson')).toMatchObject({position: 17, points: 74});
+      expect(row(2021, 'Nicolas Hamilton')).toMatchObject({position: 30, points: 0});
+      expect(row(2011, 'Dave Pinkney')).toMatchObject({position: 26, team: 'Rob Austin Racing'});
+      // Raced but not classified by TSL, so no place in the table
+      expect(row(2015, 'Jake Hill')).toBeUndefined();
+      expect(row(2016, 'Andy Neate')).toBeUndefined();
+    });
+  });
 
   // Team names come from the entrant column of the TSL timing book for each
   // round (local archive, Post Race Docs/Full timings). Before 2026-12-17 the

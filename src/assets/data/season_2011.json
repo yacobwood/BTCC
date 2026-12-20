@@ -245,17 +245,6 @@
     },
     {
       "position": 23,
-      "name": "Michael Caine",
-      "team": "Airwaves Racing",
-      "points": 1,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "car": "",
-      "cls": "I"
-    },
-    {
-      "position": 24,
       "name": "Árón Taylor-Smith",
       "team": "888 with Collins Contractors",
       "points": 1,
@@ -266,6 +255,17 @@
       "cls": "M"
     },
     {
+      "position": 24,
+      "name": "Michael Caine",
+      "team": "Airwaves Racing",
+      "points": 1,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "car": "",
+      "cls": "I"
+    },
+    {
       "position": 25,
       "name": "James Thompson",
       "team": "Airwaves Racing",
@@ -274,6 +274,96 @@
       "seconds": 0,
       "thirds": 0,
       "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Dave Pinkney",
+      "team": "Rob Austin Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
+      "name": "John George",
+      "team": "GoMobileUK.com tech-speed",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 28,
+      "name": "Chris Swanwick",
+      "team": "Rob Austin Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 29,
+      "name": "Ollie Jackson",
+      "team": "888 with Collins Contractors",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 30,
+      "name": "Tony Hughes",
+      "team": "Speedworks Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 31,
+      "name": "John Thorne",
+      "team": "Thorney Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 32,
+      "name": "Chris James",
+      "team": "Team ES Racing.com",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 33,
+      "name": "Shaun Hollamby",
+      "team": "AmD Milltek Racing.com",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 34,
+      "name": "Martin Byford",
+      "team": "AmD Milltek Racing.com",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
       "cls": "I"
     }
   ],

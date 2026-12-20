@@ -133,16 +133,6 @@
     },
     {
       "position": 14,
-      "name": "Bobby Thompson",
-      "team": "Go-Fix with Autoaid Breakdown",
-      "points": 104,
-      "wins": 0,
-      "seconds": 1,
-      "thirds": 1,
-      "cls": "I"
-    },
-    {
-      "position": 15,
       "name": "Tom Chilton",
       "team": "Bristol Street Motors with Excelr8",
       "points": 97,
@@ -152,7 +142,7 @@
       "cls": "M"
     },
     {
-      "position": 16,
+      "position": 15,
       "name": "Andrew Watson",
       "team": "CarStore Power Maxed Racing",
       "points": 93,
@@ -162,12 +152,22 @@
       "cls": "I"
     },
     {
-      "position": 17,
+      "position": 16,
       "name": "Aiden Moffat",
       "team": "One Motorsport with Starline Racing",
       "points": 87,
       "wins": 0,
       "seconds": 0,
+      "thirds": 1,
+      "cls": "I"
+    },
+    {
+      "position": 17,
+      "name": "Bobby Thompson",
+      "team": "Go-Fix with Autoaid Breakdown",
+      "points": 74,
+      "wins": 0,
+      "seconds": 1,
       "thirds": 1,
       "cls": "I"
     },
@@ -193,23 +193,23 @@
     },
     {
       "position": 20,
-      "name": "George Gamble",
-      "team": "TOYOTA GAZOO Racing UK",
-      "points": 65,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "M"
-    },
-    {
-      "position": 21,
       "name": "Mikey Doble",
       "team": "CarStore Power Maxed Racing",
-      "points": 63,
+      "points": 62,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
       "cls": "I"
+    },
+    {
+      "position": 21,
+      "name": "George Gamble",
+      "team": "TOYOTA GAZOO Racing UK",
+      "points": 50,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "M"
     },
     {
       "position": 22,
@@ -243,16 +243,6 @@
     },
     {
       "position": 25,
-      "name": "Nick Halstead",
-      "team": "Bristol Street Motors with Excelr8",
-      "points": 10,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "M"
-    },
-    {
-      "position": 26,
       "name": "Daryl DeLeon",
       "team": "Re. Beverages and Bartercard with Team HARD",
       "points": 6,
@@ -262,7 +252,7 @@
       "cls": "I"
     },
     {
-      "position": 27,
+      "position": 26,
       "name": "Robert Huff",
       "team": "Go-Fix with Autoaid Breakdown",
       "points": 5,
@@ -272,10 +262,20 @@
       "cls": "I"
     },
     {
-      "position": 28,
+      "position": 27,
       "name": "James Gornall",
       "team": "Go-Fix with Autoaid Breakdown",
       "points": 1,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 28,
+      "name": "Will Powell",
+      "team": "One Motorsport with Starline Racing",
+      "points": 0,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
@@ -293,19 +293,19 @@
     },
     {
       "position": 30,
-      "name": "Will Powell",
-      "team": "One Motorsport with Starline Racing",
-      "points": 0,
+      "name": "Nick Halstead",
+      "team": "Bristol Street Motors with Excelr8",
+      "points": -5,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
-      "cls": "I"
+      "cls": "M"
     },
     {
       "position": 31,
       "name": "Jade Edwards",
       "team": "One Motorsport with Starline Racing",
-      "points": 0,
+      "points": -5,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,

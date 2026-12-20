@@ -253,6 +253,16 @@
     },
     {
       "position": 26,
+      "name": "Jack Butel",
+      "team": "Bristol Street Motors with Excelr8 TradePriceCars.com",
+      "points": 1,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "M"
+    },
+    {
+      "position": 27,
       "name": "Jade Edwards",
       "team": "Rich Energy BTC Racing",
       "points": 1,
@@ -263,37 +273,7 @@
       "cls": "I"
     },
     {
-      "position": 27,
-      "name": "Jack Butel",
-      "team": "Bristol Street Motors with Excelr8 TradePriceCars.com",
-      "points": 1,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "M"
-    },
-    {
       "position": 28,
-      "name": "Rick Parfitt Jr.",
-      "team": "UptonSteel with Euro Car Parts Racing",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
-    },
-    {
-      "position": 29,
-      "name": "Nicolas Hamilton",
-      "team": "Yazoo with Safuu.com Racing",
-      "points": 0,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "cls": "I"
-    },
-    {
-      "position": 30,
       "name": "Tom Oliphant",
       "team": "Autobrite Direct with JourneyHero",
       "points": 0,
@@ -303,9 +283,39 @@
       "cls": "I"
     },
     {
-      "position": 31,
+      "position": 29,
       "name": "Will Powell",
       "team": "Autobrite Direct with JourneyHero",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 30,
+      "name": "Nicolas Hamilton",
+      "team": "Yazoo with Safuu.com Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 31,
+      "name": "Carl Boardley",
+      "team": "Autobrite Direct with JourneyHero",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 32,
+      "name": "Rick Parfitt Jr.",
+      "team": "UptonSteel with Euro Car Parts Racing",
       "points": 0,
       "wins": 0,
       "seconds": 0,
