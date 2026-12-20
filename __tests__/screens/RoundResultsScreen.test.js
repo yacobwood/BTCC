@@ -26,7 +26,17 @@ jest.mock('../../src/utils/analytics', () => ({
     shareNudgeShown: jest.fn(),
     shareNudgeDismissed: jest.fn(),
     raceVideoOpened: jest.fn(),
+    driverClicked: jest.fn(),
   },
+}));
+
+// Profile lookup stubbed so each test decides which names have a profile
+// (driverProfiles.js has its own tests against the real data files). The
+// default is no profile, so rows stay plain Views as they were before rows
+// became tappable.
+const mockResolveProfile = jest.fn(() => null);
+jest.mock('../../src/utils/driverProfiles', () => ({
+  useDriverProfileResolver: () => mockResolveProfile,
 }));
 
 // The analysis cards fetch their own file - stubbed here so the screen test
@@ -55,7 +65,11 @@ function renderRound({round = MOCK_ROUND, initialRace = 0, favourites = [], year
 }
 
 describe('RoundResultsScreen', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    // clearAllMocks keeps implementations, so a test's profiles would leak.
+    mockResolveProfile.mockImplementation(() => null);
+  });
 
   it('calls Analytics.screen("round_results") on mount', async () => {
     const {Analytics} = require('../../src/utils/analytics');
@@ -256,6 +270,65 @@ describe('RoundResultsScreen', () => {
       const {queryByText} = renderRound({initialRace: 0});
       expect(queryByText('+0 pts')).toBeNull();
       expect(queryByText('+20 pts')).toBeNull();
+    });
+
+    // Past seasons' race rows have no finishing time and a signed gap
+    // ("+0.267" in season_2025.json), so the row shows the best lap with the
+    // gap under it. The screen used to add its own "+" and read "++0.267".
+    const withRace1Runner = (overrides) => ({
+      ...MOCK_ROUND,
+      races: MOCK_ROUND.races.map(r => (r.label === 'Race 1'
+        ? {...r, results: r.results.map(x => (x.position === 2 ? {...x, ...overrides} : x))}
+        : r)),
+    });
+
+    it('shows a signed race gap with one plus sign when the row has no finishing time', () => {
+      const {getByText, queryByText} = renderRound({round: withRace1Runner({time: '', gap: '+0.267'}), initialRace: 3});
+      expect(getByText('+0.267')).toBeTruthy();
+      expect(queryByText('++0.267')).toBeNull();
+      expect(getByText('1:24.2')).toBeTruthy(); // best lap in the time slot
+    });
+
+    it('adds the plus sign to an unsigned gap when the row has no finishing time', () => {
+      const {getByText} = renderRound({round: withRace1Runner({time: '', gap: '0.267'}), initialRace: 3});
+      expect(getByText('+0.267')).toBeTruthy();
+    });
+  });
+
+  describe('driver profiles', () => {
+    it('opens the driver profile when a result row is tapped', () => {
+      const {Analytics} = require('../../src/utils/analytics');
+      const profile = {name: 'Tom Ingram', team: 'Team Ingram'};
+      mockResolveProfile.mockImplementation(name => (name === 'Tom Ingram' ? profile : null));
+      const {getByText} = renderRound({initialRace: 3}); // Race 1
+      fireEvent.press(getByText('Tom INGRAM'));
+      expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: profile});
+      expect(Analytics.driverClicked).toHaveBeenCalledWith('Tom Ingram', 'round_results', 'current');
+    });
+
+    it("opens a former driver's profile and logs the driver type", () => {
+      const {Analytics} = require('../../src/utils/analytics');
+      const former = {name: 'Gordon Shedden', isFormer: true, history: []};
+      mockResolveProfile.mockImplementation(name => (name === 'Gordon Shedden' ? former : null));
+      const {getByText} = renderRound({initialRace: 3});
+      fireEvent.press(getByText('Gordon SHEDDEN'));
+      expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: former});
+      expect(Analytics.driverClicked).toHaveBeenCalledWith('Gordon Shedden', 'round_results', 'former');
+    });
+
+    it('marks a row with a profile as a button for screen readers', () => {
+      mockResolveProfile.mockImplementation(name => (name === 'Tom Ingram' ? {name: 'Tom Ingram'} : null));
+      const {getByLabelText} = renderRound({initialRace: 3});
+      const row = getByLabelText('Position 2, Tom Ingram, 18 points');
+      expect(row.props.accessibilityRole).toBe('button');
+      expect(row.props.accessibilityHint).toBe('Opens driver profile');
+    });
+
+    it('leaves a row with no profile untappable', () => {
+      const {getByText, getByLabelText} = renderRound({initialRace: 3});
+      fireEvent.press(getByText('Tom INGRAM'));
+      expect(nav.navigate).not.toHaveBeenCalledWith('DriverDetail', expect.anything());
+      expect(getByLabelText('Position 2, Tom Ingram, 18 points').props.accessibilityRole).toBeUndefined();
     });
   });
 

@@ -21,6 +21,7 @@ import {useFavouriteDriver} from '../store/favouriteDriver';
 import {useUnits} from '../store/units';
 import {Analytics} from '../utils/analytics';
 import {formatDriverName} from '../utils/driverName';
+import {useDriverProfileResolver} from '../utils/driverProfiles';
 import {fetchResults, fetchPenalties} from '../api/client';
 import {parseResults, parsePenalties} from '../api/parsers';
 import {maybeRequestReviewAfterResults} from '../utils/reviewPrompt';
@@ -140,6 +141,7 @@ export default function RoundResultsScreen({route, navigation}) {
   const handleBack = () => origin === 'calendar' ? navigation.navigate('ResultsList') : navigation.goBack();
 
   const {isFavourite} = useFavouriteDriver();
+  const resolveProfile = useDriverProfileResolver();
   const {useKm} = useUnits();
   const races = round.races || [];
 
@@ -237,8 +239,23 @@ export default function RoundResultsScreen({route, navigation}) {
     // getTtbBadge picks laps-of-boost or secs/lap depending on race.label.
     const ttbBadge = getTtbBadge(race, ttbMap, item.driver, round.venue);
 
+    // Current or former driver profile, same lookup as the Season tab's
+    // standings rows. A name with no profile (a one-off guest entry) leaves
+    // the row a plain View.
+    const profile = resolveProfile(item.driver);
+    const Row = profile ? TouchableOpacity : View;
+    const rowProps = profile ? {
+      activeOpacity: 0.8,
+      onPress: () => {
+        Analytics.driverClicked(profile.name, 'round_results', profile.isFormer ? 'former' : 'current');
+        navigation.navigate('DriverDetail', {driver: profile});
+      },
+      accessibilityRole: 'button',
+      accessibilityHint: 'Opens driver profile',
+    } : {};
+
     return (
-      <View style={[styles.resultRow, isDNF && styles.resultRowDNF, fav && styles.resultRowFav]} accessibilityLabel={`Position ${posLabel}, ${item.driver}, ${item.points} points`}>
+      <Row style={[styles.resultRow, isDNF && styles.resultRowDNF, fav && styles.resultRowFav]} accessibilityLabel={`Position ${posLabel}, ${item.driver}, ${item.points} points`} {...rowProps}>
         <Text
           style={[styles.pos, {color: isDNF ? Colors.textSecondary : posColor}]}
           numberOfLines={1}
@@ -285,8 +302,11 @@ export default function RoundResultsScreen({route, navigation}) {
               ? (item.position === 1 ? item.time : (item.gap ? `+${item.gap.replace(/^\+/, '')}` : item.time))
               : item.bestLap || ''}
           </Text>
+          {/* Practice and qualifying gaps come without a sign ("0.206"), past
+              seasons' race gaps with one ("+0.267"), so strip it before adding
+              ours or those rows read "++0.267". */}
           {!item.time && item.gap && item.position > 1 ? (
-            <Text style={styles.detailText}>+{item.gap}</Text>
+            <Text style={styles.detailText}>+{String(item.gap).replace(/^\+/, '')}</Text>
           ) : null}
           {item.avgLapSpeed ? (
             <Text style={styles.detailText}>
@@ -297,7 +317,7 @@ export default function RoundResultsScreen({route, navigation}) {
             ? <Text style={styles.pointsText}>+{item.points} pts</Text>
             : null}
         </View>
-      </View>
+      </Row>
     );
   };
 
