@@ -51,6 +51,12 @@ function plural(n, word) {
   return `${n} ${word}${n === 1 ? '' : 's'}`;
 }
 
+// "no wins" reads better than "0 wins" in a sentence (Kelvin Burt's two
+// official wins both came before the archive).
+function countOf(n, word) {
+  return n === 0 ? `no ${word}s` : plural(n, word);
+}
+
 export default function DriverDetailScreen({route, navigation}) {
   const driverParam = route.params?.driver ?? null;
   const slugParam = route.params?.slug ?? null;
@@ -155,13 +161,21 @@ export default function DriverDetailScreen({route, navigation}) {
 
   // Career stats  -  merge the live current season on top of historical data
   const totalSeasons = history.length + (live ? 1 : 0);
-  const totalWins = history.reduce((s, h) => s + h.wins, 0) + (live?.wins || 0);
+  const archiveWins = history.reduce((s, h) => s + h.wins, 0) + (live?.wins || 0);
   const totalPodiums = history.reduce((s, h) => s + h.podiums, 0) + (live?.podiums || 0);
   const totalPoles = history.reduce((s, h) => s + h.poles, 0) + (live?.poles || 0);
   const totalFL = history.reduce((s, h) => s + h.fastestLaps, 0) + (live?.fastestLaps || 0);
   const totalPoints = history.reduce((s, h) => s + h.points, 0) + (live?.points || 0);
   const totalDNFs = history.reduce((s, h) => s + (h.dnfs || 0), 0) + (live?.dnfs || 0);
-  const championships = history.filter(h => h.isChampion).length;
+  const archiveTitles = history.filter(h => h.isChampion).length;
+  // A former driver whose career began before the archive (Plato, Neal and
+  // six others) has btcc.net's official all-time wins and titles in allTime.
+  // Those headline the Wins and Title tiles, matching the Records screen and
+  // btcc.net, so Plato reads 97 wins rather than the 83 the archive holds.
+  // Every other tile can only be counted from the archive's seasons.
+  const official = isFormer ? driver.allTime : null;
+  const totalWins = Math.max(archiveWins, official?.wins || 0);
+  const championships = Math.max(archiveTitles, official?.championships || 0);
   const bestPos = history.filter(h => h.pos > 0).reduce((best, h) => Math.min(best, h.pos), 999);
 
   const age = calcAge(driver.dateOfBirth);
@@ -184,16 +198,18 @@ export default function DriverDetailScreen({route, navigation}) {
     await shareContent('driver', driver.name, message);
   };
 
-  // Footnotes under a former driver's career numbers: what the archive covers
-  // and btcc.net's official all-time count where it is higher.
+  // Footnotes under a former driver's career numbers: what the archive covers.
+  // When the official count headlines Wins or Title, the note gives the
+  // archive's own figures so the season history below still adds up.
   const careerNotes = [];
-  if (isFormer && driver.allTime) {
-    const parts = [plural(driver.allTime.wins, 'win')];
-    if (driver.allTime.championships > 0) parts.push(plural(driver.allTime.championships, 'title'));
-    careerNotes.push(`Official all-time count from btcc.net: ${parts.join(' and ')}.`);
-  }
-  // A career starting in the archive's first season may have earlier ones.
-  if (isFormer && driver.archiveFirstYear && driver.firstYear === driver.archiveFirstYear) {
+  const sinceArchive = [];
+  if (totalWins > archiveWins) sinceArchive.push(countOf(archiveWins, 'win'));
+  if (championships > archiveTitles) sinceArchive.push(countOf(archiveTitles, 'title'));
+  const archiveStart = driver.archiveFirstYear || history.reduce((y, h) => Math.min(y, h.year), Infinity);
+  if (isFormer && sinceArchive.length) {
+    careerNotes.push(`Wins and titles are btcc.net's official all-time count. Other figures start in ${archiveStart}, the first season in the app's archive (${sinceArchive.join(' and ')} since then).`);
+  } else if (isFormer && driver.archiveFirstYear && driver.firstYear === driver.archiveFirstYear) {
+    // A career starting in the archive's first season may have earlier ones.
     careerNotes.push(`Season figures start in ${driver.archiveFirstYear}, the first season in the app's archive.`);
   }
   if (isFormer) {
