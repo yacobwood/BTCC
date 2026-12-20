@@ -122,9 +122,22 @@ class TestBuildCareers(unittest.TestCase):
         careers = self.build({2004: SEASON_2004, 2005: later}, records=records)
         self.assertNotIn("allTime", careers["Charlie Driver"])
 
-    def test_slug_matches_the_app(self):
-        self.assertEqual(bdc.slugify("Árón Taylor-Smith"), "árón-taylor-smith")
-        self.assertEqual(bdc.slugify("Rick Parfitt Jr."), "rick-parfitt-jr.")
+    def test_slug_is_url_clean_and_matches_the_app(self):
+        self.assertEqual(bdc.slugify("Jason Plato"), "jason-plato")
+        self.assertEqual(bdc.slugify("Árón Taylor-Smith"), "aron-taylor-smith")
+        self.assertEqual(bdc.slugify("Rick Parfitt Jr."), "rick-parfitt-jr")
+        self.assertEqual(bdc.slugify("Paul O'Neill"), "paul-oneill")
+
+    def test_result_spellings_become_aliases(self):
+        season = {"drivers": [{"position": 1, "name": "Rob Collard", "team": "A", "points": 5, "wins": 0}],
+                  "rounds": [{"round": 1, "races": [race("Race 1", [row("Rob Collard", 4, 5)])]}]}
+        careers = self.build({2004: season})
+        self.assertEqual(careers["Rob Collard"]["aliases"], ["Robert Collard"])
+
+    def test_result_spellings_name_real_careers(self):
+        names = {d["name"] for d in json.loads(bdc.OUT_PATH.read_text())["drivers"]}
+        for name in bdc.RESULT_SPELLINGS:
+            self.assertIn(name, names)
 
     def test_name_key_ignores_accents_case_and_spacing(self):
         self.assertEqual(bdc.name_key("Daryl DeLeon"), bdc.name_key("Daryl De Leon"))

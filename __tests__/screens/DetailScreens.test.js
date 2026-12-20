@@ -25,7 +25,7 @@ jest.mock('../../src/utils/appShare', () => ({shareContent: jest.fn()}));
 const {fetchResults, fetchStandings, fetchDrivers, fetchDriverCareers} = require('../../src/api/client');
 const {shareContent} = require('../../src/utils/appShare');
 const {Analytics} = require('../../src/utils/analytics');
-const {resolveDriverProfile} = require('../../src/utils/driverProfiles');
+const {resolveDriverProfile, findProfileBySlug} = require('../../src/utils/driverProfiles');
 const REAL_CAREERS = require('../../data/driver_careers.json').drivers;
 const REAL_DRIVERS = require('../../data/drivers.json').drivers;
 
@@ -566,7 +566,7 @@ describe('DriverDetailScreen - former drivers', () => {
     expect(fetchStandings).not.toHaveBeenCalled();
   });
 
-  it('shares a link to the website home, not a drivers/ page that would 404', async () => {
+  it("shares a link to the website's drivers/ page for a former driver", async () => {
     const {getByLabelText} = renderWithProviders(
       <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
     );
@@ -575,8 +575,18 @@ describe('DriverDetailScreen - former drivers', () => {
     const [type, id, message] = shareContent.mock.calls[0];
     expect(type).toBe('driver');
     expect(id).toBe('Jason Plato');
-    expect(message).toContain('https://btcchub.vercel.app?src=driver_detail');
-    expect(message).not.toContain('/drivers/');
+    expect(message).toContain('Jason Plato - BTCC career');
+    expect(message).toContain('https://btcchub.vercel.app/drivers/jason-plato?src=driver_detail');
+  });
+
+  it('shares the URL-clean slug for a name with punctuation', async () => {
+    const oneill = findProfileBySlug('paul-oneill');
+    const {getByLabelText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: oneill})} navigation={nav} />,
+    );
+    await waitFor(() => getByLabelText('Share driver'));
+    fireEvent.press(getByLabelText('Share driver'));
+    expect(shareContent.mock.calls[0][2]).toContain('https://btcchub.vercel.app/drivers/paul-oneill?src=driver_detail');
   });
 
   it('still shares a current driver to their drivers/ page', async () => {

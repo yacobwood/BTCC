@@ -51,6 +51,19 @@ CAREER_NAME_ALIASES = {
     "Dan Welch": "Daniel Welch",   # season_2016; 2011-2015 and 2018 say Daniel
 }
 
+# Race results (season rounds and the website's data/results{year}.json)
+# spell these drivers differently from the season standings. Listed as
+# aliases so a results row resolves to the career. Each was checked against
+# the standings by year and team, so no row joins the wrong driver: "Robert
+# Collard" only appears 2014-2019, when Ricky Collard ran just in 2018.
+RESULT_SPELLINGS = {
+    "Rob Collard": ["Robert Collard"],
+    "Nicolas Hamilton": ["Nic Hamilton"],
+    "Rick Parfitt Jr.": ["Rick Parfitt"],
+    "Derek Palmer Jr.": ["Derek Palmer"],
+    "Bradley Philpot": ["Brad Philpot"],
+}
+
 HISTORY_KEYS = ("pos", "points", "wins", "podiums", "poles", "fastestLaps", "dnfs")
 
 
@@ -64,8 +77,13 @@ def name_key(name):
 
 
 def slugify(name):
-    """Same slug DriverDetailScreen builds for share links and deep links."""
-    return re.sub(r"\s+", "-", name.lower())
+    """URL-safe slug, the same one driverSlug() in the app and slugify() on
+    the website build: accents folded, punctuation dropped, spaces to
+    hyphens. "Paul O'Neill" -> "paul-oneill", "Árón Taylor-Smith" ->
+    "aron-taylor-smith"."""
+    ascii_name = unicodedata.normalize("NFD", name or "").encode("ascii", "ignore").decode()
+    cleaned = re.sub(r"[^a-z0-9\s-]", "", ascii_name.lower()).strip()
+    return re.sub(r"\s+", "-", cleaned)
 
 
 def canonical_name(raw):
@@ -131,7 +149,7 @@ def build_careers(years=None, records=None):
         career = careers[name]
         history = sorted(career["history"], key=lambda h: h["year"])
         driver = {"name": name, "slug": slugify(name)}
-        aliases = sorted(career["aliases"])
+        aliases = sorted(career["aliases"] | set(RESULT_SPELLINGS.get(name, [])))
         if aliases:
             driver["aliases"] = aliases
         driver["history"] = history

@@ -175,11 +175,12 @@ export default function DriverDetailScreen({route, navigation}) {
   const bundledImg = isFormer ? null : getDriverImageLarge(driver.number);
 
   const onShare = async () => {
-    // The website has no former-driver pages yet (drivers/<slug> would 404
-    // for anyone without the app), so a former driver's share links home.
+    // Both kinds link to the website's drivers/<slug> page (it renders former
+    // drivers from driver_careers.json too), which opens here for app users.
+    const url = `https://btcchub.vercel.app/drivers/${driver.slug || driverSlug(driver.name)}?src=driver_detail`;
     const message = isFormer
-      ? `${driver.name} - BTCC career\n\nhttps://btcchub.vercel.app?src=driver_detail`
-      : `${driver.name} - ${CURRENT_SEASON} BTCC\n\nhttps://btcchub.vercel.app/drivers/${driverSlug(driver.name)}?src=driver_detail`;
+      ? `${driver.name} - BTCC career\n\n${url}`
+      : `${driver.name} - ${CURRENT_SEASON} BTCC\n\n${url}`;
     await shareContent('driver', driver.name, message);
   };
 

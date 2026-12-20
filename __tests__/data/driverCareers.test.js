@@ -37,7 +37,12 @@ describe('driver_careers.json shape', () => {
   it('gives every driver a unique slug matching the app slug', () => {
     const slugs = CAREERS.drivers.map(c => c.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const c of CAREERS.drivers) expect(c.slug).toBe(driverSlug(c.name));
+    for (const c of CAREERS.drivers) {
+      expect(c.slug).toBe(driverSlug(c.name));
+      // The website serves /drivers/<slug> from this field, so no accents,
+      // apostrophes or dots that a URL would have to encode.
+      expect(c.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
   });
 
   it('lists each driver once per season, oldest first, with a team', () => {

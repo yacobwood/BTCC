@@ -37,9 +37,14 @@ describe('driverKey', () => {
 });
 
 describe('driverSlug', () => {
-  it('matches the slug the share links have always used', () => {
+  it('lowercases and hyphenates a plain name', () => {
     expect(driverSlug('Jason Plato')).toBe('jason-plato');
-    expect(driverSlug('Árón Taylor-Smith')).toBe('árón-taylor-smith');
+  });
+
+  it('folds accents and drops punctuation so the slug is URL-clean', () => {
+    expect(driverSlug('Árón Taylor-Smith')).toBe('aron-taylor-smith');
+    expect(driverSlug("Paul O'Neill")).toBe('paul-oneill');
+    expect(driverSlug('Derek Palmer Jr.')).toBe('derek-palmer-jr');
   });
 });
 
@@ -116,6 +121,41 @@ describe('findProfileBySlug', () => {
   it('returns null for an unknown slug', () => {
     expect(findProfileBySlug('no-such-driver')).toBeNull();
     expect(findProfileBySlug(undefined)).toBeNull();
+  });
+
+  it("finds a driver from the website's URL-clean slug", () => {
+    expect(findProfileBySlug('paul-oneill').name).toBe("Paul O'Neill");
+    expect(findProfileBySlug('rick-parfitt-jr').name).toBe('Rick Parfitt Jr.');
+  });
+
+  it('still finds a driver from the slug older app share links used', () => {
+    expect(findProfileBySlug("paul-o'neill").name).toBe("Paul O'Neill");
+    expect(findProfileBySlug('rick-parfitt-jr.').name).toBe('Rick Parfitt Jr.');
+  });
+
+  it('opens a current driver with an accented name as current, not as their career entry', () => {
+    for (const slug of ['aron-taylor-smith', 'árón-taylor-smith', '%C3%A1r%C3%B3n-taylor-smith']) {
+      const p = findProfileBySlug(slug);
+      expect(p.name).toBe('Árón Taylor-Smith');
+      expect(p.isFormer).toBeFalsy();
+    }
+  });
+
+  it('keeps a malformed percent-encoding instead of throwing', () => {
+    // decodeURIComponent throws on a lone %, and the key drops it anyway.
+    expect(findProfileBySlug('jason-plato%').name).toBe('Jason Plato');
+  });
+});
+
+describe('results-file spellings', () => {
+  it.each([
+    ['Robert Collard', 'Rob Collard'],
+    ['Nic Hamilton', 'Nicolas Hamilton'],
+    ['Rick Parfitt', 'Rick Parfitt Jr.'],
+    ['Derek Palmer', 'Derek Palmer Jr.'],
+    ['Brad Philpot', 'Bradley Philpot'],
+  ])('resolves %s to %s', (spelling, name) => {
+    expect(resolveDriverProfile(spelling).name).toBe(name);
   });
 });
 

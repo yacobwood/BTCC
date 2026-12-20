@@ -33,10 +33,18 @@ export function driverKey(name) {
     .replace(/[^a-z0-9]/g, '');
 }
 
-// The slug DriverDetailScreen has always used for share links and the
-// drivers/:slug deep link. build_driver_careers.py writes the same slug.
+// URL slug for share links and the website's /drivers/<slug> pages:
+// accents folded, punctuation dropped, spaces to hyphens ("Paul O'Neill" ->
+// "paul-oneill"). build_driver_careers.py and the website's slugify() build
+// the same slug. Lookups never compare slugs directly (see findProfileBySlug),
+// so links shared before this was URL-clean still resolve.
 export function driverSlug(name) {
-  return String(name || '').toLowerCase().replace(/\s+/g, '-');
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^\x00-\x7f]/g, c => ACCENTS[c] || '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
 }
 
 // A former driver in the shape DriverDetailScreen renders. No number, photo,
@@ -84,13 +92,12 @@ function careerIndex(careers) {
 // so a profile opened from a list matches one opened from a driver tile.
 const currentIndexCache = new WeakMap();
 function currentIndex(drivers) {
-  if (!drivers?.drivers) return {byKey: new Map(), bySlug: new Map()};
+  if (!drivers?.drivers) return {byKey: new Map()};
   let index = currentIndexCache.get(drivers);
   if (!index) {
-    index = {byKey: new Map(), bySlug: new Map()};
+    index = {byKey: new Map()};
     for (const d of parseGrid(drivers).drivers) {
       index.byKey.set(driverKey(d.name), d);
-      index.bySlug.set(driverSlug(d.name), d);
     }
     currentIndexCache.set(drivers, index);
   }
@@ -109,13 +116,15 @@ export function resolveDriverProfile(name, {drivers = BUNDLED_DRIVERS, careers =
   return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
 }
 
-// Same precedence for the drivers/:slug deep link.
-export function findProfileBySlug(slug, {drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+// Same precedence for the drivers/:slug deep link. Matched on the name key,
+// not the slug string: hyphens drop out of the key, so "paul-oneill" (the
+// website's slug), "paul-o'neill" and "árón-taylor-smith" (older app share
+// links) all find their driver.
+export function findProfileBySlug(slug, sources) {
   if (!slug) return null;
-  const current = currentIndex(drivers).bySlug.get(slug);
-  if (current) return current;
-  const career = (careers?.drivers || []).find(c => (c.slug || driverSlug(c.name)) === slug);
-  return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
+  let decoded = String(slug);
+  try { decoded = decodeURIComponent(decoded); } catch { /* keep as given */ }
+  return resolveDriverProfile(decoded, sources);
 }
 
 // For list screens (Records, Results standings): resolves from the bundled
