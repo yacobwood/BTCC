@@ -44,21 +44,6 @@ const KNOWN_POINTS_GAPS = {
   '2025_josh cook': -30,
   '2025_árón taylor-smith': -15,
   '2025_mikey doble': -5,
-  // 2009: the race rows give 5-4-3-2-1 points for 11th-15th (the 2010+ scale)
-  // but 2009 only scored the top 10, so these rows sum high. The standings
-  // are the official 2009 PDF totals.
-  '2009_james thompson': -5,   // 114 standings vs 119 results
-  '2009_tom chilton': -17,     // 55 standings vs 72 results
-  '2009_james nash': -25,      // 24 standings vs 49 results
-  '2009_david pinkney': -9,    // 10 standings vs 19 results
-  '2009_johnny herbert': -11,  // 8 standings vs 19 results
-  '2009_anthony reid': -30,    // 5 standings vs 35 results
-  '2009_tom onslow-cole': -7,  // 4 standings vs 11 results
-  '2009_martin johnson': -29,  // 2 standings vs 31 results
-  '2009_alan morrison': -14,   // 2 standings vs 16 results
-  '2009_john george': -32,     // 0 standings vs 32 results
-  '2009_liam mcmillan': -7,    // 0 standings vs 7 results
-  '2009_matt hamilton': -5,    // 0 standings vs 5 results
   // 2011: some drivers were non-championship/Independents entries — their results JSON
   // includes points-scoring finishes that weren't awarded in the main championship standings
   '2011_tom onslow-cole': -12,  // 61 standings vs 73 results
@@ -619,8 +604,9 @@ describe('Season data integrity', () => {
       });
 
       it('2009 Brands Hatch Race 3: Matt Hamilton P13 and John George retired, with their book teams', () => {
+        // the book's entrant column cuts this to "TH Motorsport with Inten"
         expect(rowOf(2009, 10, 'Race 3', 'Matt Hamilton'))
-          .toMatchObject({pos: 13, no: 98, team: 'TH Motorsport with Inten'});
+          .toMatchObject({pos: 13, no: 98, team: 'TH Motorsport'});
         expect(rowOf(2009, 10, 'Race 3', 'John George'))
           .toMatchObject({pos: 0, no: 50, team: 'TH Motorsport Racing with JAG', laps: 0});
       });
@@ -660,6 +646,60 @@ describe('Season data integrity', () => {
             expect(rowIn(file, 1, 'Race 3', 'Nick Foster')).toMatchObject({pos: 0, no: 18, laps: 0, gap: '+20 Laps', bestLap: ''});
           }
         });
+      });
+    });
+
+    // The bundled 2009 races mixed in another classification: 11th-15th
+    // scored 5-4-3-2-1 (the 2010+ scale) and some rows held another race's
+    // result or a driver the book doesn't show at that round. On
+    // 2026-12-20 they took the book-checked website copy's rows
+    // (tools/scraper/archive/padding_rows/season_2009_rows.py).
+    describe('2009 bundled races (from the book-checked website copy)', () => {
+      const FIELDS = ['driver', 'pos', 'no', 'team', 'laps', 'time', 'gap', 'bestLap', 'points', 'fl', 'p'];
+      const bundled = () => require('../../src/assets/data/season_2009.json');
+      const rowOf = (round, label, name) => bundled().rounds.find(r => r.round === round)
+        .races.find(x => x.label === label).results.find(x => x.driver === name);
+
+      it('every race equals the website copy row for row', () => {
+        const web = new Map(racesOf(require('../../data/results2009.json')).map(r => [r.id, r.rows]));
+        const pick = rows => rows.map(x => FIELDS.map(f => x[f]));
+        const bad = racesOf(bundled()).filter(race => JSON.stringify(pick(race.rows)) !== JSON.stringify(pick(web.get(race.id) || [])))
+          .map(race => race.id);
+        expect(bad).toEqual([]);
+      });
+
+      it('race points add up to every driver\'s official total and nobody outside the top ten scores on place', () => {
+        const totals = {};
+        const bad = [];
+        for (const race of racesOf(bundled())) {
+          for (const x of race.rows) {
+            totals[x.driver] = (totals[x.driver] || 0) + (x.points || 0);
+            // outside the top ten a row can only hold bonus points (3 at most)
+            if (!(x.pos >= 1 && x.pos <= 10) && x.points > 3) bad.push(`${race.id} ${x.driver}: P${x.pos} ${x.points}pts`);
+          }
+        }
+        for (const d of bundled().drivers) {
+          if ((totals[d.name] || 0) !== d.points) bad.push(`${d.name}: ${totals[d.name] || 0} vs ${d.points}`);
+        }
+        expect(bad).toEqual([]);
+      });
+
+      it('pins rows checked by hand against the book and the PDF', () => {
+        expect(rowOf(1, 'Race 1', 'Martin Johnson')).toMatchObject({laps: 27, gap: '+24.779', points: 0});
+        expect(rowOf(5, 'Race 2', 'James Nash')).toMatchObject({pos: 15, laps: 15, gap: '+51.543', points: 0});
+        expect(rowOf(9, 'Race 3', 'Anthony Reid')).toMatchObject({pos: 0, laps: 16, points: 0});
+        expect(rowOf(10, 'Race 3', 'Tom Chilton')).toMatchObject({pos: 3, points: 10});
+        // the book's fastest lap lines: Collard in Race 1, Adam in Race 3
+        expect(rowOf(1, 'Race 1', 'Rob Collard')).toMatchObject({fl: true, bestLap: '0:49.433'});
+        expect(rowOf(1, 'Race 1', 'Jason Plato')).toMatchObject({fl: false, time: ''});
+        expect(rowOf(1, 'Race 3', 'Jonathan Adam')).toMatchObject({fl: true});
+        expect(rowOf(1, 'Race 3', 'Gordon Shedden')).toMatchObject({fl: false});
+        // not at Knockhill in the book
+        for (const [label, name] of [['Race 1', 'Johnny Herbert'], ['Race 2', 'Johnny Herbert'], ['Race 2', 'Anthony Reid'],
+          ['Race 3', 'James Nash'], ['Race 3', 'Anthony Reid']]) {
+          expect(rowOf(7, label, name)).toBeUndefined();
+        }
+        expect(bundled().drivers.find(d => d.name === 'Nick Leason')).toMatchObject({team: 'Team AFM'});
       });
     });
 
