@@ -93571,6 +93571,19 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 67,
+              "driver": "John Thorne",
+              "team": "Thorney Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "+25 Laps",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "p": false
             }
           ]
         ,

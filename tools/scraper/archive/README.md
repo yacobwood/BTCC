@@ -177,7 +177,8 @@ or Neal as winner) and 2024 R1 Race 1 (Adam Morgan P14 or P8) look like
 amended results; the standings agree with the archive. 2010-2011 rows give
 places and points to drivers the book has as DNF (likely class results
 mixed into the overall order) and those races also hold unparsed book
-lines. The website copies had problems of their own, handled by
+lines. They were part-season drivers' results filed in the wrong rounds and
+went with `season_rows_from_web.py`. The website copies had problems of their own, handled by
 `website_copies.py` below.
 
 ## padding_rows/website_copies.py
@@ -303,7 +304,7 @@ race's own format). Name and team come from that driver's other rows in the
 two copies. Four 2009 drivers have no team in either copy, so theirs comes
 from the book's entry (John George "TH Motorsport Racing with JAG", Liam
 McMillan "Maxtreme", Nick Leason "Team AFM", Matt Hamilton "TH Motorsport
-with Inten", later "TH Motorsport" by `season_2009_rows.py`). A book line whose name is misprinted ("Alex MacDOWELL" with no
+with Inten", later "TH Motorsport" by `season_rows_from_web.py`). A book line whose name is misprinted ("Alex MacDOWELL" with no
 nationality) takes the driver the car number belongs to that round. A
 0-point website row whose place differs from the book moves to the book's
 place when that place doesn't score: 2009 R2 Race 3 follows the AMENDED
@@ -321,8 +322,11 @@ unique and every row has a team. An added driver keeps the bundled season's
 number. Re-running changes nothing. An older parser
 (`padding_rows.parse_status`) agrees with every place it can read.
 
-Left as found: John Thorne's DNF in 2011 R10 Race 1 is not added because
-neither copy has him that season. The website's DNF rows on 0 laps that the
+John Thorne's DNF in 2011 R10 Race 1 was left out at first because neither
+copy had him that season. A rerun the same day added it once the reader also
+took names and teams from the standings table, which gained him from the
+official standings (standings names come after race-row names, so no earlier
+match changes). The website's DNF rows on 0 laps that the
 classification doesn't print were non-starters, see `non_starters.py`.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I website_copies_fill.py 2009 2010 2011 2012 --write`.
@@ -403,7 +407,7 @@ in `data/driver_careers.json` drop for nine 2009 drivers (Mat Jackson 6 to
 Chilton 2009 DNFs go from 7 to 6, the bundled season's own count.
 driverStats in 2009-2012 doesn't follow the rows and is left alone. Rows with
 a place or points the book doesn't print (class results in 2009-2011) are a
-different fault and stay (2009's went with `season_2009_rows.py`). Re-running changes nothing.
+different fault and stay (2009-2011's went with `season_rows_from_web.py`). Re-running changes nothing.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I non_starters.py 2009 2010 2011 2012 --write`.
 
@@ -442,15 +446,16 @@ Hatch Race 2, which none of them started.
 Only rows with pos 0 and no points go, so points and standings stay as they
 were. Re-running changes nothing. Rows with a place for a driver the
 book does not print (2006 Rob Collard and some 2009 rows such as James Nash
-at round 7) are left as found. The 2009 ones went with `season_2009_rows.py`.
+at round 7) are left as found. The 2009 ones went with `season_rows_from_web.py`.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I old_padding_rows.py 2004 ... 2009 --write`.
 
-## padding_rows/season_2009_rows.py
+## padding_rows/season_rows_from_web.py
 
-One-off, run 2026-12-20 after `website_copies_fill.py`. The bundled
+One-off, run 2026-12-20 after `website_copies_fill.py`, first for 2009 (as
+`season_2009_rows.py`) then for 2010-2011. The bundled
 `src/assets/data/season_2009.json` mixed another classification into its
-races: rows placed 11th-15th scored 5-4-3-2-1 (the 2010+ scale) though 2009
+races: rows placed 11th-15th scored 5-4-3-2-1 (the 2012+ scale) though 2009
 scored only the top ten. Some rows held another race's result (Anthony Reid
 P7 with 9 points at Rockingham Race 3, not classified after 16 laps in the
 book) or a driver the book doesn't show at that round (James Nash at
@@ -473,4 +478,17 @@ Race 3, as the book's fastest lap lines print. driverStats is left alone
 (see `non_starters.py`). The script checks the renderer reproduces every race
 before it edits, then that the bundled races equal the website races and the
 points add up. Re-running changes nothing.
-Usage (dry run without `--write`): `python3 -I season_2009_rows.py --write`.
+
+2010-2011: the part-season drivers' rows sat in the wrong rounds. 2010 had
+Lea Wood, Martin Depper, Arthur Forster and Ben Collins in rounds 1-2 where
+the books have them in rounds 9-10. 2011 had Ollie Jackson, Chris Swanwick,
+Martin Byford, Tony Hughes and Shaun Hollamby in its first rounds. Those
+rows carried places and points the standings never gave them (Lea Wood 37
+against an official 0). A website row the bundled race lacks comes in with
+the season's most common row shape and an empty `avgLapSpeed`. The 2010
+rows with an `l` flag (always false) keep it. Result: 2010 dropped 19 rows
+and added 20, 2011 dropped 30 and added 37 (John Thorne's from the rerun of
+`website_copies_fill.py`). Fastest laps follow the books: Tom Chilton and
+Matt Neal at 2010 Brands Hatch GP (Chilton excluded from Race 2), James Nash
+then Matt Neal at 2011 Brands Hatch Indy.
+Usage (dry run without `--write`): `python3 -I season_rows_from_web.py [YEAR...] --write`.

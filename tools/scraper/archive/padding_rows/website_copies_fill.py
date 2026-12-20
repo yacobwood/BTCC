@@ -243,6 +243,14 @@ class Season:
                         if x.get('team'):
                             self.teams.setdefault((r['round'], x['driver']), x['team'])
                             self.teams.setdefault((None, x['driver']), x['team'])
+        # Standings entrants with no race row in either copy come last, so
+        # the race-row spellings still match first (2011 John Thorne joined
+        # the table from the official standings on 2026-12-20).
+        for d in season.get('drivers', []):
+            if d['name'] not in self.names:
+                self.names.append(d['name'])
+            if d.get('team'):
+                self.teams.setdefault((None, d['name']), d['team'])
         self.by_no = {}
         for r in web['rounds']:  # a car keeps its driver through a round
             for race in r['races']:
