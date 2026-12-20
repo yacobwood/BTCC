@@ -1436,7 +1436,7 @@
           "podiums": 2,
           "poles": 0,
           "fastestLaps": 0,
-          "dnfs": 5
+          "dnfs": 7
         },
         {
           "year": 2011,
@@ -1575,7 +1575,7 @@
           "wins": 8,
           "podiums": 16,
           "poles": 3,
-          "fastestLaps": 9,
+          "fastestLaps": 8,
           "champion": true,
           "dnfs": 4
         },

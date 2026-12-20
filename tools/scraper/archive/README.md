@@ -453,7 +453,7 @@ Usage (dry run without `--write`):
 ## padding_rows/season_rows_from_web.py
 
 One-off, run 2026-12-20 after `website_copies_fill.py`, first for 2009 (as
-`season_2009_rows.py`) then for 2010-2011. The bundled
+`season_2009_rows.py`) then for 2010-2011 and 2012. The bundled
 `src/assets/data/season_2009.json` mixed another classification into its
 races: rows placed 11th-15th scored 5-4-3-2-1 (the 2012+ scale) though 2009
 scored only the top ten. Some rows held another race's result (Anthony Reid
@@ -491,4 +491,11 @@ and added 20, 2011 dropped 30 and added 37 (John Thorne's from the rerun of
 `website_copies_fill.py`). Fastest laps follow the books: Tom Chilton and
 Matt Neal at 2010 Brands Hatch GP (Chilton excluded from Race 2), James Nash
 then Matt Neal at 2011 Brands Hatch Indy.
+2012: the points were already right. The red-flagged Brands Hatch Indy Race 3
+held other races' laps (Gordon Shedden on 15 laps with a 1:45 best lap). The
+book's official result is the second part after the restart: Shedden
+excluded for not running at the red flag and five drivers out on 0 laps.
+Aron Taylor-Smith's two round 1 retirements come in. Round 1 fastest laps
+follow the book (Onslow-Cole in Race 1, Plato in Races 2 and 3). 28 races
+rewritten, most only to list the non-finishers in the book's order.
 Usage (dry run without `--write`): `python3 -I season_rows_from_web.py [YEAR...] --write`.

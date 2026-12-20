@@ -1,4 +1,4 @@
-"""Give the bundled 2009-2011 seasons' race rows the book-checked website copies'.
+"""Give the bundled 2009-2012 seasons' race rows the book-checked website copies'.
 
 The bundled src/assets/data/season_{year}.json for 2009-2011 mixed another
 classification into their races. In 2009 rows placed 11th-15th carried
@@ -8,7 +8,10 @@ Race 3, where the book has him not classified after 16 laps) or a driver the
 book doesn't show at that round. In 2010-2011 the part-season drivers' rows
 sat in the wrong rounds with places and points the standings never gave them:
 2010 had Lea Wood, Martin Depper, Arthur Forster and Ben Collins in rounds 1-2
-where the books have them in rounds 9-10. Many rows had no timings.
+where the books have them in rounds 9-10. Many rows had no timings. 2012
+kept its points but took other races' laps in the red-flagged Brands Hatch
+Indy Race 3 (the book's official result is the second part after the restart)
+and lacked Aron Taylor-Smith's two round 1 retirements.
 
 The website copies data/results{year}.json were rebuilt from the TSL books by
 website_copies_fill.py (place or status, car number, laps, time, gap, best
@@ -24,7 +27,7 @@ its entrant column stops at 24 characters. Both copies get "TH Motorsport", as
 the standings table has. Nick Leason's table team follows his rows' book
 entrant ("Team AFM", not Wikipedia's "Team AFM Racing").
 
-driverStats is left alone: in 2009-2011 it follows neither copy's rows (split
+driverStats is left alone: in 2009-2012 it follows neither copy's rows (split
 entries, hand-set poles), as non_starters.py found.
 
 Edits are made in the text so every other byte stays as it was. The result is
@@ -40,7 +43,7 @@ _spec = importlib.util.spec_from_file_location('padding_rows', HERE / 'padding_r
 pr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pr)
 
-YEARS = (2009, 2010, 2011)
+YEARS = (2009, 2010, 2011, 2012)
 FIELDS = ('pos', 'no', 'team', 'laps', 'time', 'gap', 'bestLap', 'points', 'fl', 'p')
 ROW_TEAM = {2009: {('Matt Hamilton', 'TH Motorsport with Inten'): 'TH Motorsport'}}
 TABLE_TEAM = {2009: {'Nick Leason': 'Team AFM'}}

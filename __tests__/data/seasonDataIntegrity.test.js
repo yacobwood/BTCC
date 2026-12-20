@@ -632,11 +632,14 @@ describe('Season data integrity', () => {
     // The bundled 2009-2011 races mixed in another classification. In 2009
     // 11th-15th scored 5-4-3-2-1 (the 2012+ scale) and in 2010-2011 the
     // part-season drivers' rows sat in the wrong rounds with points the
-    // standings never gave them. On 2026-12-20 they took the book-checked
-    // website copies' rows (tools/scraper/archive/padding_rows/season_rows_from_web.py).
-    describe('2009-2011 bundled races (from the book-checked website copies)', () => {
+    // standings never gave them. 2012 kept its points but held other races'
+    // laps in the red-flagged Brands Hatch Indy Race 3. On 2026-12-20 they
+    // took the book-checked website copies' rows
+    // (tools/scraper/archive/padding_rows/season_rows_from_web.py).
+    describe('2009-2012 bundled races (from the book-checked website copies)', () => {
       const FIELDS = ['driver', 'pos', 'no', 'team', 'laps', 'time', 'gap', 'bestLap', 'points', 'fl', 'p'];
-      const YEARS = [2009, 2010, 2011];
+      const YEARS = [2009, 2010, 2011, 2012];
+      const SCORED = {2009: 10, 2010: 10, 2011: 10, 2012: 15}; // places that score
       const bundledOf = y => require(`../../src/assets/data/season_${y}.json`);
       const bundled = () => bundledOf(2009);
       const rowIn = (doc, round, label, name) => doc.rounds.find(r => r.round === round)
@@ -653,14 +656,14 @@ describe('Season data integrity', () => {
           expect(bad).toEqual([]);
         });
 
-        it(`${year}: race points add up to every driver's official total and nobody outside the top ten scores on place`, () => {
+        it(`${year}: race points add up to every driver's official total and nobody outside the scoring places scores on place`, () => {
           const totals = {};
           const bad = [];
           for (const race of racesOf(bundledOf(year))) {
             for (const x of race.rows) {
               totals[x.driver] = (totals[x.driver] || 0) + (x.points || 0);
-              // 2009-2011 scored the top ten; outside it a row can only hold bonus points (3 at most)
-              if (!(x.pos >= 1 && x.pos <= 10) && x.points > 3) bad.push(`${race.id} ${x.driver}: P${x.pos} ${x.points}pts`);
+              // outside the scoring places a row can only hold bonus points (3 at most)
+              if (!(x.pos >= 1 && x.pos <= SCORED[year]) && x.points > 3) bad.push(`${race.id} ${x.driver}: P${x.pos} ${x.points}pts`);
             }
           }
           for (const d of bundledOf(year).drivers) {
@@ -712,6 +715,21 @@ describe('Season data integrity', () => {
         expect(rowIn(b10, 3, 'Race 2', 'Matt Neal')).toMatchObject({fl: true, points: 1});
         expect(rowIn(b11, 1, 'Race 1', 'James Nash')).toMatchObject({fl: true});
         expect(rowIn(b11, 1, 'Race 1', 'Jason Plato')).toMatchObject({fl: false});
+      });
+
+      it('2012 Brands Hatch Indy: the book\'s results, Race 3 from the second part after the red flag', () => {
+        const b12 = bundledOf(2012);
+        expect(rowIn(b12, 1, 'Race 1', 'Árón Taylor-Smith')).toMatchObject({pos: 0, laps: 14, gap: '+13 Laps'});
+        expect(rowIn(b12, 1, 'Race 2', 'Árón Taylor-Smith')).toMatchObject({pos: 0, laps: 3});
+        expect(rowIn(b12, 1, 'Race 1', 'Daniel Welch')).toMatchObject({pos: 17, laps: 27, gap: '+27.661'});
+        expect(rowIn(b12, 1, 'Race 1', 'Matt Neal')).toMatchObject({pos: 2, time: '', fl: false});
+        expect(rowIn(b12, 1, 'Race 1', 'Tom Onslow-Cole')).toMatchObject({fl: true});
+        expect(rowIn(b12, 1, 'Race 2', 'Jason Plato')).toMatchObject({fl: true});
+        expect(rowIn(b12, 1, 'Race 2', 'Gordon Shedden')).toMatchObject({fl: false});
+        // Shedden excluded: not running at the time of the red flag
+        expect(rowIn(b12, 1, 'Race 3', 'Gordon Shedden')).toMatchObject({pos: 0, laps: 0, points: 0});
+        expect(rowIn(b12, 1, 'Race 3', 'Árón Taylor-Smith')).toMatchObject({pos: 8, laps: 20, gap: '+22.056', bestLap: '0:49.833'});
+        expect(rowIn(b12, 1, 'Race 3', 'Jason Plato')).toMatchObject({pos: 1, fl: true});
       });
 
       it('2011 Brands Hatch Indy Race 1: John Thorne retired on lap 0 (both copies)', () => {
