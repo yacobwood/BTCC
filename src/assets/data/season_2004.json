@@ -11541,48 +11541,6 @@
             },
             {
               "pos": 0,
-              "no": 11,
-              "driver": "Jason Plato",
-              "team": "SEAT Sport UK",
-              "laps": 27,
-              "time": "25:33.956",
-              "gap": "",
-              "bestLap": "0:49.913",
-              "points": 0,
-              "fl": true,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 3,
-              "driver": "Matt Neal",
-              "team": "Computeach Racing with Halfords",
-              "laps": 27,
-              "time": "",
-              "gap": "+3.407",
-              "bestLap": "0:50.409",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 14,
-              "driver": "Michael Bentwood",
-              "team": "VXR Jr Tech-Speed Motorsport",
-              "laps": 27,
-              "time": "",
-              "gap": "+4.864",
-              "bestLap": "0:50.515",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 20,
               "driver": "Shaun Watson-Smith",
               "team": "Team PSP",
@@ -24479,20 +24437,6 @@
               "no": 1,
               "driver": "Yvan Muller",
               "team": "VX Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+16 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 10,
-              "driver": "Rob Collard",
-              "team": "Collard Racing",
               "laps": 0,
               "time": "",
               "gap": "+16 Laps",
@@ -55358,20 +55302,6 @@
             },
             {
               "pos": 0,
-              "no": 23,
-              "driver": "Carl Breeze",
-              "team": "Team Sureterm",
-              "laps": 0,
-              "time": "",
-              "gap": "+22 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 15,
               "driver": "Farique Hairuman",
               "team": "",
@@ -85944,11 +85874,11 @@
     {
       "driver": "Jason Plato",
       "team": "SEAT Sport UK",
-      "races": 30,
+      "races": 29,
       "wins": 7,
       "podiums": 13,
       "poles": 2,
-      "dnfs": 5
+      "dnfs": 4
     },
     {
       "driver": "Anthony Reid",
@@ -85962,11 +85892,11 @@
     {
       "driver": "Matt Neal",
       "team": "Computeach Racing with Halfords",
-      "races": 30,
+      "races": 29,
       "wins": 3,
       "podiums": 9,
       "poles": 1,
-      "dnfs": 8
+      "dnfs": 7
     },
     {
       "driver": "Colin Turkington",
@@ -86029,16 +85959,16 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 7
+      "dnfs": 6
     },
     {
       "driver": "Michael Bentwood",
       "team": "VXR Jr Tech-Speed Motorsport",
-      "races": 27,
+      "races": 26,
       "wins": 0,
       "podiums": 2,
       "poles": 0,
-      "dnfs": 8
+      "dnfs": 7
     },
     {
       "driver": "Shaun Watson-Smith",
@@ -86052,11 +85982,11 @@
     {
       "driver": "Carl Breeze",
       "team": "Team Sureterm",
-      "races": 21,
+      "races": 24,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 8
+      "dnfs": 10
     },
     {
       "driver": "Kelvin Burt",

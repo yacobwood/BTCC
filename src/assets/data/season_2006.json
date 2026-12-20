@@ -11020,20 +11020,6 @@
             },
             {
               "pos": 0,
-              "no": 28,
-              "driver": "Jason Hughes",
-              "team": "Kartworld Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+17 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 82,
               "driver": "Fiona Leggate",
               "team": "Thurlby Motors Boston Bowl",
@@ -12840,20 +12826,6 @@
               "bestLap": "1:46.535",
               "points": 1,
               "fl": true,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "James Kaye",
-              "team": "Synchro Motorsport",
-              "laps": 0,
-              "time": "",
-              "gap": "+14 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -19205,20 +19177,6 @@
             },
             {
               "pos": 0,
-              "no": 20,
-              "driver": "James Kaye",
-              "team": "Synchro Motorsport",
-              "laps": 0,
-              "time": "",
-              "gap": "+17 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 55,
               "driver": "David Pinkney",
               "team": "Motorbase Performance",
@@ -21580,20 +21538,6 @@
               "time": "",
               "gap": "+13 Laps",
               "bestLap": "1:19.738",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 12,
-              "driver": "Mark Proctor",
-              "team": "Fast-Tec Motorsport",
-              "laps": 0,
-              "time": "",
-              "gap": "+16 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -25916,20 +25860,6 @@
               "no": 24,
               "driver": "Darren Turner",
               "team": "SEAT Sport UK",
-              "laps": 0,
-              "time": "",
-              "gap": "+19 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 15,
-              "driver": "Martyn Bell",
-              "team": "Geoff Steel Racing",
               "laps": 0,
               "time": "",
               "gap": "+19 Laps",
@@ -58007,20 +57937,6 @@
             },
             {
               "pos": 0,
-              "no": 4,
-              "driver": "Jason Plato",
-              "team": "SEAT Sport UK",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 6,
               "driver": "Colin Turkington",
               "team": "Team RAC",
@@ -58049,34 +57965,6 @@
             },
             {
               "pos": 0,
-              "no": 77,
-              "driver": "Mike Jordan",
-              "team": "Team Eurotech Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "James Kaye",
-              "team": "Synchro Motorsport",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 28,
               "driver": "Jason Hughes",
               "team": "Kartworld Racing",
@@ -58084,20 +57972,6 @@
               "time": "",
               "gap": "+16 Laps",
               "bestLap": "0:54.986",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Adam Jones",
-              "team": "Xero Competition",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -65632,20 +65506,6 @@
             },
             {
               "pos": 0,
-              "no": 17,
-              "driver": "Eoin Murray",
-              "team": "Quest Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 15,
               "driver": "Martyn Bell",
               "team": "Geoff Steel Racing",
@@ -69670,20 +69530,6 @@
               "no": 55,
               "driver": "David Pinkney",
               "team": "Motorbase Performance",
-              "laps": 0,
-              "time": "",
-              "gap": "+27 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 24,
-              "driver": "Darren Turner",
-              "team": "SEAT Sport UK",
               "laps": 0,
               "time": "",
               "gap": "+27 Laps",
@@ -73885,20 +73731,6 @@
             },
             {
               "pos": 0,
-              "no": 20,
-              "driver": "James Kaye",
-              "team": "Synchro Motorsport",
-              "laps": 0,
-              "time": "",
-              "gap": "+22 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 24,
               "driver": "Darren Turner",
               "team": "SEAT Sport UK",
@@ -73920,20 +73752,6 @@
               "time": "",
               "gap": "+6 Laps",
               "bestLap": "1:01.722",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Adam Jones",
-              "team": "Xero Competition",
-              "laps": 0,
-              "time": "",
-              "gap": "+22 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -84191,11 +84009,11 @@
     {
       "driver": "Mike Jordan",
       "team": "Team Eurotech Racing",
-      "races": 29,
+      "races": 28,
       "wins": 1,
       "podiums": 3,
       "poles": 0,
-      "dnfs": 10
+      "dnfs": 9
     },
     {
       "driver": "Gareth Howell",
@@ -84209,11 +84027,11 @@
     {
       "driver": "James Kaye",
       "team": "Synchro Motorsport",
-      "races": 30,
+      "races": 26,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 11
+      "dnfs": 7
     },
     {
       "driver": "David Pinkney",
@@ -84236,38 +84054,38 @@
     {
       "driver": "Jason Hughes",
       "team": "Kartworld Racing",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 8
+      "dnfs": 7
     },
     {
       "driver": "Mark Proctor",
       "team": "Fast-Tec Motorsport",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Eoin Murray",
-      "team": "Quest Racing",
-      "races": 12,
+      "races": 17,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "dnfs": 5
     },
     {
-      "driver": "Martyn Bell",
-      "team": "Geoff Steel Racing",
-      "races": 30,
+      "driver": "Eoin Murray",
+      "team": "Quest Racing",
+      "races": 11,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 9
+      "dnfs": 4
+    },
+    {
+      "driver": "Martyn Bell",
+      "team": "Geoff Steel Racing",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "dnfs": 8
     },
     {
       "driver": "Tom Ferrier",
@@ -84299,11 +84117,11 @@
     {
       "driver": "Adam Jones",
       "team": "Xero Competition",
-      "races": 9,
+      "races": 17,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 5
+      "dnfs": 4
     },
     {
       "driver": "Mark Smith",

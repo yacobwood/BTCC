@@ -148,8 +148,9 @@ rows (63 places restored in all). Files are edited as text and re-parsed
 against the expected data before writing. Re-running changes nothing.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I padding_rows.py 2010 ... 2025 --write`.
-2004-2009 are not covered: 2004-2006 books use another layout and the
-2007-2009 ones do not match the archive well enough to trust.
+2004-2009 were not covered here: 2004-2006 books use another layout and the
+2007-2009 ones did not match the archive well enough to trust. They were cut
+later with the reader from `missing_rows.py`, see `old_padding_rows.py`.
 
 Left as found (reported 2026-12-20): in 2010 seven finishers stay at
 `pos: 0` because their book place scored points. Some 2009-2012 races are
@@ -370,7 +371,7 @@ Silverstone Race 2 (Colin Turkington P11 where the book has him retiring)
 keep their rows. Some 2009 rows sit in the wrong place or round (James Nash
 at rounds 3-5 and Anthony Reid at rounds 8-9) and 60 rows below 10th carry
 points. 2005 R1 has no race pages in its book. Archive rows for drivers a race's book does not print (the
-pre-2010 padding rows) stay.
+pre-2010 padding rows) were cut afterwards by `old_padding_rows.py`.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I missing_rows.py 2004 ... 2009 --write`.
 
@@ -405,3 +406,40 @@ a place or points the book doesn't print (class results in 2009-2011) are a
 different fault and stay. Re-running changes nothing.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I non_starters.py 2009 2010 2011 2012 --write`.
+
+## padding_rows/old_padding_rows.py
+
+One-off, run 2026-12-20 after `missing_rows.py`. It does for 2004-2009 what
+`padding_rows.py` did for 2010-2025: it cuts the rows that gave a driver a
+DNF in a race they did not take part in. It reads the books with the reader
+from `missing_rows.py`.
+
+A pos 0 row with no points is cut when the race's classification does not
+print the driver and nothing else shows the car in that race. The race's own
+pages count (result, sector analysis, speed traps, best sectors and lap
+chart, by name or as car number and surname), as do the lap chart and best
+sectors in the data. The grid does not count: a car on the grid that never
+started is not in the result. A row is also held back when an unprinted book
+name could be the same person.
+
+That keeps the drivers a classification leaves out who did race: Gordon
+Shedden at Mondello Park in 2006 (17 laps, excluded) and Darren Turner at
+Brands Hatch in 2007 (in the race's sector analysis and speed traps). 23 rows
+were held back this way. Some cut rows held another race's figures: Jason
+Plato and two other front-runners had 27 laps in the 24-lap 2004 Brands
+Hatch Race 2, which none of them started.
+
+- 53 rows went from each copy of 2004-2008 (5, 5, 13, 19 and 11 a season).
+  In 2009 it picks exactly the rows `non_starters.py` above had already cut
+  (22 bundled and 8 website), so it changes nothing there.
+- `driverStats` follows `padding_rows.py` (29 entries changed). A driver
+  with more than one entry in a season (2009 Mat Jackson, 2013 Will Bratt)
+  keeps the stored values: `padding_rows.stats_changes` now skips them, as
+  it had given both of Will Bratt's 2013 entries his whole season.
+
+Only rows with pos 0 and no points go, so points and standings stay as they
+were. Re-running changes nothing. Rows with a place for a driver the
+book does not print (2006 Rob Collard and some 2009 rows such as James Nash
+at round 7) are left as found.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I old_padding_rows.py 2004 ... 2009 --write`.

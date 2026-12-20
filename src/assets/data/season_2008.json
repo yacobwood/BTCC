@@ -10889,20 +10889,6 @@
             },
             {
               "pos": 0,
-              "no": 24,
-              "driver": "Steven Kane",
-              "team": "Motorbase",
-              "laps": 25,
-              "time": "",
-              "gap": "+0.727",
-              "bestLap": "0:50.086",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 32,
               "driver": "Alan Taylor",
               "team": "Robertshaw Racing",
@@ -28630,20 +28616,6 @@
             },
             {
               "pos": 0,
-              "no": 25,
-              "driver": "Rob Collard",
-              "team": "Motorbase",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 77,
               "driver": "Mike Jordan",
               "team": "John Guest Racing",
@@ -28661,20 +28633,6 @@
               "no": 50,
               "driver": "Stephen Jelley",
               "team": "Team RAC",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 26,
-              "driver": "Matt Allison",
-              "team": "Robertshaw Racing",
               "laps": 0,
               "time": "",
               "gap": "+18 Laps",
@@ -31324,20 +31282,6 @@
               "time": "",
               "gap": "+7 Laps",
               "bestLap": "1:21.522",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 26,
-              "driver": "Matt Allison",
-              "team": "Robertshaw Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+16 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -47781,37 +47725,9 @@
             },
             {
               "pos": 0,
-              "no": 33,
-              "driver": "Michael Doyle",
-              "team": "In-Tune Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 43,
               "driver": "Chris Stockton",
               "team": "BTC Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 28,
-              "driver": "Jason Hughes",
-              "team": "Team KWR",
               "laps": 0,
               "time": "",
               "gap": "+18 Laps",
@@ -63247,20 +63163,6 @@
               "time": "",
               "gap": "+12 Laps",
               "bestLap": "1:29.421",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 77,
-              "driver": "Mike Jordan",
-              "team": "John Guest Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+15 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -99258,20 +99160,6 @@
             },
             {
               "pos": 0,
-              "no": 1,
-              "driver": "Fabrizio Giovanardi",
-              "team": "VX Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+24 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 11,
               "driver": "Jason Plato",
               "team": "SEAT Sport UK",
@@ -99307,20 +99195,6 @@
               "time": "",
               "gap": "+8 Laps",
               "bestLap": "0:50.313",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 43,
-              "driver": "Chris Stockton",
-              "team": "BTC Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+24 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -103541,34 +103415,6 @@
             },
             {
               "pos": 0,
-              "no": 33,
-              "driver": "Michael Doyle",
-              "team": "In-Tune Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+25 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 43,
-              "driver": "Chris Stockton",
-              "team": "BTC Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+25 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
               "no": 55,
               "driver": "John George",
               "team": "TH Motorsport Racing with JAG",
@@ -107756,11 +107602,11 @@
     {
       "driver": "Fabrizio Giovanardi",
       "team": "VX Racing",
-      "races": 30,
+      "races": 29,
       "wins": 5,
       "podiums": 15,
       "poles": 0,
-      "dnfs": 1
+      "dnfs": 0
     },
     {
       "driver": "Mat Jackson",
@@ -107846,16 +107692,16 @@
     {
       "driver": "Steven Kane",
       "team": "Motorbase",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 3,
       "poles": 0,
-      "dnfs": 6
+      "dnfs": 5
     },
     {
       "driver": "Rob Collard",
       "team": "Motorbase",
-      "races": 25,
+      "races": 29,
       "wins": 0,
       "podiums": 2,
       "poles": 0,
@@ -107877,7 +107723,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 9
+      "dnfs": 8
     },
     {
       "driver": "Stephen Jelley",
@@ -107891,11 +107737,11 @@
     {
       "driver": "Michael Doyle",
       "team": "In-Tune Racing",
-      "races": 18,
+      "races": 26,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 10
+      "dnfs": 13
     },
     {
       "driver": "Matt Allison",
@@ -107904,7 +107750,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
+      "dnfs": 2
     },
     {
       "driver": "Chris Stockton",
@@ -107913,7 +107759,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 11
+      "dnfs": 10
     },
     {
       "driver": "Harry Vaulkhard",
@@ -107927,11 +107773,11 @@
     {
       "driver": "Jason Hughes",
       "team": "Team KWR",
-      "races": 23,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 6
+      "dnfs": 5
     },
     {
       "driver": "John George",

@@ -787,6 +787,35 @@ describe('Season data integrity', () => {
         expect(bad).toEqual([]);
       });
     });
+
+    // 2004-2009 fake DNF rows (pos 0 for a driver who did not take part) cut
+    // against the books by old_padding_rows.py, as padding_rows.py did for 2010+.
+    describe('pre-2010 fake DNF rows', () => {
+      const FILES = y => [`../../src/assets/data/season_${y}.json`, `../../data/results${y}.json`];
+      const rowOf = (file, round, label, name) => require(file).rounds.find(r => r.round === round)
+        .races.find(x => x.label === label).results.find(x => x.driver === name);
+
+      it('2004 Brands Hatch Race 2: front-runners who did not start have no row', () => {
+        for (const file of FILES(2004)) {
+          for (const name of ['Jason Plato', 'Matt Neal', 'Michael Bentwood']) {
+            expect(rowOf(file, 2, 'Race 2', name)).toBeUndefined();
+          }
+        }
+      });
+
+      it('2009: Dan Eaves has no rows at round 3, where the book never lists him', () => {
+        for (const file of FILES(2009)) {
+          const r3 = require(file).rounds.find(r => r.round === 3);
+          expect(r3.races.flatMap(x => x.results).filter(x => x.driver === 'Dan Eaves')).toEqual([]);
+        }
+      });
+
+      it('cars the race pages show keep their row even when the classification leaves them out', () => {
+        // excluded after the race but present in the race's own timing pages
+        expect(rowOf('../../src/assets/data/season_2006.json', 2, 'Race 2', 'Gordon Shedden')).toMatchObject({pos: 0, laps: 17});
+        expect(rowOf('../../src/assets/data/season_2007.json', 1, 'Race 3', 'Darren Turner')).toMatchObject({pos: 0});
+      });
+    });
   });
 
   // Regression anchors — pin known correct values
