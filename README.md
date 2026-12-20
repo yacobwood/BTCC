@@ -1258,6 +1258,8 @@ Four `carImages/` files (`bensley.webp`, `gilbert.webp`, `halstead.webp`, `sutto
 
 **Pre-2013 car numbers (2004-2012)** - On 2026-12-20 `tools/scraper/archive/padding_rows/car_numbers.py` set every 2004-2012 car number from the round's TSL book (the number printed most often in front of the driver's name). 155 bundled result rows held 0 (111 of them in 2009) and 101 held a wrong number, most in 2011 where John George ran all season on Gordon Shedden's #52 instead of #28. The lap charts and best sector tables name cars by number, so 2,676 bundled entries and 4,063 website entries now show the right driver instead of "Car 28" or someone else. No 2004-2012 race repeats a number now and both copies agree on every row they share. Bundled seasons reach the app in the next AAB; the website copies are live on push.
 
+**Past-season website copies (2009-2012)** - The 2009-2012 `data/results{year}.json` copies held the right race points but lacked 434 rows next to the bundled seasons: most non-finishers and many finishers outside the points. The bundled seasons can't fill them because they mix class results into the races. On 2026-12-20 `tools/scraper/archive/padding_rows/website_copies_fill.py` read each race classification from the TSL books in full and added the 423 drivers the website lacked (0 points, book place or status with laps, gap and best lap). Six 0-point places moved to the book's: 2009 Thruxton Race 3 follows the amended result and 2011 Brands Hatch Race 3 no longer skips P11. Every 2009-2012 race now runs P1 to PN with no gap and `seasonDataIntegrity.test.js` checks it with the official points totals. Live on push, no app release needed.
+
 ---
 
 ## 21. Admin Interface

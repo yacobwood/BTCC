@@ -472,6 +472,87 @@ describe('Season data integrity', () => {
       expect(total('Tom Ingram')).toBe(462);
     });
 
+    // 2009-2012 can't follow the bundled seasons (they mix class results and
+    // class points into the races), so the rows the website copies lacked were
+    // filled from the TSL books on 2026-12-20
+    // (tools/scraper/archive/padding_rows/website_copies_fill.py).
+    describe('2009-2012 (filled from the TSL books)', () => {
+      const BOOK_YEARS = [2009, 2010, 2011, 2012];
+      const raceOf = (year, round, label) => require(`../../data/results${year}.json`).rounds
+        .find(r => r.round === round).races.find(x => x.label === label).results;
+      const rowOf = (year, round, label, name) => raceOf(year, round, label).find(x => sameDriver(x.driver, name));
+
+      for (const year of BOOK_YEARS) {
+        it(`${year}: race points add up to every driver's official total`, () => {
+          const totals = {};
+          for (const race of racesOf(require(`../../data/results${year}.json`))) {
+            for (const x of race.rows) totals[key(x.driver)] = (totals[key(x.driver)] || 0) + (x.points || 0);
+          }
+          const standings = require(`../../src/assets/data/season_${year}.json`).drivers;
+          const bad = standings
+            .map(d => [d.name, d.points, Object.entries(totals)
+              .filter(([k]) => k === key(d.name) || sameDriver(k, d.name)).reduce((a, [, v]) => a + v, 0)])
+            .filter(([, official, got]) => official !== got)
+            .map(([name, official, got]) => `${name}: ${got} vs ${official}`);
+          expect(bad).toEqual([]);
+        });
+
+        it(`${year}: places run 1 to N with no gap, then the non-finishers`, () => {
+          const bad = [];
+          for (const race of racesOf(require(`../../data/results${year}.json`))) {
+            const pos = race.rows.map(x => x.pos || 0);
+            const firstOut = pos.indexOf(0) === -1 ? pos.length : pos.indexOf(0);
+            const placed = pos.slice(0, firstOut);
+            if (placed.some((p, i) => p !== i + 1) || pos.slice(firstOut).some(p => p)) bad.push(race.id);
+          }
+          expect(bad).toEqual([]);
+        });
+
+        it(`${year}: no race repeats a driver or a place and every row has a number and a team`, () => {
+          const bad = [];
+          for (const race of racesOf(require(`../../data/results${year}.json`))) {
+            const nos = race.rows.map(x => x.no);
+            const drivers = race.rows.map(x => x.driver);
+            if (nos.some(n => !n) || new Set(nos).size !== nos.length) bad.push(`${race.id}: car number`);
+            if (drivers.some((d, i) => drivers.slice(0, i).some(e => sameDriver(d, e)))) bad.push(`${race.id}: driver`);
+            if (race.rows.some(x => !x.team)) bad.push(`${race.id}: team`);
+          }
+          expect(bad).toEqual([]);
+        });
+      }
+
+      it('2010 Brands Hatch Race 1: the privateers outside the points are back', () => {
+        expect(raceOf(2010, 3, 'Race 1')).toHaveLength(22);
+        expect(rowOf(2010, 3, 'Race 1', 'Matthew Hamilton')).toMatchObject({pos: 12, no: 98, points: 0});
+        expect(rowOf(2010, 3, 'Race 1', 'Lea Wood')).toMatchObject({pos: 13, no: 43, gap: '+46.011'});
+        expect(rowOf(2010, 3, 'Race 1', 'Martin Depper')).toMatchObject({pos: 15, no: 30, gap: '+105.748'});
+        expect(rowOf(2010, 3, 'Race 1', 'Arthur Forster')).toMatchObject({pos: 0, laps: 15, gap: '+3 Laps'});
+      });
+
+      it('2009 Thruxton Race 3 follows the amended classification: Johnson P13, Bell P14', () => {
+        expect(rowOf(2009, 2, 'Race 3', 'Martin Johnson')).toMatchObject({pos: 13, no: 63, points: 0});
+        expect(rowOf(2009, 2, 'Race 3', 'Martyn Bell')).toMatchObject({pos: 14, gap: '+28.918', points: 0});
+      });
+
+      it('2011 Brands Hatch Race 3: Newsham P11, no empty place', () => {
+        expect(rowOf(2011, 9, 'Race 3', 'Dave Newsham')).toMatchObject({pos: 11, points: 0});
+        expect(rowOf(2011, 9, 'Race 3', 'Liam Griffin')).toMatchObject({pos: 15, points: 0});
+      });
+
+      it('2009 Brands Hatch Race 3: Matt Hamilton P13 and John George retired, with their book teams', () => {
+        expect(rowOf(2009, 10, 'Race 3', 'Matt Hamilton'))
+          .toMatchObject({pos: 13, no: 98, team: 'TH Motorsport with Inten'});
+        expect(rowOf(2009, 10, 'Race 3', 'John George'))
+          .toMatchObject({pos: 0, no: 50, team: 'TH Motorsport Racing with JAG', laps: 0});
+      });
+
+      it('2012 Brands Hatch Race 1: P16-P18 and the non-finishers are back', () => {
+        expect(rowOf(2012, 1, 'Race 1', 'Tony Hughes')).toMatchObject({pos: 16, no: 50, points: 0});
+        expect(rowOf(2012, 1, 'Race 1', 'Tony Gilham')).toMatchObject({pos: 18, laps: 25, gap: '+2 Laps'});
+        expect(rowOf(2012, 1, 'Race 1', 'Aron Taylor-Smith')).toMatchObject({pos: 0, no: 5, laps: 14, gap: '+13 Laps'});
+      });
+    });
+
     // Bundled season faults found by the website rebuild, fixed 2026-12-20 by
     // tools/scraper/archive/padding_rows/season_fixes.py with the TSL books.
     describe('bundled season fixes', () => {

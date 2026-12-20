@@ -204,7 +204,8 @@ Result: 10,691 race rows instead of 9,258 with every race in line with the
 bundled season on places and points. No race repeats a driver or a place
 and every row has its own car number. Nothing outside the race rows
 changes. Re-running changes nothing. 2004-2012 are not rebuilt: the bundled
-copy is not book-checked there on who took part.
+copy is not book-checked there on who took part. 2009-2012 were filled from
+the books instead, see `website_copies_fill.py`.
 
 ## padding_rows/season_fixes.py
 
@@ -273,3 +274,55 @@ chart entries a season in 2004 and 2006-2008 stay "Car N" with the right
 number.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I car_numbers.py 2004 ... 2012 --write`.
+
+## padding_rows/website_copies_fill.py
+
+One-off, run 2026-12-20 after `car_numbers.py` for the 2009-2012 website
+copies `data/results{year}.json`, which `website_copies.py` leaves out.
+Their race points already add up to the official standings for every driver
+but they lacked 434 rows next to the bundled seasons: most non-finishers and
+many finishers outside the points (2009 R1 Race 1 had only the top ten). The
+bundled seasons can't be the source here because they mix a class
+classification into the races ("P11 5pts" for a driver the book doesn't list
+in that race).
+
+So the TSL book is the source. The script reads each race classification in
+full: place or status (DNC counts as not classified), car number, laps, time,
+gap and best lap. The name, place line and timing line of a driver are the
+same line or next to each other in these books. On the rows the website
+already held it agrees with every place and car number. A website row pairs
+with its book entry by car number (already book-checked) else by name. The
+books repeat an initial before some surnames ("Jeff J SMITH") and the script
+drops it.
+
+Per race it adds every driver the book classifies that the website lacks,
+with 0 points and the book's place or status, number, laps, gap and best lap
+(gaps over a minute in seconds like the website, sub-minute laps in the
+race's own format). Name and team come from that driver's other rows in the
+two copies. Four 2009 drivers have no team in either copy, so theirs comes
+from the book's entry (John George "TH Motorsport Racing with JAG", Liam
+McMillan "Maxtreme", Nick Leason "Team AFM", Matt Hamilton "TH Motorsport
+with Inten"). A book line whose name is misprinted ("Alex MacDOWELL" with no
+nationality) takes the driver the car number belongs to that round. A
+0-point website row whose place differs from the book moves to the book's
+place when that place doesn't score: 2009 R2 Race 3 follows the AMENDED
+classification (Martin Johnson P13, Martyn Bell P14) and 2011 R9 Race 3 had
+skipped P11. Non-finishers follow the book's printed order. A website row
+with no team or no timings (`missing_rows.py` adds 2009 rows without them)
+takes them the same way. Run in either order the two scripts give the same
+2009 copy.
+
+Result: 423 rows added (119 in 2009, 119 in 2010, 170 in 2011, 15 in 2012)
+and 6 places moved. Every 2009-2012 race now runs P1 to PN with no gap. It
+checks before writing that every driver's race points still match the
+standings and that no race repeats a driver or a place. Car numbers stay
+unique and every row has a team. An added driver keeps the bundled season's
+number. Re-running changes nothing. An older parser
+(`padding_rows.parse_status`) agrees with every place it can read.
+
+Left as found: 10 website DNF rows on 0 laps that the classification doesn't
+print, such as Martin Johnson in 2009 R10 Races 2 and 3 or Nick Foster in 2012
+R1 Race 3 after the red flag. John Thorne's DNF in 2011
+R10 Race 1 is not added because neither copy has him that season.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I website_copies_fill.py 2009 2010 2011 2012 --write`.
