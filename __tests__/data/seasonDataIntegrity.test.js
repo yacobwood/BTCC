@@ -525,6 +525,88 @@ describe('Season data integrity', () => {
         expect(rowOf(file, 1, 'Race 1', 'Matt Neal').pos).toBe(21);
       });
     });
+
+    // 2004-2012 numbers come from the round's book (car_numbers.py). The lap
+    // charts and best sector tables name cars by number, so they follow too.
+    describe('pre-2013 car numbers', () => {
+      const OLD_YEARS = SEASONS.filter(y => y < 2013);
+      const FILES = y => [`../../src/assets/data/season_${y}.json`, `../../data/results${y}.json`];
+      const raceOf = (file, round, label) => require(file).rounds.find(r => r.round === round)
+        .races.find(x => x.label === label);
+      const lapCar = (race, no) => race.lapChart.flatMap(l => l.order).find(o => o.no === no);
+
+      for (const year of OLD_YEARS) {
+        it(`${year}: every result row has its own number and both copies agree`, () => {
+          const web = new Map(racesOf(require(`../../data/results${year}.json`)).map(r => [r.id, r.rows]));
+          const bad = [];
+          for (const race of racesOf(require(`../../src/assets/data/season_${year}.json`))) {
+            const nos = race.rows.map(x => x.no);
+            if (nos.some(n => !n)) bad.push(`${race.id}: row without a number`);
+            if (new Set(nos).size !== nos.length) bad.push(`${race.id}: repeated number`);
+            for (const s of race.rows) {
+              const w = (web.get(race.id) || []).find(x => sameDriver(x.driver, s.driver));
+              if (w && w.no !== s.no) bad.push(`${race.id} ${s.driver}: #${s.no} vs #${w.no}`);
+            }
+          }
+          expect(bad).toEqual([]);
+        });
+
+        it(`${year}: no lap chart shows one driver under two numbers`, () => {
+          const bad = [];
+          for (const file of FILES(year)) {
+            for (const r of require(file).rounds) {
+              for (const race of r.races) {
+                const byName = {};
+                for (const o of (race.lapChart || []).flatMap(l => l.order)) {
+                  if (/^Car \d+$/.test(o.driver)) continue;
+                  (byName[o.driver] = byName[o.driver] || new Set()).add(o.no);
+                }
+                for (const [name, nos] of Object.entries(byName)) {
+                  if (nos.size > 1) bad.push(`${file} R${r.round} ${race.label} ${name}: ${[...nos]}`);
+                }
+              }
+            }
+          }
+          expect(bad).toEqual([]);
+        });
+      }
+
+      it('2011: John George, Chris James and Tony Hughes carry their book numbers', () => {
+        const season = require('../../src/assets/data/season_2011.json');
+        const nos = name => new Set(season.rounds.flatMap(r => r.races.flatMap(x => x.results))
+          .filter(x => x.driver === name).map(x => x.no));
+        expect([...nos('John George')]).toEqual([28]);
+        expect([...nos('Chris James')]).toEqual([78]);
+        expect([...nos('Tony Hughes')]).toEqual([50]);
+      });
+
+      it('2011: car 99 changed hands at AmD and the lap charts follow it', () => {
+        for (const file of FILES(2011)) {
+          expect(lapCar(raceOf(file, 4, 'Race 1'), 99).driver).toBe('Tom Onslow-Cole');
+          expect(lapCar(raceOf(file, 5, 'Race 1'), 4).driver).toBe('Tom Onslow-Cole');
+          expect(lapCar(raceOf(file, 5, 'Race 1'), 99).driver).toBe('Shaun Hollamby');
+          expect(lapCar(raceOf(file, 6, 'Race 1'), 99).driver).toBe('Martin Byford');
+          expect(lapCar(raceOf(file, 1, 'Race 1'), 28)).toMatchObject({driver: 'John George', team: 'GoMobileUK.com tech-speed'});
+        }
+      });
+
+      it('2010 Brands Hatch: car 16 is Sam Tordoff, not Andrew Jordan (77)', () => {
+        for (const file of FILES(2010)) {
+          expect(lapCar(raceOf(file, 10, 'Race 1'), 16).driver).toBe('Sam Tordoff');
+        }
+        const rows = raceOf('../../src/assets/data/season_2010.json', 1, 'Race 1').results;
+        expect(rows.find(x => x.driver === 'Andrew Jordan').no).toBe(77);
+      });
+
+      it('numbers the archive had wrong now match the book', () => {
+        const row = (y, round, label, name) => raceOf(`../../src/assets/data/season_${y}.json`, round, label)
+          .results.find(x => x.driver === name);
+        expect(row(2005, 3, 'Race 1', 'James Kaye').no).toBe(10);
+        expect(row(2009, 8, 'Race 1', 'Anthony Reid').no).toBe(14); // had Turkington's 4
+        expect(row(2009, 1, 'Race 1', 'Adam Jones').no).toBe(9); // had 0
+        expect(row(2012, 1, 'Race 3', 'John Thorne').no).toBe(66);
+      });
+    });
   });
 
   // Regression anchors — pin known correct values

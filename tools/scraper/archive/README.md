@@ -234,3 +234,42 @@ wrong, with the book as the judge.
 
 Run `website_copies.py` afterwards so the website copies pick up added
 rows. Re-running both changes nothing.
+
+## padding_rows/car_numbers.py
+
+One-off, run 2026-12-20 after `season_fixes.py` for the seasons it left out
+(2004-2012). The book prints a car's number straight before the driver's
+name in the entry list, grid, classifications and speed traps. For each
+round the number printed most often in front of a driver's name (at least 3
+times and 3 times as often as the next) is the driver's number there. That
+works on the older layouts the other tools cannot fully read. "C
+BUTLER-HENDERSON" (2004) and "Aron SMITH" count as the archive's names.
+
+- Result rows take the round's book number. A row for a driver the round's
+  book never prints (the phantom rows below) takes the driver's number from
+  the rest of the season when its own is 0 or wrong. 155 bundled rows held 0
+  (111 in 2009) and 101 held another number. Most were in 2011, where John
+  George ran all season on Gordon Shedden's #52 instead of #28. A number
+  that changed hands stays per round: 2011's #99 at AmD was Tom
+  Onslow-Cole's until Oulton Park. Shaun Hollamby drove it at Croft before
+  Martin Byford took over.
+- Lap chart and best sector entries are named from the round's book numbers
+  with the team of the driver's nearest result row. 2,676 bundled entries
+  and 4,063 website entries changed. Most were "Car N" placeholders left by
+  the wrong result numbers; 2010 Brands Hatch car 16 showed Andrew Jordan
+  (#77) instead of Sam Tordoff.
+
+The website copies already held the book's number on every row they have
+(they lack many 2009-2011 rows), so only their lap charts changed. Now no
+2004-2012 race repeats a number or has a row without one. No lap chart shows
+a driver under two numbers and both copies agree on every row they share.
+Re-running changes nothing.
+
+Left as found: 13 phantom rows of Shaun Hollamby and Martin Byford in 2011
+keep a number the book never gives them, as their season number was another
+car's in those rounds. Some drivers are missing from whole seasons of the
+archive (e.g. John George in 2004 and Martyn Bell in 2008), so 800 to 950 lap
+chart entries a season in 2004 and 2006-2008 stay "Car N" with the right
+number.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I car_numbers.py 2004 ... 2012 --write`.
