@@ -434,8 +434,10 @@ Hatch Race 2, which none of them started.
   (22 bundled and 8 website), so it changes nothing there.
 - `driverStats` follows `padding_rows.py` (29 entries changed). A driver
   with more than one entry in a season (2009 Mat Jackson, 2013 Will Bratt)
-  keeps the stored values: `padding_rows.stats_changes` now skips them, as
-  it had given both of Will Bratt's 2013 entries his whole season.
+  keeps the stored values: `padding_rows.stats_changes` now skips them. The
+  2010-2025 run had given both of Will Bratt's 2013 entries his whole
+  season (26 races each); they are back to 9 and 17 races, his WIX Racing
+  and Rob Austin Racing rows.
 
 Only rows with pos 0 and no points go, so points and standings stay as they
 were. Re-running changes nothing. Rows with a place for a driver the

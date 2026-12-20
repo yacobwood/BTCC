@@ -414,11 +414,17 @@ def stats_changes(season, cleaned, touched, aligned):
     after_r, after_d = recount(cleaned)
     part, adjust = book_counts(cleaned, aligned)
     out, odd = {}, []
+    entries = collections.Counter(s['driver'] for s in season.get('driverStats', []))
     for i, s in enumerate(season.get('driverStats', [])):
         d = s['driver']
         if d not in touched:
             continue
         stored = (s.get('races'), s.get('dnfs'))
+        if entries[d] > 1:
+            # a season split into entries (team change or class): the book's
+            # whole-season count would go into each, so they stay as stored
+            odd.append((d, {'stored': stored, 'entries': entries[d]}))
+            continue
         target = (after_r[d], after_d[d] + adjust[d])
         if part[d]:
             if stored != (after_r[d], after_d[d]):

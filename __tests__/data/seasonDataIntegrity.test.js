@@ -788,6 +788,31 @@ describe('Season data integrity', () => {
       });
     });
 
+    // A season some drivers split into two driverStats entries (team change or
+    // class): no entry may claim the whole season, which would count it twice
+    // (2013 Will Bratt had 26 races in each entry until 2026-12-20).
+    it('no split driverStats entry claims the driver\'s whole season', () => {
+      const bad = [];
+      for (const year of SEASONS) {
+        const season = require(`../../src/assets/data/season_${year}.json`);
+        const rows = {};
+        for (const r of season.rounds) {
+          for (const race of r.races) {
+            if (!RACE_LABELS.has(race.label) || race.label === 'Qualifying Race') continue;
+            for (const x of race.results) rows[x.driver] = (rows[x.driver] || 0) + 1;
+          }
+        }
+        const entries = {};
+        for (const e of season.driverStats || []) (entries[e.driver] = entries[e.driver] || []).push(e);
+        for (const [name, list] of Object.entries(entries)) {
+          if (list.length > 1 && list.some(e => e.races >= rows[name])) bad.push(`${year} ${name}`);
+        }
+      }
+      expect(bad).toEqual([]);
+      const bratt = require('../../src/assets/data/season_2013.json').driverStats.filter(e => e.driver === 'Will Bratt');
+      expect(bratt.map(e => [e.races, e.dnfs])).toEqual([[9, 1], [17, 7]]);
+    });
+
     // 2004-2009 fake DNF rows (pos 0 for a driver who did not take part) cut
     // against the books by old_padding_rows.py, as padding_rows.py did for 2010+.
     describe('pre-2010 fake DNF rows', () => {
