@@ -25316,20 +25316,6 @@
               "points": 0,
               "fl": false,
               "p": false
-            },
-            {
-              "pos": 0,
-              "no": 44,
-              "driver": "Stephen Jelley",
-              "team": "Team RAC",
-              "laps": 0,
-              "time": "",
-              "gap": "+19 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
             }
           ],
           "lapChart": [
@@ -41434,34 +41420,6 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 10,
-              "driver": "Tom Chilton",
-              "team": "Team Aon",
-              "laps": 0,
-              "time": "",
-              "gap": "+15 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 85,
-              "driver": "Dan Eaves",
-              "team": "Cartridge World Carbon Zero Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+15 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
             }
           ],
           "lapChart": [
@@ -43703,20 +43661,6 @@
               "points": 0,
               "fl": false,
               "p": false
-            },
-            {
-              "pos": 0,
-              "no": 85,
-              "driver": "Dan Eaves",
-              "team": "Cartridge World Carbon Zero Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
             }
           ],
           "lapChart": [
@@ -51897,20 +51841,6 @@
               "time": "",
               "gap": "",
               "bestLap": "1:12.475",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 2,
-              "driver": "Mat Jackson",
-              "team": "Racing Silverline",
-              "laps": 0,
-              "time": "",
-              "gap": "+21 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -69670,20 +69600,6 @@
               "time": "",
               "gap": "+8 Laps",
               "bestLap": "1:01.811",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 63,
-              "driver": "Martin Johnson",
-              "team": "Boulevard Team Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+22 Laps",
-              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
@@ -88852,20 +88768,6 @@
               "points": 0,
               "fl": false,
               "p": false
-            },
-            {
-              "pos": 0,
-              "no": 63,
-              "driver": "Martin Johnson",
-              "team": "Boulevard Team Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+18 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
             }
           ],
           "lapChart": [
@@ -91771,20 +91673,6 @@
               "no": 77,
               "driver": "Andrew Jordan",
               "team": "VX Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "+17 Laps",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 0,
-              "no": 63,
-              "driver": "Martin Johnson",
-              "team": "Boulevard Team Racing",
               "laps": 0,
               "time": "",
               "gap": "+17 Laps",

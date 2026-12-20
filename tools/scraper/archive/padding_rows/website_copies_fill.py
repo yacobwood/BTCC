@@ -30,10 +30,10 @@ Per race:
   season. The team is theirs that round else that season, else the entrant
   the book prints (four 2009 drivers have no team in either copy). A
   misprinted name takes the driver the car number belongs to.
-- everything else stays: website rows are never dropped (a few 0-lap DNFs the
-  classification doesn't print, such as 2012 R1 Race 3 Nick Foster after the
-  red flag, are listed) and entries the parser can't read are listed, not
-  added.
+- everything else stays: website rows are never dropped (2012 R1 Race 3 Nick
+  Foster, who retired before the red flag, is listed; non_starters.py removed
+  the 0-lap rows of drivers who never started) and entries the parser can't
+  read are listed, not added.
 Before writing it checks every driver's race points still add up to the
 official standings and no race repeats a driver or a place. Car numbers must
 stay unique with a team on every row. An added driver keeps the car number

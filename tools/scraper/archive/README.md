@@ -320,10 +320,9 @@ unique and every row has a team. An added driver keeps the bundled season's
 number. Re-running changes nothing. An older parser
 (`padding_rows.parse_status`) agrees with every place it can read.
 
-Left as found: 10 website DNF rows on 0 laps that the classification doesn't
-print, such as Martin Johnson in 2009 R10 Races 2 and 3 or Nick Foster in 2012
-R1 Race 3 after the red flag. John Thorne's DNF in 2011
-R10 Race 1 is not added because neither copy has him that season.
+Left as found: John Thorne's DNF in 2011 R10 Race 1 is not added because
+neither copy has him that season. The website's DNF rows on 0 laps that the
+classification doesn't print were non-starters, see `non_starters.py`.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I website_copies_fill.py 2009 2010 2011 2012 --write`.
 
@@ -374,3 +373,35 @@ points. 2005 R1 has no race pages in its book. Archive rows for drivers a race's
 pre-2010 padding rows) stay.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I missing_rows.py 2004 ... 2009 --write`.
+
+## padding_rows/non_starters.py
+
+One-off, run 2026-12-20 after `website_copies_fill.py`. Both copies of
+2009-2012 (bundled seasons and website copies) held rows that read as a
+retirement on 0 laps ("+19 Laps") for drivers the race classification
+doesn't print. A 0-lap retirement is printed in these books (2010 Brands
+Hatch Race 1: "DNF 14 James NASH ... 0"), so these drivers never started.
+The car is on no lap of the race's lap chart either. Some were on the grid
+but didn't take the start (2009 Croft Race 2: Tom Chilton from row 9, Dan
+Eaves from row 10) or were withdrawn before it (Croft Race 3: "Cars 2 & 17
+withdrawn"). Others weren't at that round (2009 Knockhill: James Nash and
+Anthony Reid).
+
+`padding_rows.py` set the rule for 2010-2025: a race a driver didn't start
+has no row, so it doesn't count as a DNF. This applies it here. A row goes
+only when it is a 0-point non-finisher on 0 laps that pairs with no
+classification entry (car number then name). Its car must also be on no lap
+of the copy's lap chart. A driver the race's red-flag sheet prints keeps the
+row: 2012 Brands Hatch Race 3 Nick Foster retired on 0 laps before the
+restart. The bundled copy of his row now carries those 0 laps instead of 15
+laps and a "1:49.081" best lap.
+
+Result: 23 bundled rows (22 in 2009) and 9 website rows removed. Career DNFs
+in `data/driver_careers.json` drop for nine 2009 drivers (Mat Jackson 6 to
+3, James Nash 9 to 6) and Martin Johnson in 2010. `data/drivers.json` Tom
+Chilton 2009 DNFs go from 7 to 6, the bundled season's own count.
+driverStats in 2009-2012 doesn't follow the rows and is left alone. Rows with
+a place or points the book doesn't print (class results in 2009-2011) are a
+different fault and stay. Re-running changes nothing.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I non_starters.py 2009 2010 2011 2012 --write`.

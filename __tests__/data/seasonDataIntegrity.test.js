@@ -551,6 +551,37 @@ describe('Season data integrity', () => {
         expect(rowOf(2012, 1, 'Race 1', 'Tony Gilham')).toMatchObject({pos: 18, laps: 25, gap: '+2 Laps'});
         expect(rowOf(2012, 1, 'Race 1', 'Aron Taylor-Smith')).toMatchObject({pos: 0, no: 5, laps: 14, gap: '+13 Laps'});
       });
+
+      // Rows that read as a retirement on 0 laps for drivers who never started:
+      // the book's classification doesn't print them and the car is on no lap
+      // of the lap chart. Removed from both copies on 2026-12-20
+      // (tools/scraper/archive/padding_rows/non_starters.py).
+      describe('non-starters', () => {
+        const BOTH = y => [`../../src/assets/data/season_${y}.json`, `../../data/results${y}.json`];
+        const rowIn = (file, round, label, name) => require(file).rounds.find(r => r.round === round)
+          .races.find(x => x.label === label).results.find(x => sameDriver(x.driver, name));
+        const GONE = [
+          [2009, 3, 'Race 2', 'Stephen Jelley'], // Donington: not on the grid after his Race 1 retirement
+          [2009, 5, 'Race 2', 'Tom Chilton'], // Croft: on the grid (row 9), never started
+          [2009, 5, 'Race 2', 'Dan Eaves'],
+          [2009, 5, 'Race 3', 'Mat Jackson'], // Croft: "Cars 2 & 17 withdrawn"
+          [2009, 5, 'Race 3', 'Harry Vaulkhard'],
+          [2009, 7, 'Race 1', 'James Nash'], // Knockhill: not at the round
+          [2009, 10, 'Race 3', 'Martin Johnson'],
+          [2010, 10, 'Race 2', 'Martin Johnson'],
+        ];
+        for (const [year, round, label, name] of GONE) {
+          it(`${year} R${round} ${label}: ${name} has no row in either copy`, () => {
+            for (const file of BOTH(year)) expect(rowIn(file, round, label, name)).toBeUndefined();
+          });
+        }
+
+        it('2012 Brands Hatch Race 3: Nick Foster retired on 0 laps before the red flag (both copies)', () => {
+          for (const file of BOTH(2012)) {
+            expect(rowIn(file, 1, 'Race 3', 'Nick Foster')).toMatchObject({pos: 0, no: 18, laps: 0, gap: '+20 Laps', bestLap: ''});
+          }
+        });
+      });
     });
 
     // Bundled season faults found by the website rebuild, fixed 2026-12-20 by

@@ -1262,6 +1262,8 @@ Four `carImages/` files (`bensley.webp`, `gilbert.webp`, `halstead.webp`, `sutto
 
 **Missing drivers (2004-2009)** - Many 2004-2009 races in the archive stopped at the points (2004 Thruxton Race 1 ended at 10th) and drivers who never scored were missing from whole seasons (John George in 2004, Martyn Bell in 2008). On 2026-12-20 `tools/scraper/archive/padding_rows/missing_rows.py` read the older TSL book layouts and added the rest of each race: 461 rows in the bundled seasons (295 finishers below the points and 166 retirements) and 460 in the 2004-2008 website copies (the 2009 one was filled by `website_copies_fill.py`). 22 driver seasons are new and about 3,500 lap chart entries that showed "Car 17" now name the driver. Points and standings stay as they were. Bundled seasons reach the app in the next AAB; the website copies and the career data are live on push.
 
+**Past-season non-starters (2009-2012)** - Both copies of 2009-2012 showed drivers who never started as retirements on 0 laps, so they counted as DNFs (2009 Croft Race 2: Tom Chilton and Dan Eaves were on the grid but never took the start). On 2026-12-20 `tools/scraper/archive/padding_rows/non_starters.py` removed the rows whose driver the book's classification doesn't print and whose car is on no lap of the lap chart: 23 bundled and 9 website rows. Nick Foster's 2012 Brands Hatch Race 3 row stays because the red-flag sheet has him retiring on 0 laps before the restart. Career DNFs drop for ten 2009-2010 driver seasons in `driver_careers.json` and Tom Chilton's 2009 DNFs in `drivers.json` go from 7 to 6. The website copies and career files are live on push; the bundled seasons need the next AAB.
+
 ---
 
 ## 21. Admin Interface
