@@ -1373,6 +1373,10 @@ Fastlane is configured in [fastlane/](fastlane/) for automated builds and metada
 
 **Release nickname (added 2026-08-25):** SettingsScreen shows a display-only "Season {major} · Round {minor} · Lap {patch}" subtitle under the real version number (`raceVersionLabel()`), mapped onto the app's own Season → Round → Lap hierarchy. Purely cosmetic - the real semver above it is still what App Store Connect/Play Console/Gradle actually use, and still gets bumped exactly as described above.
 
+### Vercel (added 2026-12-20)
+
+This repo is linked to a Vercel project named `btcc`, which deployed on every push. The news and article-mirror bots commit about 90 times a day (`[skip ci]` doesn't stop Vercel). The Hobby plan allows 100 deployments a day across the whole account. That left the website repo (btcchub.vercel.app) unable to deploy: its push got "Deployment rate limited - retry in 24 hours". `vercel.json` sets `"git": {"deploymentEnabled": false}` so pushes here no longer trigger a deployment. The Ignored Build Step setting would not have helped, because Vercel counts its cancelled builds towards the quota. Nothing in the app points at the `btcc` project's domain: `/get` is served from GitHub Pages and sign-in links go through Firebase. `__tests__/config/vercelConfig.test.js` fails if the setting is removed.
+
 ---
 
 ## 24. Deep Linking
