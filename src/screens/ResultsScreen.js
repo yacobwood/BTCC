@@ -26,6 +26,7 @@ import GalleryTab from '../components/GalleryTab';
 import {Analytics} from '../utils/analytics';
 import {shareContent} from '../utils/appShare';
 import {formatDriverName} from '../utils/driverName';
+import {useDriverProfileResolver} from '../utils/driverProfiles';
 import {cacheRead, cacheWrite, cacheReadTimestamp} from '../store/cache';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
 import {useTabPressReset} from '../navigation/useTabPressReset';
@@ -245,6 +246,7 @@ export default function ResultsScreen({navigation, route}) {
   const [championship, setChampionship] = useState('btcc'); // 'btcc' | 'independents' | 'jst'
   const [teamsChampionship, setTeamsChampionship] = useState('teams'); // 'teams' | 'independentsTeams' | 'manufacturers'
   const {isFavourite} = useFavouriteDriver();
+  const resolveProfile = useDriverProfileResolver();
   const [standings, setStandings] = useState(null);
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -522,11 +524,30 @@ export default function ResultsScreen({navigation, route}) {
     return computed;
   }, [year, results, standings]);
 
+  // Opens the driver's profile (current grid or former driver) from a
+  // standings/stats row; null when the name has no profile, which leaves the
+  // row a plain View.
+  const profilePressProps = useCallback((name, source) => {
+    const profile = resolveProfile(name);
+    if (!profile) return null;
+    return {
+      activeOpacity: 0.8,
+      onPress: () => {
+        Analytics.driverClicked(profile.name, source, profile.isFormer ? 'former' : 'current');
+        navigation.navigate('DriverDetail', {driver: profile});
+      },
+      accessibilityRole: 'button',
+      accessibilityHint: 'Opens driver profile',
+    };
+  }, [resolveProfile, navigation]);
+
   const renderDriverStanding = useCallback(({item}) => {
     const fav = isFavourite(item.name);
     const isChampion = item.position === 1 && driverChampionClinched;
+    const pressProps = profilePressProps(item.name, 'standings');
+    const Row = pressProps ? TouchableOpacity : View;
     return (
-      <View style={[styles.standingRow, fav && {borderWidth: 1, borderColor: 'rgba(254,189,2,0.5)'}]} accessibilityLabel={`Position ${item.position}${isChampion ? ', Champion' : ''}, ${item.name}, ${item.points} points`}>
+      <Row style={[styles.standingRow, fav && {borderWidth: 1, borderColor: 'rgba(254,189,2,0.5)'}]} accessibilityLabel={`Position ${item.position}${isChampion ? ', Champion' : ''}, ${item.name}, ${item.points} points`} {...pressProps}>
         {isChampion ? (
           <Icon name="emoji-events" size={20} color="#FFD700" style={styles.posIcon} />
         ) : (
@@ -574,9 +595,9 @@ export default function ResultsScreen({navigation, route}) {
             </View>
           )}
         </View>
-      </View>
+      </Row>
     );
-  }, [isFavourite, championship, driverChampionClinched]);
+  }, [isFavourite, championship, driverChampionClinched, profilePressProps]);
 
   const renderTeamStanding = useCallback(({item}) => {
     const isChampion = item.position === 1 && teamChampionClinched;
@@ -626,8 +647,10 @@ export default function ResultsScreen({navigation, route}) {
 
   const renderStat = useCallback(({item, index}) => {
     const fav = isFavourite(item.name);
+    const pressProps = profilePressProps(item.name, 'stats');
+    const Row = pressProps ? TouchableOpacity : View;
     return (
-      <View style={[styles.standingRow, fav && {borderWidth: 1, borderColor: 'rgba(254,189,2,0.5)'}]} accessibilityLabel={`Position ${index + 1}, ${item.name}, ${item.wins} wins`}>
+      <Row style={[styles.standingRow, fav && {borderWidth: 1, borderColor: 'rgba(254,189,2,0.5)'}]} accessibilityLabel={`Position ${index + 1}, ${item.name}, ${item.wins} wins`} {...pressProps}>
         <Text style={[styles.pos, {fontSize: 16}]}>{index + 1}</Text>
         <View style={{flex: 1}}>
           <Text style={[styles.driverName, fav && {color: Colors.yellow}]}>{formatDriverName(item.name)}</Text>
@@ -638,9 +661,9 @@ export default function ResultsScreen({navigation, route}) {
         <Text style={[styles.statCol, {color: '#fff'}]}>{item.poles}</Text>
         <Text style={[styles.statCol, {color: '#A855F7'}]}>{item.fastestLaps}</Text>
         <Text style={[styles.statCol, {color: '#EF4444'}]}>{item.dnfs}</Text>
-      </View>
+      </Row>
     );
-  }, [isFavourite]);
+  }, [isFavourite, profilePressProps]);
 
   const statsHeader = () => (
     <View style={{flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 8, alignItems: 'center'}}>

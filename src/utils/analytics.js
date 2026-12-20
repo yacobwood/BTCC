@@ -68,7 +68,15 @@ export const Analytics = {
   shortOpened: (videoId) => logEvent(fa(),'short_opened', {video_id: videoId}),
   shortsLoadFailed: (errorCode) => logEvent(fa(),'shorts_load_failed', {error_code: errorCode || 'unknown'}),
 
-  driverClicked: (name) => logEvent(fa(),'driver_clicked', {driver_name: name}),
+  // source/driverType are optional so the Grid tab's original call keeps its
+  // payload: source = where the tap came from (records, standings, stats),
+  // driverType = 'current' or 'former' (former = driver_careers.json profile).
+  driverClicked: (name, source, driverType) => logEvent(fa(),'driver_clicked', {driver_name: name, ...(source ? {source} : {}), ...(driverType ? {driver_type: driverType} : {})}),
+  // A drivers/:slug deep link that matches neither the current grid nor any
+  // former driver (bad or out-of-date share link).
+  driverProfileNotFound: (slug) => logEvent(fa(),'driver_profile_not_found', {item_id: (slug ?? '').toString().substring(0, 100), error_code: 'no_match'}),
+  // Exit from a driver profile, with time spent on it.
+  driverProfileClosed: (name, driverType, seconds) => logEvent(fa(),'driver_profile_closed', {driver_name: name, driver_type: driverType, engagement_seconds: seconds}),
   teamClicked: (name) => logEvent(fa(),'team_clicked', {team_name: name}),
   favouriteToggled: (name, added) => logEvent(fa(),'favourite_toggled', {driver_name: name, action: added ? 'added' : 'removed'}),
   setFavouriteDriverProperty: (name) => setUserProperty(fa(),'favourite_driver', name?.substring(0, 36)),

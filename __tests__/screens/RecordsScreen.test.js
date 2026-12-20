@@ -4,7 +4,7 @@ import RecordsScreen from '../../src/screens/RecordsScreen';
 import {renderWithProviders, makeNav} from './testUtils';
 
 jest.mock('../../src/utils/analytics', () => ({
-  Analytics: {screen: jest.fn(), navItemClicked: jest.fn(), scrollToTop: jest.fn()},
+  Analytics: {screen: jest.fn(), navItemClicked: jest.fn(), scrollToTop: jest.fn(), driverClicked: jest.fn()},
 }));
 
 jest.mock('../../src/store/cache', () => ({
@@ -22,6 +22,9 @@ const DRIVERS = [
 
 jest.mock('../../src/api/client', () => ({
   fetchRecords: jest.fn().mockResolvedValue({drivers: DRIVERS}),
+  // Profile lookup (driverProfiles.js) falls back to the bundled files.
+  fetchDrivers: jest.fn().mockResolvedValue(null),
+  fetchDriverCareers: jest.fn().mockResolvedValue(null),
 }));
 
 const nav = makeNav();
@@ -34,6 +37,37 @@ async function goToSection(getByLabelText, label) {
 
 describe('RecordsScreen', () => {
   beforeEach(() => jest.clearAllMocks());
+
+  // ── Driver profiles ──────────────────────────────────────────────────────────
+
+  it('opens the current-grid profile when a current driver row is tapped', async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    const {getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    await waitFor(() => getByText('Tom Ingram'));
+    fireEvent.press(getByText('Tom Ingram'));
+    expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: expect.objectContaining({name: 'Tom Ingram', team: expect.any(String)})});
+    expect(nav.navigate.mock.calls[0][1].driver.isFormer).toBeFalsy();
+    expect(Analytics.driverClicked).toHaveBeenCalledWith('Tom Ingram', 'records', 'current');
+  });
+
+  it('opens a former-driver profile for a driver no longer on the grid', async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    const {getByText, getByLabelText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    // Fixture Turkington has no titles, so he's only on the Wins tab.
+    await waitFor(() => getByLabelText('Wins tab'));
+    fireEvent.press(getByLabelText('Wins tab'));
+    await waitFor(() => getByText('Colin Turkington'));
+    fireEvent.press(getByText('Colin Turkington'));
+    expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: expect.objectContaining({name: 'Colin Turkington', isFormer: true})});
+    expect(Analytics.driverClicked).toHaveBeenCalledWith('Colin Turkington', 'records', 'former');
+  });
+
+  it('leaves a pre-2004 driver with no season archive untappable', async () => {
+    const {getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    await waitFor(() => getByText('Andy Rouse'));
+    fireEvent.press(getByText('Andy Rouse'));
+    expect(nav.navigate).not.toHaveBeenCalled();
+  });
 
   // ── Analytics ────────────────────────────────────────────────────────────────
 

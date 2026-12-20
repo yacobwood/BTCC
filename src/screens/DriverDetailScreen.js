@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -8,7 +8,6 @@ import {
   StyleSheet,
 } from 'react-native';
 
-const BUNDLED_DRIVERS = require('../../data/drivers.json');
 const BUNDLED_CALENDAR = require('../../data/calendar.json');
 const CURRENT_SEASON = BUNDLED_CALENDAR.season;
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -19,8 +18,9 @@ import CareerTimeline from '../components/CareerTimeline';
 import {useFavouriteDriver} from '../store/favouriteDriver';
 import {Analytics} from '../utils/analytics';
 import {formatDriverName} from '../utils/driverName';
-import {fetchResults, fetchStandings, fetchDrivers} from '../api/client';
-import {attachTeamDisplayFields, parseDriverHistory, carThumbCropUrl, formatDate} from '../api/parsers';
+import {findProfileBySlug, driverSlug} from '../utils/driverProfiles';
+import {fetchResults, fetchStandings, fetchDrivers, fetchDriverCareers} from '../api/client';
+import {carThumbCropUrl, formatDate} from '../api/parsers';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
 import {shareContent} from '../utils/appShare';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -47,36 +47,40 @@ function calcAge(dateStr) {
   return age;
 }
 
-// Deep-link lookups read raw JSON directly (not via parseGrid()), so the found
-// driver is missing cls/cardBgUrl/lightCardBg and has unshaped history entries
-// (champion, not isChampion) unless run through the same helpers parseGrid()
-// uses - otherwise the class chip, champion gold styling and header
-// background silently disappear only for deep-linked profiles.
-function shapeDeepLinkedDriver(rawDriver, rawTeams) {
-  if (!rawDriver) return rawDriver;
-  return attachTeamDisplayFields({...rawDriver, history: parseDriverHistory(rawDriver.history)}, rawTeams);
+function plural(n, word) {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
 }
 
 export default function DriverDetailScreen({route, navigation}) {
   const driverParam = route.params?.driver ?? null;
   const slugParam = route.params?.slug ?? null;
-  const [driver, setDriver] = useState(
-    driverParam ?? (slugParam
-      ? shapeDeepLinkedDriver(
-          BUNDLED_DRIVERS.drivers.find(d => d.name.toLowerCase().replace(/\s+/g, '-') === slugParam),
-          BUNDLED_DRIVERS.teams,
-        )
-      : null),
-  );
+  // Deep links resolve through findProfileBySlug: the current grid first (via
+  // parseGrid, so the class chip, champion styling and header background
+  // match a profile opened from the Grid tab), then former drivers.
+  const [driver, setDriver] = useState(driverParam ?? (slugParam ? findProfileBySlug(slugParam) : null));
+  const [lookupDone, setLookupDone] = useState(!slugParam || !!driverParam);
+  const driverRef = useRef(driver);
+  driverRef.current = driver;
 
-  // For deep-link navigation (slug only), refresh driver data from the network
-  // so profile corrections in drivers.json are visible without a rebuild.
+  // For deep-link navigation (slug only), refresh from the network so profile
+  // corrections in drivers.json/driver_careers.json show without a rebuild.
   useEffect(() => {
     if (!slugParam || driverParam) return;
-    fetchDrivers().then(data => {
-      const found = (data?.drivers || []).find(d => d.name.toLowerCase().replace(/\s+/g, '-') === slugParam);
-      if (found) setDriver(shapeDeepLinkedDriver(found, data?.teams));
-    }).catch(() => {});
+    let alive = true;
+    Promise.all([
+      Promise.resolve().then(fetchDrivers).catch(() => null),
+      Promise.resolve().then(fetchDriverCareers).catch(() => null),
+    ]).then(([drivers, careers]) => {
+      if (!alive) return;
+      const found = findProfileBySlug(slugParam, {
+        ...(drivers?.drivers ? {drivers} : {}),
+        ...(careers?.drivers ? {careers} : {}),
+      });
+      if (found) setDriver(found);
+      else if (!driverRef.current) Analytics.driverProfileNotFound(slugParam);
+      setLookupDone(true);
+    });
+    return () => { alive = false; };
   }, []);
 
   // Regression: this used to sit before the hooks below, so a deep-linked
@@ -93,7 +97,10 @@ export default function DriverDetailScreen({route, navigation}) {
 
   useEffect(() => {
     if (!driver) return;
-    Analytics.screen('driver_detail:' + driver.name);
+    const driverType = driver.isFormer ? 'former' : 'current';
+    Analytics.screen('driver_detail:' + driver.name, {driver_type: driverType});
+    const openedAt = Date.now();
+    return () => Analytics.driverProfileClosed(driver.name, driverType, Math.round((Date.now() - openedAt) / 1000));
   }, [driver?.name]);
 
   useFocusEffect(useCallback(() => {
@@ -122,8 +129,25 @@ export default function DriverDetailScreen({route, navigation}) {
     }).catch(() => setLiveSeason({wins: 0, podiums: 0, points: 0, fastestLaps: 0, poles: 0, dnfs: 0}));
   }, [driver?.name, driver?.team]));
 
-  if (!driver) return null;
+  if (!driver) {
+    // A slug matching nobody (a bad or out-of-date link). Blank until the
+    // network lookup has also missed, so a fresh driver doesn't flash this.
+    if (!lookupDone) return null;
+    return (
+      <View style={[styles.container, styles.notFound]}>
+        <Text style={styles.notFoundText}>Driver not found</Text>
+        <TouchableOpacity
+          style={[styles.backBtn, {top: insets.top + 8}]}
+          onPress={() => navigation.goBack()}
+          accessibilityLabel="Go back"
+          accessibilityRole="button">
+          <Icon name="arrow-back" size={24} color="#fff" />
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
+  const isFormer = !!driver.isFormer;
   const history = driver.history || [];
   // Whether the current season is a live season (not yet in history JSON)
   const hasCurrentSeasonInHistory = history.some(h => h.year === CURRENT_SEASON);
@@ -146,16 +170,47 @@ export default function DriverDetailScreen({route, navigation}) {
   // Large variant, not the small one DriversScreen's tile/TeamDetailScreen's
   // roster card use - see driverImages.js's own comment for why these need
   // to be two different bundled sizes now, not one.
-  const bundledImg = getDriverImageLarge(driver.number);
+  // Never for a former driver: photos are keyed by car number, and their old
+  // number may belong to someone on the current grid.
+  const bundledImg = isFormer ? null : getDriverImageLarge(driver.number);
 
   const onShare = async () => {
-    const slug = driver.name.toLowerCase().replace(/\s+/g, '-');
-    await shareContent('driver', driver.name, `${driver.name} - ${CURRENT_SEASON} BTCC\n\nhttps://btcchub.vercel.app/drivers/${slug}?src=driver_detail`);
+    // The website has no former-driver pages yet (drivers/<slug> would 404
+    // for anyone without the app), so a former driver's share links home.
+    const message = isFormer
+      ? `${driver.name} - BTCC career\n\nhttps://btcchub.vercel.app?src=driver_detail`
+      : `${driver.name} - ${CURRENT_SEASON} BTCC\n\nhttps://btcchub.vercel.app/drivers/${driverSlug(driver.name)}?src=driver_detail`;
+    await shareContent('driver', driver.name, message);
   };
+
+  // Footnotes under a former driver's career numbers: what the archive covers
+  // and btcc.net's official all-time count where it is higher.
+  const careerNotes = [];
+  if (isFormer && driver.allTime) {
+    const parts = [plural(driver.allTime.wins, 'win')];
+    if (driver.allTime.championships > 0) parts.push(plural(driver.allTime.championships, 'title'));
+    careerNotes.push(`Official all-time count from btcc.net: ${parts.join(' and ')}.`);
+  }
+  // A career starting in the archive's first season may have earlier ones.
+  if (isFormer && driver.archiveFirstYear && driver.firstYear === driver.archiveFirstYear) {
+    careerNotes.push(`Season figures start in ${driver.archiveFirstYear}, the first season in the app's archive.`);
+  }
+  if (isFormer) {
+    careerNotes.push('*Pole data for older seasons is incomplete, so poles are a minimum.');
+  }
 
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={{paddingBottom: 30 + CHAT_FAB_CLEARANCE}}>
+        {isFormer ? (
+          // No photo, number, car or bio for a former driver, so a compact
+          // name header instead of the square photo one.
+          <View style={[styles.formerHeader, {paddingTop: insets.top + 64}]}>
+            <Text style={styles.formerKicker}>FORMER BTCC DRIVER</Text>
+            <Text style={styles.formerName}>{formatDriverName(driver.name)}</Text>
+          </View>
+        ) : (
+        <>
         {/* Header */}
         <View style={styles.headerBg}>
           {driver.cardBgUrl ? (
@@ -208,9 +263,19 @@ export default function DriverDetailScreen({route, navigation}) {
             />
           </View>
         ) : null}
+        </>
+        )}
 
         <View style={styles.content}>
           {/* Key facts */}
+          {isFormer ? (
+            <View style={styles.keyFacts}>
+              <View style={styles.statsRow}>
+                {driver.lastYear ? <StatBox label="Last season" value={String(driver.lastYear)} /> : null}
+                {driver.lastTeam ? <StatBox label="Last team" value={driver.lastTeam} /> : null}
+              </View>
+            </View>
+          ) : (
           <View style={styles.keyFacts}>
             <View style={styles.statsRow}>
               {driver.nationality ? <StatBox label="Nationality" value={driver.nationality} /> : null}
@@ -224,6 +289,7 @@ export default function DriverDetailScreen({route, navigation}) {
               </View>
             )}
           </View>
+          )}
 
           {/* Bio */}
           {driver.bio ? (
@@ -268,7 +334,7 @@ export default function DriverDetailScreen({route, navigation}) {
                   <View style={styles.careerDivider} />
                   <CareerStat label="Podiums" value={totalPodiums} />
                   <View style={styles.careerDivider} />
-                  <CareerStat label="Poles" value={totalPoles} />
+                  <CareerStat label={isFormer ? 'Poles*' : 'Poles'} value={totalPoles} />
                   <View style={styles.careerDivider} />
                   <CareerStat label="Fastest Laps" value={totalFL} />
                 </View>
@@ -294,6 +360,11 @@ export default function DriverDetailScreen({route, navigation}) {
                   <View style={styles.careerDivider} />
                   <CareerStat label="DNFs" value={totalDNFs} />
                 </View>
+                {careerNotes.length > 0 && (
+                  <View style={styles.careerNotes}>
+                    {careerNotes.map(note => <Text key={note} style={styles.careerNote}>{note}</Text>)}
+                  </View>
+                )}
               </View>
 
               <CareerTimeline history={history} />
@@ -481,6 +552,19 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.outline,
   },
   name: {color: '#fff', fontSize: 20, fontWeight: '900'},
+  // Former drivers: paddingTop is set inline (safe-area inset + room for the
+  // floating back/share buttons).
+  formerHeader: {
+    paddingHorizontal: 16,
+    paddingBottom: 18,
+    backgroundColor: Colors.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.outline,
+  },
+  formerKicker: {color: Colors.yellow, fontSize: 11, fontWeight: '800', letterSpacing: 2, marginBottom: 6},
+  formerName: {color: '#fff', fontSize: 26, fontWeight: '900'},
+  notFound: {justifyContent: 'center', alignItems: 'center'},
+  notFoundText: {color: Colors.textSecondary, fontSize: 15, fontWeight: '700'},
   // Wraps the stat-tile rows so every gap in this section is the same 16px:
   // `content`'s own padding supplies the gap above the first row, `gap`
   // supplies the row-to-row gap, and marginBottom supplies the gap below -
@@ -513,6 +597,8 @@ const styles = StyleSheet.create({
   careerStatBox: {flex: 1, alignItems: 'center', paddingVertical: 4},
   careerStatValue: {color: '#fff', fontSize: 20, fontWeight: '900'},
   careerStatLabel: {color: Colors.textSecondary, fontSize: 10, fontWeight: '700', marginTop: 2},
+  careerNotes: {marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(42,45,68,0.6)', gap: 4},
+  careerNote: {color: Colors.textSecondary, fontSize: 11, lineHeight: 16},
 
   // Season history
   historyRow: {

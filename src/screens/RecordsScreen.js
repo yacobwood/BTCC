@@ -16,6 +16,7 @@ import {cacheRead} from '../store/cache';
 import {useFavouriteDriver} from '../store/favouriteDriver';
 import {Analytics} from '../utils/analytics';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
+import {useDriverProfileResolver} from '../utils/driverProfiles';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const MIN_STARTS = 30;
@@ -63,6 +64,7 @@ export default function RecordsScreen({navigation}) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [allDrivers, setAllDrivers] = useState([]);
   const {isFavourite} = useFavouriteDriver();
+  const resolveProfile = useDriverProfileResolver();
 
   const listRef = useRef(null);
   const tabRowRef = useRef(null);
@@ -128,8 +130,21 @@ export default function RecordsScreen({navigation}) {
     const rank = data.filter(d => d[sortDef.key] > item[sortDef.key]).length + 1;
     const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
     const barWidth = item[sortDef.key] / maxVal;
+    // Current or former driver profile when one exists; pre-2004 drivers with
+    // only all-time totals have none, so their row stays a plain View.
+    const profile = resolveProfile(item.driver);
+    const Row = profile ? TouchableOpacity : View;
+    const rowProps = profile ? {
+      activeOpacity: 0.8,
+      onPress: () => {
+        Analytics.driverClicked(profile.name, 'records', profile.isFormer ? 'former' : 'current');
+        navigation.navigate('DriverDetail', {driver: profile});
+      },
+      accessibilityRole: 'button',
+      accessibilityHint: 'Opens driver profile',
+    } : {};
     return (
-      <View style={[styles.row, fav && styles.rowFav]}>
+      <Row style={[styles.row, fav && styles.rowFav]} {...rowProps}>
         <View style={{flexDirection: 'row', alignItems: 'center', marginBottom: 8}}>
           <Text
             style={[styles.pos, {fontSize: medal ? 18 : 15}]}
@@ -147,7 +162,7 @@ export default function RecordsScreen({navigation}) {
           <View style={{flex: 1 - barWidth}} />
         </View>
         <Text style={styles.sub}>{sortDef.sub(item)}</Text>
-      </View>
+      </Row>
     );
   };
 

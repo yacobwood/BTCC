@@ -32,6 +32,7 @@ import {
   fetchBlacklist,
   fetchMerchStores,
   fetchPartners,
+  fetchDriverCareers,
   fetchGallery,
   fetchGalleryAlbum,
   fetchSessionAnalysis,
@@ -988,6 +989,41 @@ describe('fetchPartners', () => {
     global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(cached)});
     await fetchPartners();
     expect(cacheRead).toHaveBeenCalledWith('partners', 48 * 60 * 60 * 1000);
+  });
+});
+
+describe('fetchDriverCareers', () => {
+  it('fetches from driver_careers.json', async () => {
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve({years: [2004, 2025], drivers: []})});
+    await fetchDriverCareers();
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('driver_careers.json'));
+  });
+
+  it('returns the live file when the fetch succeeds', async () => {
+    const live = {years: [2004, 2026], drivers: [{name: 'New Former', slug: 'new-former', history: []}]};
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(live)});
+    expect(await fetchDriverCareers()).toEqual(live);
+  });
+
+  it('falls back to the bundled file when the response has no drivers list', async () => {
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve({})});
+    const result = await fetchDriverCareers();
+    expect(result.drivers.some(d => d.name === 'Jason Plato')).toBe(true);
+  });
+
+  it('falls back to the bundled file when fetch fails and no cache exists', async () => {
+    global.fetch.mockRejectedValueOnce(new Error('network error'));
+    cacheRead.mockResolvedValueOnce(null);
+    const result = await fetchDriverCareers();
+    expect(result.drivers.length).toBeGreaterThan(100);
+  });
+
+  it('uses a bounded 24h cache, not staleFirst', async () => {
+    const cached = {years: [2004, 2025], drivers: []};
+    cacheRead.mockResolvedValueOnce(cached);
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(cached)});
+    await fetchDriverCareers();
+    expect(cacheRead).toHaveBeenCalledWith('driver_careers', 24 * 60 * 60 * 1000);
   });
 });
 

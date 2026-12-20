@@ -7,6 +7,7 @@ const BASE_GITHUB = 'https://raw.githubusercontent.com/yacobwood/BTCC/main/data'
 const BUNDLED_CALENDAR = require('../../data/calendar.json');
 const BUNDLED_CALENDAR_2027 = require('../../data/calendar2027.json');
 const BUNDLED_DRIVERS = require('../../data/drivers.json');
+const BUNDLED_DRIVER_CAREERS = require('../../data/driver_careers.json');
 const BUNDLED_BLACKLIST = require('../../data/blacklist.json');
 const BUNDLED_MERCH = require('../../data/merch.json');
 const BUNDLED_PARTNERS = require('../../data/partners.json');
@@ -190,6 +191,18 @@ export async function fetchMerchStores() {
     return data.stores || {};
   } catch {
     return BUNDLED_MERCH.stores || {};
+  }
+}
+
+// Former-driver careers (tools/scraper/build_driver_careers.py). Past seasons
+// rarely change, so a day-old cache is fine; the bundled copy covers a cold
+// install with no network.
+export async function fetchDriverCareers() {
+  try {
+    const data = await fetchJson(`${BASE_GITHUB}/driver_careers.json`, 'driver_careers', false, /* staleFallback */ true, /* staleFirst */ false, 24 * 60 * 60 * 1000);
+    return data?.drivers ? data : BUNDLED_DRIVER_CAREERS;
+  } catch {
+    return BUNDLED_DRIVER_CAREERS;
   }
 }
 

@@ -6,7 +6,7 @@ import {renderWithProviders, makeNav, makeRoute} from './testUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 jest.mock('../../src/utils/analytics', () => ({
-  Analytics: {screen: jest.fn(), resultsYearChanged: jest.fn(), resultsTabChanged: jest.fn(), resultsChampionshipChanged: jest.fn(), pullToRefresh: jest.fn(), scrollToTop: jest.fn(), contentShared: jest.fn()},
+  Analytics: {screen: jest.fn(), driverClicked: jest.fn(), resultsYearChanged: jest.fn(), resultsTabChanged: jest.fn(), resultsChampionshipChanged: jest.fn(), pullToRefresh: jest.fn(), scrollToTop: jest.fn(), contentShared: jest.fn()},
 }));
 
 jest.mock('../../src/api/client', () => ({
@@ -50,6 +50,13 @@ jest.mock('../../src/assets/seasonData', () => ({
   getSeasonData: jest.fn(),
 }));
 
+// Profile lookup stubbed so each test decides which names have a profile
+// (driverProfiles.js has its own tests against the real data files).
+const mockResolveProfile = jest.fn(() => null);
+jest.mock('../../src/utils/driverProfiles', () => ({
+  useDriverProfileResolver: () => mockResolveProfile,
+}));
+
 const {fetchStandings, fetchResults} = require('../../src/api/client');
 const {parseStandings, parseResults} = require('../../src/api/parsers');
 const {getSeasonData} = require('../../src/assets/seasonData');
@@ -77,6 +84,8 @@ function renderResults(routeParams = {}) {
 describe('ResultsScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockResolveProfile.mockReset();
+    mockResolveProfile.mockReturnValue(null);
     // Make InteractionManager.runAfterInteractions synchronous so deferred loads
     // execute immediately in tests, preventing results state from staying undefined.
     jest.spyOn(InteractionManager, 'runAfterInteractions').mockImplementation(cb => {
@@ -155,6 +164,49 @@ describe('ResultsScreen', () => {
   // ── Bundled year data ────────────────────────────────────────────────────────
   // Navigate to 2025 explicitly via the Previous season button so applyBundledYear
   // is called regardless of which year the component defaults to on startup.
+
+  // ── Driver profiles ─────────────────────────────────────────────────────────
+
+  it('opens the driver profile when a standings row is tapped', async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    const profile = {name: 'Ashley Sutton', team: 'NAPA Racing UK'};
+    mockResolveProfile.mockImplementation(name => (name === 'Ashley SUTTON' ? profile : null));
+    parseStandings.mockReturnValue({
+      drivers: [{position: 1, name: 'Ashley SUTTON', team: 'NAPA Racing UK', points: 377}],
+      teams: [], season: '2026', round: 9, venue: 'Silverstone',
+    });
+    const {findByText} = renderResults();
+    fireEvent.press(await findByText('Ashley SUTTON'));
+    expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: profile});
+    expect(Analytics.driverClicked).toHaveBeenCalledWith('Ashley Sutton', 'standings', 'current');
+  });
+
+  it('leaves a standings row with no profile untappable', async () => {
+    mockResolveProfile.mockReturnValue(null);
+    parseStandings.mockReturnValue({
+      drivers: [{position: 1, name: 'Guest Driver', team: 'Guest Team', points: 1}],
+      teams: [], season: '2026', round: 9, venue: 'Silverstone',
+    });
+    const {findByText} = renderResults();
+    fireEvent.press(await findByText('Guest DRIVER'));
+    expect(nav.navigate).not.toHaveBeenCalled();
+  });
+
+  it("opens a former driver's profile from a past season's Stats row", async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    const former = {name: 'Jake Hill', isFormer: true, history: []};
+    mockResolveProfile.mockImplementation(name => (name === 'Jake Hill' ? former : null));
+    getSeasonData.mockReturnValue({
+      ...BUNDLED_2025,
+      driverStats: [{driver: 'Jake Hill', team: 'Laser Tools Racing', wins: 4, podiums: 9, poles: 1, fastestLaps: 2, dnfs: 3}],
+    });
+    const {getByLabelText, findByText} = renderResults();
+    await waitFor(() => getByLabelText('Previous season'));
+    fireEvent.press(getByLabelText('Previous season'));
+    fireEvent.press(await findByText('Jake HILL'));
+    expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: former});
+    expect(Analytics.driverClicked).toHaveBeenCalledWith('Jake Hill', 'stats', 'former');
+  });
 
   it('shows driver name from bundled standings', async () => {
     const {getAllByText, getByLabelText} = renderResults();

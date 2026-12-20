@@ -205,6 +205,17 @@ describe('linking config', () => {
   const {getStateFromPath} = require('@react-navigation/native');
   const {linking} = require('../../src/navigation/AppNavigator');
 
+  // DriverDetail is also registered in the Results and More stacks (so
+  // Records/standings rows open profiles in place); the share-link path must
+  // still land on the Grid tab's copy, the only one with a configured path.
+  it('resolves "drivers/:slug" to the Grid tab\'s DriverDetail, including a former driver\'s slug', () => {
+    const state = linking.getStateFromPath('drivers/jason-plato', linking.config);
+    expect(state.routes.map(r => r.name)).toEqual(['Grid']);
+    const leaf = state.routes[0].state.routes[state.routes[0].state.routes.length - 1];
+    expect(leaf.name).toBe('DriverDetail');
+    expect(leaf.params).toEqual({slug: 'jason-plato'});
+  });
+
   it('resolves a bare "results" path to the Results tab\'s list screen', () => {
     const state = getStateFromPath('results', linking.config);
     const resultsRoute = state.routes.find(r => r.name === 'Results');

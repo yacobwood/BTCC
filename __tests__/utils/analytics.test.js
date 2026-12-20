@@ -186,6 +186,32 @@ describe('Analytics', () => {
       expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'driver_clicked', {driver_name: 'Tom Ingram'});
     });
 
+    it('driverClicked adds source and driver_type when given', () => {
+      Analytics.driverClicked('Jason Plato', 'records', 'former');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'driver_clicked', {
+        driver_name: 'Jason Plato',
+        source: 'records',
+        driver_type: 'former',
+      });
+    });
+
+    it('driverProfileNotFound logs the slug with error_code no_match', () => {
+      Analytics.driverProfileNotFound('no-such-driver');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'driver_profile_not_found', {
+        item_id: 'no-such-driver',
+        error_code: 'no_match',
+      });
+    });
+
+    it('driverProfileClosed logs driver, type and seconds on screen', () => {
+      Analytics.driverProfileClosed('Jason Plato', 'former', 12);
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'driver_profile_closed', {
+        driver_name: 'Jason Plato',
+        driver_type: 'former',
+        engagement_seconds: 12,
+      });
+    });
+
     it('teamClicked logs team_name', () => {
       Analytics.teamClicked('Team Vertu');
       expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'team_clicked', {team_name: 'Team Vertu'});

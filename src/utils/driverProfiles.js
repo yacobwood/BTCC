@@ -1,0 +1,141 @@
+import {useCallback, useEffect, useState} from 'react';
+import {parseGrid, parseDriverHistory} from '../api/parsers';
+import {fetchDrivers, fetchDriverCareers} from '../api/client';
+
+const BUNDLED_DRIVERS = require('../../data/drivers.json');
+// Built by tools/scraper/build_driver_careers.py from the bundled season
+// archives: every driver in a season's official standings, one row per
+// season. data/drivers.json only carries the current grid, so this is what
+// gives a former driver (Jason Plato, Jake Hill, ...) a profile at all.
+const BUNDLED_CAREERS = require('../../data/driver_careers.json');
+
+// The archives' only accented names are Árón Taylor-Smith and Laurent Aïello;
+// the map covers the common Latin accents so a new signing doesn't silently
+// lose a letter. Anything else outside a-z/0-9 is dropped, which also folds
+// the curly apostrophe in "Paul O’Neill" into "O'Neill". Explicit rather than
+// String.prototype.normalize, which Hermes doesn't guarantee.
+const ACCENTS = {
+  'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a',
+  'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+  'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i',
+  'ó': 'o', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', 'ø': 'o',
+  'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u',
+  'ñ': 'n', 'ç': 'c', 'ý': 'y', 'ÿ': 'y',
+};
+
+// Spelling-insensitive identity for a driver name, so every source's spelling
+// resolves to one person: "Ashley SUTTON" (standings feed), "Daryl DeLeon"
+// (records.json) and "Árón Taylor-smith" all match their drivers.json entry.
+export function driverKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^\x00-\x7f]/g, c => ACCENTS[c] || '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+// The slug DriverDetailScreen has always used for share links and the
+// drivers/:slug deep link. build_driver_careers.py writes the same slug.
+export function driverSlug(name) {
+  return String(name || '').toLowerCase().replace(/\s+/g, '-');
+}
+
+// A former driver in the shape DriverDetailScreen renders. No number, photo,
+// team or car on purpose: the photo lookup is keyed by car number, so an old
+// number would show whoever races with it now.
+// archiveFirstYear: the careers file's first season (years[0]); a career that
+// starts there may have earlier seasons the archive doesn't hold.
+export function shapeFormerDriver(career, archiveFirstYear = null) {
+  const history = parseDriverHistory(career.history);
+  const years = history.map(h => h.year);
+  const latest = history.reduce((a, h) => (!a || h.year > a.year ? h : a), null);
+  return {
+    name: career.name,
+    slug: career.slug || driverSlug(career.name),
+    isFormer: true,
+    history,
+    firstYear: years.length ? Math.min(...years) : null,
+    lastYear: years.length ? Math.max(...years) : null,
+    lastTeam: latest?.team || '',
+    allTime: career.allTime || null,
+    archiveFirstYear,
+  };
+}
+
+// WeakMap so each careers payload (bundled or fetched) is indexed once.
+const careerIndexCache = new WeakMap();
+function careerIndex(careers) {
+  if (!careers || typeof careers !== 'object') return new Map();
+  let index = careerIndexCache.get(careers);
+  if (!index) {
+    index = new Map();
+    for (const c of careers.drivers || []) {
+      for (const n of [c.name, ...(c.aliases || [])]) {
+        const k = driverKey(n);
+        if (k && !index.has(k)) index.set(k, c);
+      }
+    }
+    careerIndexCache.set(careers, index);
+  }
+  return index;
+}
+
+// Current grid parsed once per drivers payload: list screens resolve a name
+// on every row render. parseGrid gives the same object the Grid tab passes,
+// so a profile opened from a list matches one opened from a driver tile.
+const currentIndexCache = new WeakMap();
+function currentIndex(drivers) {
+  if (!drivers?.drivers) return {byKey: new Map(), bySlug: new Map()};
+  let index = currentIndexCache.get(drivers);
+  if (!index) {
+    index = {byKey: new Map(), bySlug: new Map()};
+    for (const d of parseGrid(drivers).drivers) {
+      index.byKey.set(driverKey(d.name), d);
+      index.bySlug.set(driverSlug(d.name), d);
+    }
+    currentIndexCache.set(drivers, index);
+  }
+  return index;
+}
+
+// The profile a driver name from anywhere in the app should open: the current
+// grid entry when they're on it, otherwise their former-driver career,
+// otherwise null (no profile, so callers leave the row untappable).
+export function resolveDriverProfile(name, {drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+  const key = driverKey(name);
+  if (!key) return null;
+  const current = currentIndex(drivers).byKey.get(key);
+  if (current) return current;
+  const career = careerIndex(careers).get(key);
+  return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
+}
+
+// Same precedence for the drivers/:slug deep link.
+export function findProfileBySlug(slug, {drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+  if (!slug) return null;
+  const current = currentIndex(drivers).bySlug.get(slug);
+  if (current) return current;
+  const career = (careers?.drivers || []).find(c => (c.slug || driverSlug(c.name)) === slug);
+  return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
+}
+
+// For list screens (Records, Results standings): resolves from the bundled
+// files straight away, then from the network copies once they arrive, so a
+// data fix pushed to main reaches profiles without an app release.
+export function useDriverProfileResolver() {
+  const [sources, setSources] = useState({drivers: BUNDLED_DRIVERS, careers: BUNDLED_CAREERS});
+  useEffect(() => {
+    let alive = true;
+    Promise.all([
+      Promise.resolve().then(fetchDrivers).catch(() => null),
+      Promise.resolve().then(fetchDriverCareers).catch(() => null),
+    ]).then(([drivers, careers]) => {
+      if (!alive) return;
+      setSources(prev => ({
+        drivers: drivers?.drivers ? drivers : prev.drivers,
+        careers: careers?.drivers ? careers : prev.careers,
+      }));
+    });
+    return () => { alive = false; };
+  }, []);
+  return useCallback(name => resolveDriverProfile(name, sources), [sources]);
+}

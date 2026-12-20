@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+Build data/driver_careers.json: a season-by-season BTCC record for every
+driver in the bundled season archives (src/assets/data/season_{year}.json).
+The app's former-driver profile pages (DriverDetailScreen) read it, since
+data/drivers.json only carries the current grid.
+
+Where each season row comes from:
+  - pos, points, wins, team: the season's official standings table
+    (`drivers` in the season file). That is the table the Results tab shows,
+    so a profile never disagrees with it. Summing race rows does not give the
+    same table: amended results, penalties and the full countback (reg
+    1.6.9-1.6.10) move points and places in most seasons (2009 and 2018 most).
+  - podiums, poles, fastestLaps, dnfs: career_stats.compute_year_standings,
+    the same computation behind data/drivers.json history. Poles are a floor:
+    pole flags are missing for many historical rounds.
+  - champion: official position 1.
+
+Per driver, `allTime` carries btcc.net's official all-time wins and titles
+from data/records.json (written daily by scrape_btcc_stats.py). It is only
+set when the driver's first archived season is the archive's first year (so
+they may have raced before it) and the official figure is higher than the
+archive's own total.
+
+Usage:
+    python build_driver_careers.py          # writes data/driver_careers.json
+    python build_driver_careers.py --check  # exit 1 if the file is out of date
+"""
+import json
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+import career_stats as cs
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+SEASON_DIR = REPO_ROOT / "src" / "assets" / "data"
+DATA_DIR = REPO_ROOT / "data"
+OUT_PATH = DATA_DIR / "driver_careers.json"
+RECORDS_PATH = DATA_DIR / "records.json"
+
+# Season standings spell a few drivers differently across years, which would
+# otherwise split one career into two profiles. Keyed by the spelling after
+# career_stats.DRIVER_NAME_ALIASES. The long form is canonical, matching the
+# project's convention (scrape_btcc_stats.NAME_ALIASES maps "Dan Rowbottom"
+# to "Daniel Rowbottom").
+CAREER_NAME_ALIASES = {
+    "Rob Huff": "Robert Huff",     # season_2024; 2004/2017/2023 say Robert
+    "Dan Welch": "Daniel Welch",   # season_2016; 2011-2015 and 2018 say Daniel
+}
+
+HISTORY_KEYS = ("pos", "points", "wins", "podiums", "poles", "fastestLaps", "dnfs")
+
+
+def name_key(name):
+    """Spelling-insensitive identity: accents, case, spaces and punctuation
+    dropped, so "Daryl DeLeon" == "Daryl De Leon" and "Árón Taylor-smith" ==
+    "Árón Taylor-Smith". Only used here to match records.json entries; the
+    app's own lookup is driverKey() in src/utils/driverProfiles.js."""
+    ascii_name = unicodedata.normalize("NFD", name or "").encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", ascii_name.lower())
+
+
+def slugify(name):
+    """Same slug DriverDetailScreen builds for share links and deep links."""
+    return re.sub(r"\s+", "-", name.lower())
+
+
+def canonical_name(raw):
+    name = cs.DRIVER_NAME_ALIASES.get(raw.strip(), raw.strip())
+    return CAREER_NAME_ALIASES.get(name, name)
+
+
+def season_years():
+    years = []
+    for path in SEASON_DIR.glob("season_*.json"):
+        m = re.fullmatch(r"season_(\d{4})\.json", path.name)
+        if m:
+            years.append(int(m.group(1)))
+    return sorted(years)
+
+
+def build_careers(years=None, records=None):
+    years = years or season_years()
+    if records is None:
+        records = json.loads(RECORDS_PATH.read_text())["drivers"]
+
+    careers = {}      # canonical name -> {"name", "aliases", "history"}
+    for year in years:
+        season = json.loads((SEASON_DIR / f"season_{year}.json").read_text())
+        computed = cs.compute_year_standings(season["rounds"])
+        for row in season["drivers"]:
+            raw = (row.get("name") or "").strip()
+            if not raw:
+                continue
+            name = canonical_name(raw)
+            # compute_year_standings keys by career_stats.get_driver(), which
+            # title-cases surnames ("MacDowall" -> "Macdowall"), so look the
+            # computed stats up by that key, not the display name.
+            c = computed.get(cs.get_driver({"driver": raw})) or computed.get(name) or {}
+            entry = {
+                "year": year,
+                "team": (row.get("team") or "").strip(),
+                "pos": row.get("position") or 0,
+                "points": row.get("points") or 0,
+                "wins": row.get("wins") or 0,
+                "podiums": c.get("podiums", 0),
+                "poles": c.get("poles", 0),
+                "fastestLaps": c.get("fastestLaps", 0),
+                "dnfs": c.get("dnfs", 0),
+            }
+            if entry["pos"] == 1:
+                entry["champion"] = True
+            career = careers.setdefault(name, {"name": name, "aliases": set(), "history": []})
+            if raw != name:
+                career["aliases"].add(raw)
+            career["history"].append(entry)
+
+    # Official all-time figures, matched on every spelling the driver has had.
+    official = defaultdict(lambda: {"wins": 0, "championships": 0})
+    for r in records:
+        o = official[name_key(r["driver"])]
+        o["wins"] = max(o["wins"], r.get("wins") or 0)
+        o["championships"] = max(o["championships"], r.get("championships") or 0)
+
+    first_year = years[0] if years else None
+    out = []
+    for name in sorted(careers, key=lambda n: (name_key(n), n)):
+        career = careers[name]
+        history = sorted(career["history"], key=lambda h: h["year"])
+        driver = {"name": name, "slug": slugify(name)}
+        aliases = sorted(career["aliases"])
+        if aliases:
+            driver["aliases"] = aliases
+        driver["history"] = history
+
+        if history[0]["year"] == first_year:
+            keys = {name_key(n) for n in [name, *aliases]}
+            off_wins = max((official[k]["wins"] for k in keys if k in official), default=0)
+            off_titles = max((official[k]["championships"] for k in keys if k in official), default=0)
+            arch_wins = sum(h["wins"] for h in history)
+            arch_titles = sum(1 for h in history if h.get("champion"))
+            if off_wins > arch_wins or off_titles > arch_titles:
+                driver["allTime"] = {"wins": max(off_wins, arch_wins), "championships": max(off_titles, arch_titles)}
+        out.append(driver)
+
+    return {"years": [years[0], years[-1]] if years else [], "drivers": out}
+
+
+def render(data):
+    """One driver per line: small enough to bundle, readable in a diff."""
+    head = json.dumps({"years": data["years"]}, ensure_ascii=False)[:-1]
+    lines = [json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in data["drivers"]]
+    return head + ',"drivers":[\n' + ",\n".join(lines) + "\n]}\n"
+
+
+def main():
+    text = render(build_careers())
+    if "--check" in sys.argv:
+        current = OUT_PATH.read_text() if OUT_PATH.exists() else ""
+        if current != text:
+            print(f"{OUT_PATH.relative_to(REPO_ROOT)} is out of date: run python build_driver_careers.py")
+            sys.exit(1)
+        print("driver_careers.json is up to date")
+        return
+    OUT_PATH.write_text(text)
+    data = json.loads(text)
+    print(f"Wrote {OUT_PATH.relative_to(REPO_ROOT)}: {len(data['drivers'])} drivers, "
+          f"{data['years'][0]}-{data['years'][1]}, {len(text.encode()) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

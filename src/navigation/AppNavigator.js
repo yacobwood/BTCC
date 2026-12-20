@@ -86,6 +86,10 @@ function ResultsStack() {
       <Stack.Screen name="RoundResults" component={RoundResultsScreen} />
       <Stack.Screen name="GalleryAlbum" component={GalleryAlbumScreen} />
       <Stack.Screen name="Records" component={RecordsScreen} />
+      {/* Standings, stats and Records rows open profiles in place, so back
+          returns to the list rather than jumping to the Grid tab. The
+          drivers/:slug deep link still targets the Grid tab's copy. */}
+      <Stack.Screen name="DriverDetail" component={DriverDetailScreen} />
     </Stack.Navigator>
   );
 }
@@ -101,6 +105,8 @@ function MoreStack() {
       <Stack.Screen name="Radio" component={RadioScreen} />
       <Stack.Screen name="Podcasts" component={PodcastsScreen} />
       <Stack.Screen name="Records" component={RecordsScreen} />
+      {/* Records rows open profiles; see ResultsStack. */}
+      <Stack.Screen name="DriverDetail" component={DriverDetailScreen} />
       <Stack.Screen name="Partners" component={PartnersScreen} />
       <Stack.Screen name="Merch" component={MerchScreen} />
       <Stack.Screen name="Roadmap" component={RoadmapScreen} />

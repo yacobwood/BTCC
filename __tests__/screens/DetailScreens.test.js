@@ -10,16 +10,23 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 jest.mock('../../src/utils/analytics', () => ({
-  Analytics: {screen: jest.fn(), favouriteToggled: jest.fn()},
+  Analytics: {screen: jest.fn(), favouriteToggled: jest.fn(), driverProfileClosed: jest.fn(), driverProfileNotFound: jest.fn()},
 }));
 
 jest.mock('../../src/api/client', () => ({
   fetchResults: jest.fn(),
   fetchStandings: jest.fn(),
   fetchDrivers: jest.fn(),
+  fetchDriverCareers: jest.fn(),
 }));
 
-const {fetchResults, fetchStandings, fetchDrivers} = require('../../src/api/client');
+jest.mock('../../src/utils/appShare', () => ({shareContent: jest.fn()}));
+
+const {fetchResults, fetchStandings, fetchDrivers, fetchDriverCareers} = require('../../src/api/client');
+const {shareContent} = require('../../src/utils/appShare');
+const {Analytics} = require('../../src/utils/analytics');
+const {resolveDriverProfile} = require('../../src/utils/driverProfiles');
+const REAL_CAREERS = require('../../data/driver_careers.json').drivers;
 const REAL_DRIVERS = require('../../data/drivers.json').drivers;
 
 const nav = makeNav();
@@ -466,6 +473,163 @@ describe('DriverDetailScreen - all real drivers', () => {
       if (driver.team) {
         await waitFor(() => expect(getByText('SEASON HISTORY')).toBeTruthy());
       }
+    });
+  });
+});
+
+// ─── Former drivers (data/driver_careers.json) ───────────────────────────────
+
+describe('DriverDetailScreen - former drivers', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    AsyncStorage.getItem.mockResolvedValue(null);
+    fetchResults.mockResolvedValue(EMPTY_RESULTS);
+    fetchStandings.mockResolvedValue({standings: []});
+  });
+
+  const PLATO = resolveDriverProfile('Jason Plato');
+  const HILL = resolveDriverProfile('Jake Hill');
+
+  it('shows the former-driver header with last season and last team', async () => {
+    const {getByText, getAllByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    await waitFor(() => {
+      expect(getByText('FORMER BTCC DRIVER')).toBeTruthy();
+      expect(getByText('Jason PLATO')).toBeTruthy();
+      expect(getByText('Last season')).toBeTruthy();
+      expect(getByText('Last team')).toBeTruthy();
+    });
+    // Also in the season list below, so at least two of each.
+    expect(getAllByText(String(PLATO.lastYear)).length).toBeGreaterThan(1);
+    expect(getAllByText(PLATO.lastTeam).length).toBeGreaterThan(1);
+  });
+
+  it('has no favourite star and no photo, even when given an old car number', async () => {
+    const withNumber = {...PLATO, number: 80};  // 80 is a current-grid photo
+    const {getByText, queryByLabelText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: withNumber})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('FORMER BTCC DRIVER')).toBeTruthy());
+    expect(queryByLabelText(/favourites/)).toBeNull();
+    expect(queryByLabelText(/Photo of/)).toBeNull();
+  });
+
+  it('shows career totals summed from the archive seasons', async () => {
+    const {getByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    const wins = PLATO.history.reduce((n, h) => n + h.wins, 0);
+    await waitFor(() => {
+      expect(getByText('BTCC CAREER')).toBeTruthy();
+      expect(getByText(String(wins))).toBeTruthy();
+      expect(getByText('Poles*')).toBeTruthy();
+    });
+  });
+
+  it('notes the official all-time count and the archive start for a driver from 2004', async () => {
+    const {getByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    await waitFor(() => {
+      expect(getByText('Official all-time count from btcc.net: 97 wins and 2 titles.')).toBeTruthy();
+      expect(getByText("Season figures start in 2004, the first season in the app's archive.")).toBeTruthy();
+      expect(getByText('*Pole data for older seasons is incomplete, so poles are a minimum.')).toBeTruthy();
+    });
+  });
+
+  it('shows only the poles note for a driver whose whole career is in the archive', async () => {
+    const {getByText, queryByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: HILL})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText(/poles are a minimum/)).toBeTruthy());
+    expect(queryByText(/Official all-time/)).toBeNull();
+    expect(queryByText(/Season figures start/)).toBeNull();
+  });
+
+  it('shows no footnotes for a current driver', async () => {
+    const {getByText, queryByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: DRIVER})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('BTCC CAREER')).toBeTruthy());
+    expect(queryByText(/poles are a minimum/)).toBeNull();
+    expect(queryByText('Poles*')).toBeNull();
+  });
+
+  it('lists every archived season and no IN PROGRESS card', async () => {
+    const {getByText, queryByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('SEASON HISTORY')).toBeTruthy());
+    expect(getByText('2010')).toBeTruthy();
+    expect(queryByText('IN PROGRESS')).toBeNull();
+    expect(fetchStandings).not.toHaveBeenCalled();
+  });
+
+  it('shares a link to the website home, not a drivers/ page that would 404', async () => {
+    const {getByLabelText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    await waitFor(() => getByLabelText('Share driver'));
+    fireEvent.press(getByLabelText('Share driver'));
+    const [type, id, message] = shareContent.mock.calls[0];
+    expect(type).toBe('driver');
+    expect(id).toBe('Jason Plato');
+    expect(message).toContain('https://btcchub.vercel.app?src=driver_detail');
+    expect(message).not.toContain('/drivers/');
+  });
+
+  it('still shares a current driver to their drivers/ page', async () => {
+    const {getByLabelText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: DRIVER})} navigation={nav} />,
+    );
+    await waitFor(() => getByLabelText('Share driver'));
+    fireEvent.press(getByLabelText('Share driver'));
+    expect(shareContent.mock.calls[0][2]).toContain('https://btcchub.vercel.app/drivers/tom-ingram?src=driver_detail');
+  });
+
+  it('logs the screen view with driver_type and the exit with time on screen', async () => {
+    const {getByText, unmount} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('FORMER BTCC DRIVER')).toBeTruthy());
+    expect(Analytics.screen).toHaveBeenCalledWith('driver_detail:Jason Plato', {driver_type: 'former'});
+    unmount();
+    expect(Analytics.driverProfileClosed).toHaveBeenCalledWith('Jason Plato', 'former', expect.any(Number));
+  });
+
+  it('opens a former driver from a drivers/:slug deep link', async () => {
+    fetchDrivers.mockResolvedValue(undefined);
+    fetchDriverCareers.mockResolvedValue(undefined);
+    const {getByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({slug: 'jason-plato'})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('FORMER BTCC DRIVER')).toBeTruthy());
+    expect(Analytics.driverProfileNotFound).not.toHaveBeenCalled();
+  });
+
+  it('shows Driver not found and logs the failure for an unknown slug', async () => {
+    fetchDrivers.mockResolvedValue({drivers: [], teams: []});
+    fetchDriverCareers.mockResolvedValue({years: [2004, 2025], drivers: []});
+    const {getByText, getByLabelText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({slug: 'no-such-driver'})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('Driver not found')).toBeTruthy());
+    expect(Analytics.driverProfileNotFound).toHaveBeenCalledWith('no-such-driver');
+    fireEvent.press(getByLabelText('Go back'));
+    expect(nav.goBack).toHaveBeenCalled();
+  });
+
+  // Every former driver in the shipped file renders. Current-grid drivers are
+  // covered by the all-real-drivers block above.
+  const CURRENT = new Set(REAL_DRIVERS.map(d => d.name));
+  REAL_CAREERS.filter(c => !CURRENT.has(c.name)).forEach(career => {
+    it(`renders without crashing: ${career.name}`, async () => {
+      const driver = resolveDriverProfile(career.name);
+      const {getByText} = renderWithProviders(
+        <DriverDetailScreen route={makeRoute({driver})} navigation={nav} />,
+      );
+      await waitFor(() => expect(getByText('SEASON HISTORY')).toBeTruthy());
     });
   });
 });
