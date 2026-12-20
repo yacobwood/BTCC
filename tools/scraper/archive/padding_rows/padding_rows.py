@@ -42,6 +42,12 @@ RACE_LABELS = ('Race 1', 'Race 2', 'Race 3')
 # changes no points, so the archive's 0 stays right
 MAX_POINTS_POS = 15
 RED_FLAG = re.compile(r"^\s*ROUND (\d+)\b.*RED FLAG", re.I)
+# Older layout used for some races (e.g. 2013 R1 Race 3): "POS NO CL PIC NAME
+# NAT ENTRY", the nationality in its own column instead of "(GBR)" after the
+# name. Only tried inside a block that printed that header.
+ALT_HEADER = re.compile(r"\bNAME\s+NAT\s+ENTRY\b")
+ALT_ROW = re.compile(r"^\s*(?P<st>\d+|[A-Z]{2,3})\s+(?P<no>\d+)\s+(?:[A-Z]\d?\s+)?(?:\d+\s+)?"
+                     r"(?P<name>[A-Z][^\s].*?)\s{2,}(?P<nat>[A-Z]{3})\s{2,}")
 SUB_HEAD = re.compile(r"^\s*(NOT CLASSIFIED|NOT STARTED|FASTEST LAP)\s*$")
 
 
@@ -51,12 +57,12 @@ def parse_status(text):
     printed token such as 'DNF' or 'DSQ'. Blocks for the same race (continuation
     pages, AMENDED reprints) are merged; the last printing of a driver wins."""
     races = collections.defaultdict(dict)
-    cur, mode = None, None
+    cur, mode, alt = None, None, False
     lines = text.splitlines()
     for i, line in enumerate(lines):
         h = tsl.RACE_HEAD.match(line)
         if h:
-            cur, mode = int(h.group(1)), 'classified'
+            cur, mode, alt = int(h.group(1)), 'classified', False
             continue
         if tsl.OTHER_HEAD.search(line):
             cur = None
@@ -69,7 +75,23 @@ def parse_status(text):
             continue
         if mode is None:
             continue
+        if ALT_HEADER.search(line):
+            alt = True
+            continue
         d = tsl.driver_on(line)
+        if not d and alt:
+            m = ALT_ROW.match(line)
+            if m and re.search(r"[A-Z]{2}", m.group('name')):
+                name = re.sub(r"(\s*\([A-Z]{1,2}\))+$", '', m.group('name')).strip()
+                st = m.group('st')
+                if st.isdigit() and mode == 'classified':
+                    status = int(st)
+                elif not st.isdigit():
+                    status = st.upper()
+                else:
+                    status = mode
+                races[cur][cmp.norm(name)] = {'name': name, 'status': status}
+            continue
         if not d:
             continue
         name, col = d

@@ -65178,6 +65178,17 @@
               "gap": "DNF",
               "bestLap": "",
               "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "AmD Tuning.com",
+              "laps": 9,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "2:01.037",
+              "points": 0
             }
           ],
           "weather": {
@@ -105275,6 +105286,17 @@
               "gap": "DNF",
               "bestLap": "",
               "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "AmD Tuning.com",
+              "laps": 16,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "59.911",
+              "points": 0
             }
           ],
           "weather": {
@@ -110592,6 +110614,17 @@
               "time": "",
               "gap": "DNF",
               "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "AmD Tuning.com",
+              "laps": 21,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:00.160",
               "points": 0
             }
           ],

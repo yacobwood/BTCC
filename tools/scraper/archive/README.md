@@ -141,7 +141,10 @@ Seasons whose layout does not fully parse (2010-2012) keep their stored
 values.
 
 Rounds where the book is missing a race only lose rows for drivers the
-book has nowhere that weekend. Files are edited as text and re-parsed
+book has nowhere that weekend. Some races print an older layout ("POS NO
+CL PIC NAME NAT ENTRY", the nationality in its own column): read since a
+second pass the same day, which lined up seven more rounds and cut 9 more
+rows (63 places restored in all). Files are edited as text and re-parsed
 against the expected data before writing. Re-running changes nothing.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I padding_rows.py 2010 ... 2025 --write`.
@@ -193,12 +196,41 @@ have dozens), so a paired row keeps its website text and spelling. Added
 rows get the website's format with the book's car number (the bundled
 non-finisher numbers were made up) and the book status as the gap. A
 website row the bundled season lacks stays when the book confirms it: nine
-2015 results of Nic Hamilton, which the bundled 2015 season is missing.
+2015 results of Nic Hamilton (added to the bundled season since, see
+`season_fixes.py`).
 Duplicates go. Website row order is kept for rows it already had.
 
 Result: 10,691 race rows instead of 9,258 with every race in line with the
 bundled season on places and points. No race repeats a driver or a place
-and every row has its own car number. Nothing outside the race rows changes. Re-running changes nothing.
-2004-2012 are not covered: there the bundled copy has its own timing faults
-(e.g. 2011 R1 Race 1 James Nash at 1:33 round Brands Hatch Indy) so it can't
-be the source.
+and every row has its own car number. Nothing outside the race rows
+changes. Re-running changes nothing. 2004-2012 are not rebuilt: the bundled
+copy is not book-checked there on who took part.
+
+## padding_rows/season_fixes.py
+
+One-off, run 2026-12-20 after `website_copies.py`. Fixes the bundled seasons
+`src/assets/data/season_{year}.json` where the rebuild showed they were
+wrong, with the book as the judge.
+
+- Bundled timings (2008-2024): where the two copies disagree on gap or
+  best lap, the copy whose values the book prints on the driver's line
+  wins. The other takes its gap, best lap, laps, race time and average
+  speed. A winner's empty gap carries over. Formats that only differ in
+  writing ("+1Lap" and "1 Lap", "0:49.023" and "49.023") count as equal.
+  424 bundled rows lost another venue's or another car's timings (e.g.
+  2011 R1 Race 1 James Nash at 1:33 round Brands Hatch Indy). About 40
+  disagreements the book cannot settle stay.
+- Website timings: seven website rows were wrong the other way (2020 Nic
+  Hamilton at Brands Hatch GP) and take the bundled values.
+- Car numbers (2013-2024): 1,426 bundled numbers take the website copy's
+  (the book backed it in every case it could read). Most were made-up
+  numbers on non-finishers; 2020 R6 used the finishing places.
+- Missing results: 12 Nic Hamilton races in 2015 and Andrew Jordan's three
+  guest races at Silverstone 2021 (car 2022, the hybrid demonstrator, class
+  G). All outside the points. Jordan takes no championship place:
+  `career_stats.py` and `liveDataConsistency.test.js` skip him in
+  `GUEST_ENTRIES`. Neither driver is in the bundled standings, so the
+  app's season table lists them at the bottom.
+
+Run `website_copies.py` afterwards so the website copies pick up added
+rows. Re-running both changes nothing.

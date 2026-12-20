@@ -138,10 +138,16 @@ def _new_stats():
     }
 
 
-def compute_year_standings(rounds):
+# Guest entries (class G in the TSL book) race but take no championship place.
+# Mirrored in __tests__/data/liveDataConsistency.test.js.
+GUEST_ENTRIES = {2021: {"Andrew Jordan"}}
+
+
+def compute_year_standings(rounds, year=None):
     """
     Given one year's raw `rounds`, return {driver_name: {points, wins,
     seconds, thirds, podiums, poles, fastestLaps, dnfs, pos, champion}}.
+    Guest entries for `year` keep their stats but get no `pos`.
     """
     stats = defaultdict(_new_stats)
 
@@ -217,8 +223,9 @@ def compute_year_standings(rounds):
     # thirds has never been observed at this level; name is the final,
     # arbitrary-but-deterministic tiebreak so output never depends on dict
     # iteration order.
+    guests = GUEST_ENTRIES.get(year, set())
     ranked = sorted(
-        stats.items(),
+        ((d, s) for d, s in stats.items() if d not in guests),
         key=lambda kv: (-kv[1]["points"], -kv[1]["wins"], -kv[1]["seconds"], -kv[1]["thirds"], kv[0]),
     )
     result = {}
@@ -226,6 +233,10 @@ def compute_year_standings(rounds):
         s["pos"] = i
         s["champion"] = (i == 1)
         result[driver] = s
+    for driver in guests & set(stats):
+        stats[driver]["pos"] = None
+        stats[driver]["champion"] = False
+        result[driver] = stats[driver]
     return result
 
 
@@ -238,7 +249,7 @@ def compute_driver_history(driver_name, years):
         if rounds is None:
             out[year] = None
             continue
-        out[year] = compute_year_standings(rounds).get(driver_name)
+        out[year] = compute_year_standings(rounds, year).get(driver_name)
     return out
 
 
@@ -252,7 +263,7 @@ def verify_champions():
         if rounds is None:
             mismatches.append((year, expected, "NO SOURCE FILE"))
             continue
-        standings = compute_year_standings(rounds)
+        standings = compute_year_standings(rounds, year)
         champions_this_year = [d for d, s in standings.items() if s["pos"] == 1]
         computed = champions_this_year[0] if champions_this_year else None
         if computed != expected:

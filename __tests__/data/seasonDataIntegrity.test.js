@@ -401,11 +401,12 @@ describe('Season data integrity', () => {
   // data/results{year}.json is what the website reads for past seasons. Its
   // race rows had lost most non-finishers and the bonus points. Since
   // 2026-12-20 (tools/scraper/archive/padding_rows/website_copies.py) every
-  // 2013-2025 race matches the bundled season on places and points. The website keeps its own spelling ("Nic Hamilton") and timings.
+  // 2013-2025 race matches the bundled season on places and points. The
+  // website keeps its own spelling ("Nic Hamilton").
   describe('website copies', () => {
     const WEB_YEARS = SEASONS.filter(y => y >= 2013);
     const ALIASES = {arontaylorsmith: ['aronsmith'], olliejackson: ['oliverjackson']};
-    const flat = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    const flat = s => (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/\s+jr\.?$/, '');
     const key = s => flat(s).replace(/[^a-z]/g, '');
     const split = s => {
@@ -419,9 +420,6 @@ describe('Season data integrity', () => {
       const [fb, sb] = split(b);
       return !!sa && sa === sb && (fa.startsWith(fb) || fb.startsWith(fa));
     };
-    // in the TSL book but missing from the bundled 2015 season
-    const BOOK_ONLY = new Set(['2015 5 Race 1', '2015 5 Race 2', '2015 5 Race 3', '2015 6 Race 2',
-      '2015 6 Race 3', '2015 8 Race 1', '2015 8 Race 2', '2015 8 Race 3', '2015 9 Race 3']);
     const racesOf = doc => doc.rounds.flatMap(r => r.races
       .filter(x => ['Race 1', 'Race 2', 'Race 3'].includes(x.label))
       .map(x => ({id: `${r.round} ${x.label}`, rows: x.results})));
@@ -439,8 +437,7 @@ describe('Season data integrity', () => {
             }
           }
           for (const w of rows) {
-            if (!race.rows.some(s => sameDriver(s.driver, w.driver))
-                && !(BOOK_ONLY.has(`${year} ${race.id}`) && w.driver === 'Nic Hamilton')) {
+            if (!race.rows.some(s => sameDriver(s.driver, w.driver))) {
               bad.push(`${race.id} ${w.driver}: not in the bundled season`);
             }
           }
@@ -473,6 +470,60 @@ describe('Season data integrity', () => {
         .flatMap(r => r.races).flatMap(x => x.results)
         .filter(x => x.driver === name).reduce((a, x) => a + x.points, 0);
       expect(total('Tom Ingram')).toBe(462);
+    });
+
+    // Bundled season faults found by the website rebuild, fixed 2026-12-20 by
+    // tools/scraper/archive/padding_rows/season_fixes.py with the TSL books.
+    describe('bundled season fixes', () => {
+      const rowOf = (file, round, label, name) => require(file).rounds.find(r => r.round === round)
+        .races.find(x => x.label === label).results.find(x => sameDriver(x.driver, name));
+
+      for (const year of WEB_YEARS) {
+        it(`${year}: both copies give every driver the same car number`, () => {
+          const web = new Map(racesOf(require(`../../data/results${year}.json`)).map(r => [r.id, r.rows]));
+          const bad = [];
+          for (const race of racesOf(require(`../../src/assets/data/season_${year}.json`))) {
+            const nos = race.rows.map(x => x.no);
+            if (new Set(nos).size !== nos.length) bad.push(`${race.id}: repeated number`);
+            for (const s of race.rows) {
+              const w = (web.get(race.id) || []).find(x => sameDriver(x.driver, s.driver));
+              if (w && w.no !== s.no) bad.push(`${race.id} ${s.driver}: #${s.no} vs #${w.no}`);
+            }
+          }
+          expect(bad).toEqual([]);
+        });
+      }
+
+      it('2015: Nic Hamilton results the book prints are in the bundled season', () => {
+        const file = '../../src/assets/data/season_2015.json';
+        expect(rowOf(file, 5, 'Race 1', 'Nicolas Hamilton')).toMatchObject({pos: 25, no: 28});
+        expect(rowOf(file, 6, 'Race 1', 'Nicolas Hamilton')).toMatchObject({pos: 0, laps: 9});
+      });
+
+      it('2021 Silverstone: Andrew Jordan guest entries (car 2022) in both copies', () => {
+        for (const file of ['../../src/assets/data/season_2021.json', '../../data/results2021.json']) {
+          expect(rowOf(file, 8, 'Race 1', 'Andrew Jordan')).toMatchObject({pos: 25, no: 2022, points: 0});
+          expect(rowOf(file, 8, 'Race 2', 'Andrew Jordan')).toMatchObject({pos: 20, no: 2022, points: 0});
+          expect(rowOf(file, 8, 'Race 3', 'Andrew Jordan')).toMatchObject({pos: 0, no: 2022});
+        }
+      });
+
+      it('timings follow the book: other venues\' laps and a winner with a gap are gone', () => {
+        // 2011 Brands Hatch Indy: the bundled row had a 1:33 lap (another venue)
+        expect(rowOf('../../src/assets/data/season_2011.json', 1, 'Race 1', 'James Nash'))
+          .toMatchObject({bestLap: '0:48.683', laps: 24});
+        // 2019 Thruxton Race 1 winner had another car's gap
+        expect(rowOf('../../src/assets/data/season_2019.json', 3, 'Race 1', 'Andrew Jordan'))
+          .toMatchObject({gap: '', bestLap: '1:16.634'});
+        // 2020: here the website copy had the wrong best lap
+        expect(rowOf('../../data/results2020.json', 2, 'Race 1', 'Nicolas Hamilton').bestLap).toBe('1:34.091');
+      });
+
+      it('2013 Brands Hatch Indy Race 1: Shedden and Neal finished (P19, P21)', () => {
+        const file = '../../src/assets/data/season_2013.json';
+        expect(rowOf(file, 1, 'Race 1', 'Gordon Shedden').pos).toBe(19);
+        expect(rowOf(file, 1, 'Race 1', 'Matt Neal').pos).toBe(21);
+      });
     });
   });
 

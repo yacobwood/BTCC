@@ -826,6 +826,9 @@ describe('drivers.json history points <-> season bundle files', () => {
 // that filled in the gaps this floor check can't catch on its own.
 
 describe('drivers.json history wins/podiums/fastestLaps/dnfs/pos <-> season bundle', () => {
+  // Mirrors GUEST_ENTRIES in tools/scraper/career_stats.py.
+  const GUEST_ENTRIES = {2021: ['Andrew Jordan']};
+
   function buildYearStandings(year) {
     const data = require(`../../src/assets/data/season_${year}.json`);
     const rounds = data.rounds || [];
@@ -894,7 +897,10 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs/pos <-> season bund
     // disagree on the arbitrary final tiebreak for fully-tied backmarkers
     // (confirmed: localeCompare's accent-aware collation reordered a driver
     // with an accented name relative to career_stats.py's codepoint sort).
-    const ranked = Object.entries(stats).sort((a, b) =>
+    // Guest entries (class G in the TSL book) race but take no championship
+    // place: 2021 Silverstone, Andrew Jordan in the hybrid demonstrator.
+    const guests = new Set((GUEST_ENTRIES[year] || []).map(aliasedName));
+    const ranked = Object.entries(stats).filter(([name]) => !guests.has(name)).sort((a, b) =>
       b[1].points - a[1].points || b[1].wins - a[1].wins ||
       b[1].seconds - a[1].seconds || b[1].thirds - a[1].thirds ||
       (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));

@@ -61,7 +61,10 @@ def book_info(year):
         if len(races) != len(ns):
             continue
         for race, n in zip(races, ns):
-            no_by = {cmp.norm(name): no for name, no, _ in nums.get(n, [])}
+            no_by = {}
+            for name, no, _ in nums.get(n, []):  # a later listing (fastest lap) may lack the number
+                if no is not None:
+                    no_by.setdefault(cmp.norm(name), no)
             info = {}
             for k, v in status[n].items():
                 st = v['status']
@@ -198,7 +201,7 @@ def number_in_book(year, rn, driver, _cache={}):
         _cache[key] = pr._fold(tsl.book_text(year, files[rn]))
     parts = re.sub(r"\s+Jr\.?$", '', driver.strip(), flags=re.I).split()
     first, last = pr._fold(parts[0])[:2], pr._fold(parts[-1])
-    pat = r"\b(\d{1,3})\s+" + re.escape(first) + r"[A-Z'.-]*\s+(?:[A-Z]\.?\s+)?" + re.escape(last) + r"\b"
+    pat = r"\b(\d{1,4})\s+" + re.escape(first) + r"[A-Z'.-]*\s+(?:[A-Z]\.?\s+)?" + re.escape(last) + r"\b"
     found = collections.Counter(int(m) for m in re.findall(pat, _cache[key]))
     return found.most_common(1)[0][0] if found else None
 

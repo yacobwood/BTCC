@@ -94515,6 +94515,17 @@
               "avgLapSpeed": "159.699"
             },
             {
+              "pos": 25,
+              "no": 2022,
+              "driver": "Andrew Jordan",
+              "team": "TOCA / Cosworth / M-Sport",
+              "laps": 22,
+              "time": "",
+              "gap": "30.593",
+              "bestLap": "57.724",
+              "points": 0
+            },
+            {
               "pos": 0,
               "no": 52,
               "driver": "Gordon Shedden",
@@ -99188,6 +99199,17 @@
               "bestLap": "58.509",
               "points": 0,
               "avgLapSpeed": "144.254"
+            },
+            {
+              "pos": 20,
+              "no": 2022,
+              "driver": "Andrew Jordan",
+              "team": "TOCA / Cosworth / M-Sport",
+              "laps": 25,
+              "time": "",
+              "gap": "11.621",
+              "bestLap": "58.038",
+              "points": 0
             },
             {
               "pos": 21,
@@ -105244,6 +105266,17 @@
               "time": "",
               "gap": "DNF",
               "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 2022,
+              "driver": "Andrew Jordan",
+              "team": "TOCA / Cosworth / M-Sport",
+              "laps": 6,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "57.944",
               "points": 0
             }
           ],

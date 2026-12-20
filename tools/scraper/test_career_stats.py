@@ -93,5 +93,21 @@ class TestWholeRoundBlankHeuristic(unittest.TestCase):
         self.assertEqual(standings['A Driver']['dnfs'], 2)
 
 
+class TestGuestEntries(unittest.TestCase):
+
+    def test_guest_keeps_stats_but_takes_no_championship_place(self):
+        # 2021 Silverstone: Andrew Jordan raced the hybrid demonstrator as a
+        # guest (class G). He must not push 0-point regulars down a place.
+        rounds = [{'races': [{'label': 'Race 1', 'results': [
+            {'driver': 'Zed Regular', 'pos': 1, 'laps': 20, 'points': 20},
+            {'driver': 'Andrew Jordan', 'pos': 2, 'laps': 20, 'points': 0},
+            {'driver': 'Bea Backmarker', 'pos': 3, 'laps': 20, 'points': 0},
+        ]}]}]
+        standings = cs.compute_year_standings(rounds, 2021)
+        self.assertIsNone(standings['Andrew Jordan']['pos'])
+        self.assertEqual(standings['Bea Backmarker']['pos'], 2)
+        self.assertEqual(standings['Andrew Jordan']['podiums'], 1)
+
+
 if __name__ == '__main__':
     unittest.main()
