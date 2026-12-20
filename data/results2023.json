@@ -77,7 +77,7 @@
               "time": "",
               "gap": "+6.350",
               "bestLap": "1:16.380",
-              "points": 11,
+              "points": 12,
               "avgLapSpeed": "136.443"
             },
             {
@@ -307,6 +307,39 @@
               "bestLap": "1:17.187",
               "points": 0,
               "avgLapSpeed": "125.233"
+            },
+            {
+              "pos": 0,
+              "no": 116,
+              "driver": "Ashley Sutton",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Nick Halstead",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -4709,7 +4742,7 @@
               "avgLapSpeed": "125.031"
             },
             {
-              "pos": 19,
+              "pos": 18,
               "no": 17,
               "driver": "Dexter Patterson",
               "team": "Re. Beverages and Bartercard with Team HARD",
@@ -4746,18 +4779,6 @@
             },
             {
               "pos": 21,
-              "no": 40,
-              "driver": "Aron Taylor-Smith",
-              "team": "CarStore Power Maxed Racing",
-              "laps": 20,
-              "time": "",
-              "gap": "+1Lap",
-              "bestLap": "1:16.643",
-              "points": 0,
-              "avgLapSpeed": "122.894"
-            },
-            {
-              "pos": 21,
               "no": 11,
               "driver": "Andrew Watson",
               "team": "CarStore Power Maxed Racing",
@@ -4767,6 +4788,72 @@
               "bestLap": "1:16.539",
               "points": 0,
               "avgLapSpeed": "120.217"
+            },
+            {
+              "pos": 0,
+              "no": 37,
+              "driver": "Ricky Collard",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Ronan Pearson",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DQ",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 70,
+              "driver": "Will Powell",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -9176,6 +9263,61 @@
               "bestLap": "1:17.630",
               "points": 0,
               "avgLapSpeed": "126.806"
+            },
+            {
+              "pos": 0,
+              "no": 77,
+              "driver": "Sam Osborne",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 88,
+              "driver": "Mikey Doble",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 70,
+              "driver": "Will Powell",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Nick Halstead",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -13360,7 +13502,7 @@
               "time": "14:43.255",
               "gap": "",
               "bestLap": "48.461",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "142.616"
             },
             {
@@ -13385,7 +13527,7 @@
               "time": "",
               "gap": "+1.716",
               "bestLap": "48.555",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "142.339"
             },
             {
@@ -13627,6 +13769,50 @@
               "bestLap": "49.715",
               "points": 0,
               "avgLapSpeed": "137.348"
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Stephen Jelley",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 11,
+              "driver": "Andrew Watson",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -17074,7 +17260,7 @@
               "time": "19:40.610",
               "gap": "",
               "bestLap": "48.285",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "142.261",
               "fastestLap": true
             },
@@ -17365,6 +17551,17 @@
               "bestLap": "49.785",
               "points": 0,
               "avgLapSpeed": "125.224"
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -22440,7 +22637,7 @@
               "time": "19:44.696",
               "gap": "",
               "bestLap": "48.281",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "141.77",
               "fastestLap": true
             },
@@ -22525,7 +22722,7 @@
               "time": "",
               "gap": "+9.800",
               "bestLap": "48.325",
-              "points": 8,
+              "points": 9,
               "avgLapSpeed": "140.607"
             },
             {
@@ -27978,7 +28175,7 @@
               "time": "23:23.332",
               "gap": "+1.874",
               "bestLap": "1:55.895",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "147.084"
             },
             {
@@ -28281,6 +28478,17 @@
               "bestLap": "2:00.355",
               "points": 0,
               "avgLapSpeed": "139.895"
+            },
+            {
+              "pos": 0,
+              "no": 37,
+              "driver": "Ricky Collard",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -31483,7 +31691,7 @@
               "time": "23:28.479",
               "gap": "+1.773",
               "bestLap": "1:54.871",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "146.547",
               "fastestLap": true
             },
@@ -35056,7 +35264,7 @@
               "time": "21:37.465",
               "gap": "+4.709",
               "bestLap": "1:56.593",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "145.829",
               "fastestLap": true
             },
@@ -35081,7 +35289,7 @@
               "time": "",
               "gap": "+6.869",
               "bestLap": "1:57.338",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "145.061"
             },
             {
@@ -35117,7 +35325,7 @@
               "time": "",
               "gap": "+16.241",
               "bestLap": "1:57.930",
-              "points": 10,
+              "points": 11,
               "avgLapSpeed": "144.026"
             },
             {
@@ -35299,6 +35507,61 @@
               "bestLap": "2:00.132",
               "points": 0,
               "avgLapSpeed": "138.853"
+            },
+            {
+              "pos": 0,
+              "no": 27,
+              "driver": "Dan Cammish",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DQ",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Ronan Pearson",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -37447,7 +37710,7 @@
               "time": "20:41.048",
               "gap": "",
               "bestLap": "1:16.061",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "175.977"
             },
             {
@@ -37726,6 +37989,39 @@
               "bestLap": "1:17.203",
               "points": 0,
               "avgLapSpeed": "165.676"
+            },
+            {
+              "pos": 0,
+              "no": 123,
+              "driver": "Daniel Lloyd",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Nick Halstead",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -41768,7 +42064,7 @@
               "time": "20:46.245",
               "gap": "",
               "bestLap": "1:16.130",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "175.244",
               "fastestLap": true
             },
@@ -42035,6 +42331,50 @@
               "bestLap": "1:19.992",
               "points": 0,
               "avgLapSpeed": "166.729"
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Bobby Thompson",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 70,
+              "driver": "Will Powell",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -45813,7 +46153,7 @@
               "time": "20:56.631",
               "gap": "+6.869",
               "bestLap": "1:17.489",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "173.795"
             },
             {
@@ -45825,7 +46165,7 @@
               "time": "",
               "gap": "+2.733",
               "bestLap": "1:17.198",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "173.418"
             },
             {
@@ -46104,6 +46444,17 @@
               "bestLap": "1:17.674",
               "points": 0,
               "avgLapSpeed": "160.431"
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -50092,7 +50443,7 @@
               "time": "21:45.510",
               "gap": "+8.506",
               "bestLap": "1:25.619",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "148.179",
               "fastestLap": true
             },
@@ -50105,7 +50456,7 @@
               "time": "20:41.048",
               "gap": "+1.874",
               "bestLap": "1:25.887",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "147.966"
             },
             {
@@ -50359,6 +50710,50 @@
               "bestLap": "1:28.693",
               "points": 0,
               "avgLapSpeed": "142.266"
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 77,
+              "driver": "Sam Osborne",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -54091,7 +54486,7 @@
               "time": "26:18.318",
               "gap": "+8.730",
               "bestLap": "1:26.068",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "138.909",
               "fastestLap": true
             },
@@ -54370,6 +54765,39 @@
               "bestLap": "1:28.086",
               "points": 0,
               "avgLapSpeed": "135.798"
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Bobby Thompson",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 70,
+              "driver": "Will Powell",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -58410,7 +58838,7 @@
               "time": "28:55.921",
               "gap": "+4.022",
               "bestLap": "1:27.296",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "133.726"
             },
             {
@@ -58435,7 +58863,7 @@
               "time": "",
               "gap": "+4.305",
               "bestLap": "1:27.615",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "133.396"
             },
             {
@@ -58689,6 +59117,39 @@
               "bestLap": "1:28.437",
               "points": 0,
               "avgLapSpeed": "121.102"
+            },
+            {
+              "pos": 0,
+              "no": 116,
+              "driver": "Ashley Sutton",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Bobby Thompson",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -62898,7 +63359,7 @@
               "time": "21:00.551",
               "gap": "",
               "bestLap": "1:22.942",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "144.784"
             },
             {
@@ -63189,6 +63650,17 @@
               "bestLap": "1:24.314",
               "points": 0,
               "avgLapSpeed": "120.267"
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Ronan Pearson",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -66911,7 +67383,7 @@
               "time": "20:50.890",
               "gap": "+2.831",
               "bestLap": "1:22.180",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "145.902",
               "fastestLap": true
             },
@@ -67190,6 +67662,28 @@
               "bestLap": "1:24.023",
               "points": 0,
               "avgLapSpeed": "134.008"
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dexter Patterson",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -70805,7 +71299,7 @@
               "time": "28:04.098",
               "gap": "+3.338",
               "bestLap": "1:23.302",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "130.045",
               "fastestLap": true
             },
@@ -71036,6 +71530,72 @@
               "bestLap": "1:25.296",
               "points": 0,
               "avgLapSpeed": "126.837"
+            },
+            {
+              "pos": 0,
+              "no": 116,
+              "driver": "Ashley Sutton",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Stephen Jelley",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 123,
+              "driver": "Daniel Lloyd",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -74815,7 +75375,7 @@
               "time": "28:29.812",
               "gap": "+5.907",
               "bestLap": "51.850",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "115.906"
             },
             {
@@ -74875,7 +75435,7 @@
               "time": "",
               "gap": "+9.381",
               "bestLap": "51.771",
-              "points": 11,
+              "points": 12,
               "avgLapSpeed": "115.274",
               "fastestLap": true
             },
@@ -75046,6 +75606,84 @@
               "bestLap": "53.140",
               "points": 0,
               "avgLapSpeed": "102.675"
+            },
+            {
+              "pos": 0,
+              "no": 1,
+              "driver": "Tom Ingram",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DQ",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 2,
+              "fastestLap": true
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DQ",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Daryl DeLeon",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -80853,7 +81491,7 @@
               "time": "23:48.509",
               "gap": "+21.839",
               "bestLap": "51.626",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "133.593"
             },
             {
@@ -81120,6 +81758,50 @@
               "bestLap": "52.341",
               "points": 0,
               "avgLapSpeed": "125.08"
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Colin Turkington",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 27,
+              "driver": "Dan Cammish",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -87353,7 +88035,7 @@
               "time": "28:46.947",
               "gap": "",
               "bestLap": "55.892",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "114.756",
               "fastestLap": true
             },
@@ -87390,7 +88072,7 @@
               "time": "",
               "gap": "+17.699",
               "bestLap": "56.671",
-              "points": 13,
+              "points": 14,
               "avgLapSpeed": "113.592"
             },
             {
@@ -87608,6 +88290,61 @@
               "bestLap": "57.723",
               "points": 0,
               "avgLapSpeed": "111.805"
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 777,
+              "driver": "Michael Crees",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Daryl DeLeon",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 79,
+              "driver": "Rob Huff",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Nick Halstead",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -93156,7 +93893,7 @@
               "time": "24:26.799",
               "gap": "+9.381",
               "bestLap": "1:43.189",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "137.392",
               "fastestLap": true
             },
@@ -93181,7 +93918,7 @@
               "time": "",
               "gap": "+7.678",
               "bestLap": "1:43.825",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "136.677"
             },
             {
@@ -96883,7 +97620,7 @@
               "time": "22:10.551",
               "gap": "+23.771",
               "bestLap": "1:34.214",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "151.461",
               "fastestLap": true
             },
@@ -96896,7 +97633,7 @@
               "time": "",
               "gap": "+2.831",
               "bestLap": "1:34.331",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "151.14"
             },
             {
@@ -97126,6 +97863,50 @@
               "bestLap": "1:36.232",
               "points": 0,
               "avgLapSpeed": "138.762"
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Daryl DeLeon",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -99821,7 +100602,7 @@
               "time": "24:43.261",
               "gap": "+26.157",
               "bestLap": "1:34.964",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "145.583"
             },
             {
@@ -100076,6 +100857,39 @@
               "bestLap": "1:34.901",
               "points": 0,
               "avgLapSpeed": "130.235"
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 123,
+              "driver": "Daniel Lloyd",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 1
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Daryl DeLeon",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -103541,7 +104355,7 @@
               "time": "23:37.153",
               "gap": "",
               "bestLap": "1:03.578",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "147.539"
             },
             {
@@ -103662,7 +104476,7 @@
               "time": "",
               "gap": "+29.926",
               "bestLap": "1:02.541",
-              "points": 5,
+              "points": 6,
               "avgLapSpeed": "144.487"
             },
             {
@@ -103832,6 +104646,28 @@
               "bestLap": "1:04.292",
               "points": 0,
               "avgLapSpeed": "134.959"
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Colin Turkington",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 27,
+              "driver": "Dan Cammish",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -108503,7 +109339,7 @@
               "time": "24:27.732",
               "gap": "",
               "bestLap": "58.299",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "155.405"
             },
             {
@@ -108515,7 +109351,7 @@
               "time": "",
               "gap": "+0.411",
               "bestLap": "58.491",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "155.361"
             },
             {
@@ -108732,7 +109568,7 @@
               "time": "",
               "gap": "+13.550",
               "bestLap": "58.708",
-              "points": 0,
+              "points": 1,
               "avgLapSpeed": "153.983"
             },
             {
@@ -108806,6 +109642,17 @@
               "bestLap": "59.057",
               "points": 0,
               "avgLapSpeed": "133.775"
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Bobby Thompson",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -114059,7 +114906,7 @@
               "time": "26:32.144",
               "gap": "",
               "bestLap": "57.948",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "149.23",
               "fastestLap": true
             },
@@ -114096,7 +114943,7 @@
               "time": "",
               "gap": "+8.143",
               "bestLap": "58.294",
-              "points": 13,
+              "points": 14,
               "avgLapSpeed": "148.471"
             },
             {
@@ -114338,6 +115185,39 @@
               "bestLap": "58.723",
               "points": 0,
               "avgLapSpeed": "140.315"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 777,
+              "driver": "Michael Crees",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -119586,7 +120466,7 @@
               "time": "29:41.888",
               "gap": "",
               "bestLap": "1:30.244",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "142.403",
               "fastestLap": true
             },
@@ -119865,6 +120745,39 @@
               "bestLap": "1:32.899",
               "points": 0,
               "avgLapSpeed": "133.341"
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 88,
+              "driver": "Mikey Doble",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 180,
+              "driver": "James Gornall",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -123850,7 +124763,7 @@
               "time": "33:48.982",
               "gap": "",
               "bestLap": "1:30.643",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "125.061",
               "fastestLap": true
             },
@@ -124081,6 +124994,83 @@
               "bestLap": "1:33.644",
               "points": 0,
               "avgLapSpeed": "124.245"
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Colin Turkington",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "CarStore Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Ronan Pearson",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 77,
+              "driver": "Sam Osborne",
+              "team": "NAPA Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 777,
+              "driver": "Michael Crees",
+              "team": "Autobrite Direct with Millers Oils",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Daryl DeLeon",
+              "team": "Re. Beverages and Bartercard with Team HARD",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -127472,7 +128462,7 @@
               "time": "31:34.278",
               "gap": "",
               "bestLap": "1:31.446",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "133.954",
               "fastestLap": true
             },
@@ -127485,7 +128475,7 @@
               "time": "",
               "gap": "+1.278",
               "bestLap": "1:31.701",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "133.864"
             },
             {
@@ -127497,7 +128487,7 @@
               "time": "",
               "gap": "+1.794",
               "bestLap": "1:31.800",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "133.827"
             },
             {
@@ -127715,6 +128705,61 @@
               "bestLap": "1:32.075",
               "points": 0,
               "avgLapSpeed": "125.711"
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Bristol Street Motors with Excelr8",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Bobby Thompson",
+              "team": "Go-Fix with Autoaid Breakdown",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "George Gamble",
+              "team": "TOYOTA GAZOO Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "One Motorsport with Starline Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {

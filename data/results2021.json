@@ -124,7 +124,7 @@
               "time": "",
               "gap": "21.259",
               "bestLap": "1:16.625",
-              "points": 7,
+              "points": 8,
               "avgLapSpeed": "144.474"
             },
             {
@@ -330,6 +330,42 @@
               "bestLap": "1:19.427",
               "points": 0,
               "avgLapSpeed": "127.164"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.355",
+              "points": 0,
+              "avgLapSpeed": "174.091"
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Stephen Jelley",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.453",
+              "points": 0,
+              "avgLapSpeed": "173.945"
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Chris Smiley",
+              "team": "Ginsters Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.169",
+              "points": 0,
+              "avgLapSpeed": "173.513"
             }
           ],
           "weather": {
@@ -4737,6 +4773,87 @@
               "bestLap": "1:19.302",
               "points": 0,
               "avgLapSpeed": "143.95"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:16.832",
+              "points": 0,
+              "avgLapSpeed": "174.573"
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Chris Smiley",
+              "team": "Ginsters Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.277",
+              "points": 0,
+              "avgLapSpeed": "174.081"
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Car Gods with Ciceley Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.543",
+              "points": 0,
+              "avgLapSpeed": "172.913"
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "PHSC with BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.654",
+              "points": 0,
+              "avgLapSpeed": "171.649"
+            },
+            {
+              "pos": 0,
+              "no": 62,
+              "driver": "Rick Parfitt",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 44,
+              "driver": "Andy Neate",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 88,
+              "driver": "Glynn Geddie",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -7934,6 +8051,52 @@
               "bestLap": "1:23.327",
               "points": 0,
               "avgLapSpeed": "143.429"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.292",
+              "points": 0,
+              "avgLapSpeed": "132.185"
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:17.333",
+              "points": 0,
+              "avgLapSpeed": "131.989"
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "PHSC with BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -11298,7 +11461,7 @@
               "time": "23:36.287",
               "gap": "",
               "bestLap": "1:56.559",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "145.739",
               "fastestLap": true
             },
@@ -15131,7 +15294,7 @@
               "time": "23:49.604",
               "gap": "",
               "bestLap": "1:56.795",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "144.381",
               "fastestLap": true
             },
@@ -15144,7 +15307,7 @@
               "time": "",
               "gap": "0.451",
               "bestLap": "1:57.438",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "144.336"
             },
             {
@@ -15446,6 +15609,28 @@
               "bestLap": "2:00.234",
               "points": 0,
               "avgLapSpeed": "138.937"
+            },
+            {
+              "pos": 0,
+              "no": 3,
+              "driver": "Tom Chilton",
+              "team": "Car Gods with Ciceley Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 88,
+              "driver": "Glynn Geddie",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -18734,7 +18919,7 @@
               "time": "23:56.024",
               "gap": "",
               "bestLap": "1:58.076",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "143.736"
             },
             {
@@ -18783,7 +18968,7 @@
               "time": "",
               "gap": "6.756",
               "bestLap": "1:58.414",
-              "points": 11,
+              "points": 12,
               "avgLapSpeed": "143.063"
             },
             {
@@ -19037,6 +19222,39 @@
               "bestLap": "1:58.429",
               "points": 0,
               "avgLapSpeed": "132.856"
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Sam Smelt",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -21721,7 +21939,7 @@
               "time": "19:50.305",
               "gap": "",
               "bestLap": "49.041",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "141.102"
             },
             {
@@ -21746,7 +21964,7 @@
               "time": "",
               "gap": "4.603",
               "bestLap": "48.823",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "140.559"
             },
             {
@@ -28198,7 +28416,7 @@
               "time": "24:56.451",
               "gap": "",
               "bestLap": "49.300",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "126.265"
             },
             {
@@ -28222,7 +28440,7 @@
               "time": "",
               "gap": "0.527",
               "bestLap": "49.410",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "126.22"
             },
             {
@@ -28513,6 +28731,28 @@
               "bestLap": "49.286",
               "points": 0,
               "avgLapSpeed": "114.928"
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Stephen Jelley",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 88,
+              "driver": "Glynn Geddie",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -35029,7 +35269,7 @@
               "time": "19:57.584",
               "gap": "",
               "bestLap": "49.260",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "140.245"
             },
             {
@@ -35356,6 +35596,17 @@
               "bestLap": "50.132",
               "points": 0,
               "avgLapSpeed": "125.298"
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -41402,7 +41653,7 @@
               "time": "",
               "gap": "0.384",
               "bestLap": "1:26.803",
-              "points": 17,
+              "points": 19,
               "avgLapSpeed": "146.251"
             },
             {
@@ -41486,7 +41737,7 @@
               "time": "",
               "gap": "8.082",
               "bestLap": "1:27.123",
-              "points": 7,
+              "points": 8,
               "avgLapSpeed": "144.154"
             },
             {
@@ -41666,6 +41917,39 @@
               "time": "",
               "gap": "3 laps",
               "bestLap": "1:40.414",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Chris Smiley",
+              "team": "Ginsters Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 15,
+              "driver": "Tom Oliphant",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 62,
+              "driver": "Rick Parfitt",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
               "points": 0
             }
           ],
@@ -43433,7 +43717,7 @@
               "time": "17:35.137",
               "gap": "",
               "bestLap": "1:26.557",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "146.672"
             },
             {
@@ -43712,6 +43996,39 @@
               "bestLap": "1:28.041",
               "points": 0,
               "avgLapSpeed": "143.137"
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 31,
+              "driver": "Jack Goff",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -46243,7 +46560,7 @@
               "time": "11:40.464",
               "gap": "",
               "bestLap": "1:26.411",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "147.292"
             },
             {
@@ -46486,6 +46803,83 @@
               "points": 1,
               "avgLapSpeed": "137.618",
               "fastestLap": true
+            },
+            {
+              "pos": 0,
+              "no": 1,
+              "driver": "Ashley Sutton",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Sam Osborne",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -48539,7 +48933,7 @@
               "time": "26:03.813",
               "gap": "",
               "bestLap": "51.006",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "126.728",
               "fastestLap": true
             },
@@ -48842,6 +49236,39 @@
               "bestLap": "52.300",
               "points": 0,
               "avgLapSpeed": "120.887"
+            },
+            {
+              "pos": 0,
+              "no": 123,
+              "driver": "Daniel Lloyd",
+              "team": "Adrian Flux with Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 15,
+              "driver": "Tom Oliphant",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -55414,7 +55841,7 @@
               "time": "27:06.766",
               "gap": "",
               "bestLap": "51.145",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "121.823",
               "fastestLap": true
             },
@@ -55427,7 +55854,7 @@
               "time": "",
               "gap": "1.043",
               "bestLap": "51.211",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "121.745"
             },
             {
@@ -55729,6 +56156,28 @@
               "bestLap": "52.233",
               "points": 0,
               "avgLapSpeed": "116.015"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -61904,7 +62353,7 @@
               "time": "22:23.760",
               "gap": "",
               "bestLap": "51.788",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "136.556"
             },
             {
@@ -61928,7 +62377,7 @@
               "time": "",
               "gap": "4.658",
               "bestLap": "51.835",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "136.084"
             },
             {
@@ -62207,6 +62656,39 @@
               "bestLap": "51.676",
               "points": 0,
               "avgLapSpeed": "132.743"
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 24,
+              "driver": "Jake Hill",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -67937,7 +68419,7 @@
               "time": "20:37.012",
               "gap": "",
               "bestLap": "1:16.260",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "176.552",
               "fastestLap": true
             },
@@ -67998,7 +68480,7 @@
               "time": "",
               "gap": "9.260",
               "bestLap": "1:16.748",
-              "points": 10,
+              "points": 11,
               "avgLapSpeed": "175.24"
             },
             {
@@ -72690,7 +73172,7 @@
               "time": "20:42.975",
               "gap": "",
               "bestLap": "1:16.450",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "175.705"
             },
             {
@@ -72702,7 +73184,7 @@
               "time": "",
               "gap": "0.878",
               "bestLap": "1:16.392",
-              "points": 18,
+              "points": 19,
               "avgLapSpeed": "175.581",
               "fastestLap": true
             },
@@ -72981,6 +73463,50 @@
               "bestLap": "1:18.641",
               "points": 0,
               "avgLapSpeed": "169.352"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "Team HARD with HUB Financial Solutions",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -76426,7 +76952,7 @@
               "time": "32:38.972",
               "gap": "",
               "bestLap": "1:17.151",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "132.389"
             },
             {
@@ -76693,6 +77219,72 @@
               "bestLap": "1:18.309",
               "points": 0,
               "avgLapSpeed": "123.199"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Sam Smelt",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "PHSC with BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 20,
+              "driver": "Paul Rivett",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -80707,7 +81299,7 @@
               "time": "27:26.297",
               "gap": "",
               "bestLap": "1:22.897",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "133.031"
             },
             {
@@ -80806,18 +81398,6 @@
               "bestLap": "1:22.952",
               "points": 7,
               "avgLapSpeed": "132.441"
-            },
-            {
-              "pos": 9,
-              "no": 6,
-              "driver": "Rory Butcher",
-              "team": "Toyota Gazoo Racing UK",
-              "laps": 18,
-              "time": "",
-              "gap": "14.941",
-              "bestLap": "1:23.242",
-              "points": 7,
-              "avgLapSpeed": "131.835"
             },
             {
               "pos": 10,
@@ -80928,6 +81508,18 @@
               "avgLapSpeed": "131.888"
             },
             {
+              "pos": 19,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 18,
+              "time": "",
+              "gap": "14.941",
+              "bestLap": "1:23.242",
+              "points": 0,
+              "avgLapSpeed": "131.835"
+            },
+            {
               "pos": 20,
               "no": 15,
               "driver": "Tom Oliphant",
@@ -81022,6 +81614,28 @@
               "bestLap": "1:23.233",
               "points": 0,
               "avgLapSpeed": "125.95"
+            },
+            {
+              "pos": 0,
+              "no": 32,
+              "driver": "Daniel Rowbottom",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -85704,7 +86318,7 @@
               "time": "27:31.374",
               "gap": "",
               "bestLap": "1:23.083",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "132.622"
             },
             {
@@ -86007,6 +86621,39 @@
               "bestLap": "1:24.153",
               "points": 0,
               "avgLapSpeed": "121.691"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Rory Butcher",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 15,
+              "driver": "Tom Oliphant",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -90138,7 +90785,7 @@
               "time": "23:19.784",
               "gap": "",
               "bestLap": "1:22.504",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "139.075"
             },
             {
@@ -90405,6 +91052,72 @@
               "bestLap": "1:23.130",
               "points": 0,
               "avgLapSpeed": "124.704"
+            },
+            {
+              "pos": 0,
+              "no": 123,
+              "driver": "Daniel Lloyd",
+              "team": "Adrian Flux with Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Chris Smiley",
+              "team": "Ginsters Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 31,
+              "driver": "Jack Goff",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "PHSC with BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -93521,7 +94234,7 @@
               "time": "21:21.142",
               "gap": "",
               "bestLap": "57.713",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "163.202"
             },
             {
@@ -93533,7 +94246,7 @@
               "time": "",
               "gap": "3.262",
               "bestLap": "57.896",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "162.787"
             },
             {
@@ -93800,6 +94513,61 @@
               "bestLap": "58.680",
               "points": 0,
               "avgLapSpeed": "159.699"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Halfords Racing with Cataclean",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Car Gods with Ciceley Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Sam Smelt",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 44,
+              "driver": "Andy Neate",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -98201,7 +98969,7 @@
               "time": "27:16.006",
               "gap": "",
               "bestLap": "58.291",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "145.229"
             },
             {
@@ -98297,7 +99065,7 @@
               "time": "",
               "gap": "6.706",
               "bestLap": "58.121",
-              "points": 8,
+              "points": 7,
               "avgLapSpeed": "144.637",
               "fastestLap": true
             },
@@ -98480,6 +99248,62 @@
               "bestLap": "59.155",
               "points": 0,
               "avgLapSpeed": "143.111"
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DQ",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Senna Proctor",
+              "team": "BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 1,
+              "fastestLap": true
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Sam Smelt",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jade Edwards",
+              "team": "PHSC with BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -104083,7 +104907,7 @@
               "time": "21:24.184",
               "gap": "",
               "bestLap": "57.848",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "162.815",
               "fastestLap": true
             },
@@ -104096,7 +104920,7 @@
               "time": "",
               "gap": "0.698",
               "bestLap": "58.011",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "162.727"
             },
             {
@@ -104410,6 +105234,17 @@
               "bestLap": "58.068",
               "points": 0,
               "avgLapSpeed": "159.276"
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -109570,7 +110405,7 @@
               "time": "24:43.829",
               "gap": "",
               "bestLap": "1:09.817",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "146.665"
             },
             {
@@ -109897,6 +110732,17 @@
               "bestLap": "1:11.456",
               "points": 0,
               "avgLapSpeed": "143.362"
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Car Gods with Ciceley Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -114921,7 +115767,7 @@
               "time": "18:50.277",
               "gap": "",
               "bestLap": "1:09.819",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "162.11"
             },
             {
@@ -114933,7 +115779,7 @@
               "time": "",
               "gap": "0.254",
               "bestLap": "1:09.610",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "162.074"
             },
             {
@@ -114945,7 +115791,7 @@
               "time": "",
               "gap": "2.451",
               "bestLap": "1:10.051",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "161.76"
             },
             {
@@ -119545,7 +120391,7 @@
               "time": "22:27.150",
               "gap": "",
               "bestLap": "1:09.499",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "153.035",
               "fastestLap": true
             },
@@ -119858,6 +120704,28 @@
               "time": "",
               "gap": "6 laps",
               "bestLap": "1:09.792",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Sam Smelt",
+              "team": "Toyota Gazoo Racing UK",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 96,
+              "driver": "Jack Butel",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
               "points": 0
             }
           ],
@@ -123827,7 +124695,7 @@
               "time": "27:24.748",
               "gap": "",
               "bestLap": "1:31.470",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "145.706"
             },
             {
@@ -123839,7 +124707,7 @@
               "time": "",
               "gap": "0.639",
               "bestLap": "1:31.484",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "145.649"
             },
             {
@@ -124142,6 +125010,28 @@
               "bestLap": "1:32.555",
               "points": 0,
               "avgLapSpeed": "139.481"
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 44,
+              "driver": "Andy Neate",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -128682,7 +129572,7 @@
               "time": "30:55.544",
               "gap": "",
               "bestLap": "1:31.348",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "136.75"
             },
             {
@@ -128937,6 +129827,83 @@
               "bestLap": "1:31.919",
               "points": 0,
               "avgLapSpeed": "128.126"
+            },
+            {
+              "pos": 0,
+              "no": 18,
+              "driver": "Senna Proctor",
+              "team": "BTC Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 33,
+              "driver": "Adam Morgan",
+              "team": "Car Gods with Ciceley Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Chris Smiley",
+              "team": "Ginsters Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 15,
+              "driver": "Tom Oliphant",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Ollie Jackson",
+              "team": "MB Motorsport accelerated by Blue Square",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 28,
+              "driver": "Nic Hamilton",
+              "team": "ROKiT Racing with iQuoto Online Trading",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 44,
+              "driver": "Andy Neate",
+              "team": "Racing with Wera & Photon Group",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -132394,7 +133361,7 @@
               "time": "30:22.671",
               "gap": "",
               "bestLap": "1:31.583",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "139.217"
             },
             {
@@ -132671,7 +133638,7 @@
               "time": "",
               "gap": "42.127",
               "bestLap": "1:32.295",
-              "points": 0,
+              "points": 1,
               "avgLapSpeed": "136.072"
             },
             {
@@ -132685,6 +133652,50 @@
               "bestLap": "1:33.811",
               "points": 0,
               "avgLapSpeed": "127.565"
+            },
+            {
+              "pos": 0,
+              "no": 2,
+              "driver": "Colin Turkington",
+              "team": "Team BMW",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 41,
+              "driver": "Carl Boardley",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 62,
+              "driver": "Rick Parfitt",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 19,
+              "driver": "Jack Mitchell",
+              "team": "Team HARD with Autobrite Direct",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {

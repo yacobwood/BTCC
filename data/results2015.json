@@ -26,7 +26,7 @@
               "time": "19:52.332",
               "gap": "",
               "bestLap": "48.860",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "140.862"
             },
             {
@@ -123,7 +123,7 @@
               "time": "",
               "gap": "+9.974",
               "bestLap": "48.789",
-              "points": 7,
+              "points": 9,
               "avgLapSpeed": "139.694"
             },
             {
@@ -317,6 +317,17 @@
               "bestLap": "50.471",
               "points": 0,
               "avgLapSpeed": "135.474"
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Derek Palmer",
+              "team": "Infiniti Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -5765,7 +5776,7 @@
               "time": "19:57.832",
               "gap": "",
               "bestLap": "49.097",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "140.216"
             },
             {
@@ -5777,7 +5788,7 @@
               "time": "",
               "gap": "+0.040",
               "bestLap": "48.958",
-              "points": 18,
+              "points": 17,
               "avgLapSpeed": "140.211",
               "fastestLap": true
             },
@@ -6032,6 +6043,40 @@
               "bestLap": "49.851",
               "points": 0,
               "avgLapSpeed": "125.209"
+            },
+            {
+              "pos": 0,
+              "no": 99,
+              "driver": "Jason Plato",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 2,
+              "fastestLap": true
+            },
+            {
+              "pos": 0,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -10757,7 +10802,7 @@
               "time": "25:10.270",
               "gap": "",
               "bestLap": "49.140",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "125.109"
             },
             {
@@ -10781,7 +10826,7 @@
               "time": "",
               "gap": "+1.706",
               "bestLap": "49.015",
-              "points": 16,
+              "points": 15,
               "avgLapSpeed": "124.968",
               "fastestLap": true
             },
@@ -10806,7 +10851,7 @@
               "time": "",
               "gap": "+4.719",
               "bestLap": "49.359",
-              "points": 11,
+              "points": 12,
               "avgLapSpeed": "124.72"
             },
             {
@@ -10988,6 +11033,72 @@
               "bestLap": "50.473",
               "points": 0,
               "avgLapSpeed": "117.72"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Alex Martin",
+              "team": "Dextra Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -15890,7 +16001,7 @@
               "time": "18:54.080",
               "gap": "",
               "bestLap": "1:09.946",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "161.566"
             },
             {
@@ -15915,7 +16026,7 @@
               "time": "",
               "gap": "+1.782",
               "bestLap": "1:09.844",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "161.312"
             },
             {
@@ -16169,6 +16280,50 @@
               "bestLap": "1:14.398",
               "points": 0,
               "avgLapSpeed": "145.098"
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 11,
+              "driver": "Simon Belcher",
+              "team": "Handy Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Andy Wilmot",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -19414,7 +19569,7 @@
               "time": "22:58.065",
               "gap": "",
               "bestLap": "1:10.055",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "149.601",
               "fastestLap": true
             },
@@ -19693,6 +19848,39 @@
               "bestLap": "1:14.696",
               "points": 0,
               "avgLapSpeed": "141.799"
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -23965,7 +24153,7 @@
               "time": "24:50.589",
               "gap": "0.00",
               "bestLap": "1:11.076",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "146"
             },
             {
@@ -24001,7 +24189,7 @@
               "time": "",
               "gap": "+3.563",
               "bestLap": "1:10.767",
-              "points": 13,
+              "points": 14,
               "avgLapSpeed": "145.652"
             },
             {
@@ -24038,7 +24226,7 @@
               "time": "",
               "gap": "+4.035",
               "bestLap": "1:10.902",
-              "points": 9,
+              "points": 10,
               "avgLapSpeed": "145.606"
             },
             {
@@ -24196,6 +24384,72 @@
               "bestLap": "1:14.115",
               "points": 0,
               "avgLapSpeed": "141.729"
+            },
+            {
+              "pos": 0,
+              "no": 7,
+              "driver": "Sam Tordoff",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 111,
+              "driver": "Andy Priaulx",
+              "team": "Team IHG Rewards Club",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 31,
+              "driver": "Jack Goff",
+              "team": "MG 888 Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -28540,7 +28794,7 @@
               "time": "21:05.473",
               "gap": "",
               "bestLap": "1:17.741",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "172.581"
             },
             {
@@ -28781,7 +29035,7 @@
               "time": "",
               "gap": "+1Lap",
               "bestLap": "1:18.001",
-              "points": 0,
+              "points": 1,
               "avgLapSpeed": "159.931"
             },
             {
@@ -28819,6 +29073,17 @@
               "bestLap": "1:19.382",
               "points": 0,
               "avgLapSpeed": "146.709"
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -31976,7 +32241,7 @@
               "time": "21:05.521",
               "gap": "",
               "bestLap": "1:17.936",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "172.574"
             },
             {
@@ -31988,7 +32253,7 @@
               "time": "",
               "gap": "+0.442",
               "bestLap": "1:17.905",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "172.514"
             },
             {
@@ -32060,7 +32325,7 @@
               "time": "",
               "gap": "+12.963",
               "bestLap": "1:17.850",
-              "points": 9,
+              "points": 8,
               "avgLapSpeed": "170.824",
               "fastestLap": true
             },
@@ -32219,6 +32484,50 @@
               "bestLap": "1:22.714",
               "points": 0,
               "avgLapSpeed": "158.167"
+            },
+            {
+              "pos": 0,
+              "no": 25,
+              "driver": "Matt Neal",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 111,
+              "driver": "Andy Priaulx",
+              "team": "Team IHG Rewards Club",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 80,
+              "driver": "Tom Ingram",
+              "team": "Speedworks Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -35821,7 +36130,7 @@
               "time": "27:13.160",
               "gap": "",
               "bestLap": "1:17.366",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "158.8",
               "fastestLap": true
             },
@@ -36064,6 +36373,50 @@
               "bestLap": "1:19.319",
               "points": 0,
               "avgLapSpeed": "147.651"
+            },
+            {
+              "pos": 0,
+              "no": 55,
+              "driver": "Jeff Smith",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 85,
+              "driver": "Martin Donnelly",
+              "team": "Infiniti Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -40243,7 +40596,7 @@
               "time": "21:14.936",
               "gap": "",
               "bestLap": "1:26.462",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "141.617",
               "fastestLap": true
             },
@@ -40534,6 +40887,28 @@
               "bestLap": "1:27.153",
               "points": 0,
               "avgLapSpeed": "137.964"
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Andy Wilmot",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -44206,7 +44581,7 @@
               "time": "21:55.812",
               "gap": "",
               "bestLap": "1:27.031",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "147.019"
             },
             {
@@ -44332,18 +44707,6 @@
             },
             {
               "pos": 12,
-              "no": 30,
-              "driver": "Martin Depper",
-              "team": "Eurotech Racing",
-              "laps": 15,
-              "time": "",
-              "gap": "+23.865",
-              "bestLap": "1:27.286",
-              "points": 4,
-              "avgLapSpeed": "144.4"
-            },
-            {
-              "pos": 13,
               "no": 16,
               "driver": "Aiden Moffat",
               "team": "Laser Tools Racing",
@@ -44351,11 +44714,11 @@
               "time": "",
               "gap": "+23.715",
               "bestLap": "1:27.956",
-              "points": 3,
+              "points": 4,
               "avgLapSpeed": "144.416"
             },
             {
-              "pos": 14,
+              "pos": 13,
               "no": 101,
               "driver": "Rob Austin",
               "team": "Exocet AlcoSense",
@@ -44363,8 +44726,20 @@
               "time": "",
               "gap": "+23.809",
               "bestLap": "1:27.546",
-              "points": 2,
+              "points": 3,
               "avgLapSpeed": "144.406"
+            },
+            {
+              "pos": 14,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 15,
+              "time": "",
+              "gap": "+23.865",
+              "bestLap": "1:27.286",
+              "points": 2,
+              "avgLapSpeed": "144.4"
             },
             {
               "pos": 15,
@@ -44509,6 +44884,28 @@
               "bestLap": "1:27.788",
               "points": 0,
               "avgLapSpeed": "132.861"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -47836,7 +48233,7 @@
               "time": "22:02.470",
               "gap": "",
               "bestLap": "1:26.959",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "146.278"
             },
             {
@@ -47860,7 +48257,7 @@
               "time": "",
               "gap": "+0.766",
               "bestLap": "1:26.769",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "146.194"
             },
             {
@@ -47992,7 +48389,7 @@
               "time": "",
               "gap": "+16.099",
               "bestLap": "1:26.581",
-              "points": 3,
+              "points": 2,
               "avgLapSpeed": "144.519",
               "fastestLap": true
             },
@@ -48029,7 +48426,7 @@
               "time": "",
               "gap": "+20.808",
               "bestLap": "1:27.150",
-              "points": 0,
+              "points": 1,
               "avgLapSpeed": "144.013"
             },
             {
@@ -48091,6 +48488,72 @@
               "bestLap": "1:29.745",
               "points": 0,
               "avgLapSpeed": "123.988"
+            },
+            {
+              "pos": 0,
+              "no": 111,
+              "driver": "Andy Priaulx",
+              "team": "Team IHG Rewards Club",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Alex Martin",
+              "team": "Dextra Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Andy Wilmot",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -51321,7 +51784,7 @@
               "time": "21:32.210",
               "gap": "",
               "bestLap": "1:24.718",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "142.911"
             },
             {
@@ -51333,7 +51796,7 @@
               "time": "",
               "gap": "+0.764",
               "bestLap": "1:24.590",
-              "points": 18,
+              "points": 20,
               "avgLapSpeed": "142.827",
               "fastestLap": true
             },
@@ -51636,6 +52099,28 @@
               "bestLap": "1:24.949",
               "points": 0,
               "avgLapSpeed": "128.416"
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Andy Wilmot",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -55716,7 +56201,7 @@
               "time": "21:48.128",
               "gap": "",
               "bestLap": "1:25.923",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "141.172"
             },
             {
@@ -56031,6 +56516,28 @@
               "bestLap": "1:27.754",
               "points": 0,
               "avgLapSpeed": "118.126"
+            },
+            {
+              "pos": 0,
+              "no": 66,
+              "driver": "Josh Cook",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -60207,7 +60714,7 @@
               "time": "21:45.389",
               "gap": "",
               "bestLap": "1:25.854",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "141.469"
             },
             {
@@ -60231,7 +60738,7 @@
               "time": "",
               "gap": "+7.973",
               "bestLap": "1:25.809",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "140.61"
             },
             {
@@ -60498,6 +61005,39 @@
               "bestLap": "1:27.120",
               "points": 0,
               "avgLapSpeed": "115.034"
+            },
+            {
+              "pos": 0,
+              "no": 77,
+              "driver": "Andrew Jordan",
+              "team": "MG 888 Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Andy Wilmot",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -64324,7 +64864,7 @@
               "time": "23:46.381",
               "gap": "",
               "bestLap": "1:56.921",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "144.708",
               "fastestLap": true
             },
@@ -64461,7 +65001,7 @@
               "avgLapSpeed": "142.877"
             },
             {
-              "pos": 12,
+              "pos": 13,
               "no": 39,
               "driver": "Warren Scott",
               "team": "Team BMR",
@@ -64469,7 +65009,7 @@
               "time": "",
               "gap": "+18.322",
               "bestLap": "1:57.822",
-              "points": 4,
+              "points": 3,
               "avgLapSpeed": "142.872"
             },
             {
@@ -64627,6 +65167,17 @@
               "bestLap": "1:58.063",
               "points": 0,
               "avgLapSpeed": "125.128"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -67280,7 +67831,7 @@
               "time": "23:51.149",
               "gap": "",
               "bestLap": "1:58.197",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "144.225"
             },
             {
@@ -67487,6 +68038,116 @@
               "bestLap": "1:59.146",
               "points": 0,
               "avgLapSpeed": "129.495"
+            },
+            {
+              "pos": 0,
+              "no": 52,
+              "driver": "Gordon Shedden",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 25,
+              "driver": "Matt Neal",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 40,
+              "driver": "Aron Taylor-Smith",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 80,
+              "driver": "Tom Ingram",
+              "team": "Speedworks Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Kieran Gallagher",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -69516,7 +70177,7 @@
               "time": "23:45.511",
               "gap": "",
               "bestLap": "1:57.697",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "144.796"
             },
             {
@@ -69795,6 +70456,50 @@
               "points": 1,
               "avgLapSpeed": "116.714",
               "fastestLap": true
+            },
+            {
+              "pos": 0,
+              "no": 44,
+              "driver": "James Cole",
+              "team": "Motorbase Performance",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 114,
+              "driver": "Barry Horne",
+              "team": "Dextra Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 67,
+              "driver": "Robb Holland",
+              "team": "Handy Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Kieran Gallagher",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -72295,7 +73000,7 @@
               "time": "22:43.347",
               "gap": "",
               "bestLap": "52.530",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "134.594"
             },
             {
@@ -72307,7 +73012,7 @@
               "time": "",
               "gap": "+1.720",
               "bestLap": "52.424",
-              "points": 18,
+              "points": 19,
               "avgLapSpeed": "134.424",
               "fastestLap": true
             },
@@ -72320,7 +73025,7 @@
               "time": "",
               "gap": "+1.891",
               "bestLap": "52.677",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "134.408"
             },
             {
@@ -72586,6 +73291,39 @@
               "bestLap": "53.172",
               "points": 0,
               "avgLapSpeed": "114.37"
+            },
+            {
+              "pos": 0,
+              "no": 80,
+              "driver": "Tom Ingram",
+              "team": "Speedworks Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Kieran Gallagher",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Derek Palmer",
+              "team": "Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -78381,7 +79119,7 @@
               "time": "",
               "gap": "+4.371",
               "bestLap": "53.056",
-              "points": 15,
+              "points": 16,
               "avgLapSpeed": "128.596"
             },
             {
@@ -78599,6 +79337,61 @@
               "bestLap": "53.302",
               "points": 0,
               "avgLapSpeed": "122.211"
+            },
+            {
+              "pos": 0,
+              "no": 1,
+              "driver": "Colin Turkington",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 7,
+              "driver": "Sam Tordoff",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 55,
+              "driver": "Jeff Smith",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -84294,7 +85087,7 @@
               "time": "",
               "gap": "+0.350",
               "bestLap": "52.894",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "135.246"
             },
             {
@@ -84548,6 +85341,50 @@
               "bestLap": "54.009",
               "points": 0,
               "avgLapSpeed": "130.945"
+            },
+            {
+              "pos": 0,
+              "no": 7,
+              "driver": "Sam Tordoff",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Derek Palmer",
+              "team": "Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -90295,7 +91132,7 @@
               "time": "22:32.922",
               "gap": "",
               "bestLap": "1:23.238",
-              "points": 20,
+              "points": 22,
               "avgLapSpeed": "132.923"
             },
             {
@@ -90610,6 +91447,39 @@
               "bestLap": "1:23.794",
               "points": 0,
               "avgLapSpeed": "108.97"
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR RCIB Insurance",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Kieran Gallagher",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -95069,7 +95939,7 @@
               "time": "22:42.190",
               "gap": "",
               "bestLap": "1:23.487",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "132.018",
               "fastestLap": true
             },
@@ -95396,6 +96266,17 @@
               "bestLap": "1:24.298",
               "points": 0,
               "avgLapSpeed": "112.392"
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -99746,7 +100627,7 @@
               "time": "29:22.424",
               "gap": "",
               "bestLap": "1:23.444",
-              "points": 21,
+              "points": 22,
               "avgLapSpeed": "121.17",
               "fastestLap": true
             },
@@ -99759,7 +100640,7 @@
               "time": "",
               "gap": "+1.234",
               "bestLap": "1:23.584",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "121.085"
             },
             {
@@ -99965,6 +100846,127 @@
               "bestLap": "1:23.720",
               "points": 0,
               "avgLapSpeed": "114.009"
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Robert Collard",
+              "team": "JCT600 Racing with GardX",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 16,
+              "driver": "Aiden Moffat",
+              "team": "Laser Tools Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 55,
+              "driver": "Jeff Smith",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 54,
+              "driver": "Hunter Abbott",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 39,
+              "driver": "Warren Scott",
+              "team": "Team BMR RCIB Insurance",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 21,
+              "driver": "Mike Bushell",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 67,
+              "driver": "Robb Holland",
+              "team": "Handy Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Kieran Gallagher",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Derek Palmer",
+              "team": "Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -103947,7 +104949,7 @@
               "time": "21:47.275",
               "gap": "",
               "bestLap": "58.464",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "159.939",
               "fastestLap": true
             },
@@ -104262,6 +105264,17 @@
               "bestLap": "58.497",
               "points": 0,
               "avgLapSpeed": "142.411"
+            },
+            {
+              "pos": 0,
+              "no": 34,
+              "driver": "Tony Gilham",
+              "team": "RCIB Insurance Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -109255,7 +110268,7 @@
               "time": "21:48.624",
               "gap": "",
               "bestLap": "58.850",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "159.775"
             },
             {
@@ -109532,7 +110545,7 @@
               "time": "",
               "gap": "+55.679",
               "bestLap": "59.022",
-              "points": 0,
+              "points": 1,
               "avgLapSpeed": "153.254"
             },
             {
@@ -109558,6 +110571,28 @@
               "bestLap": "59.970",
               "points": 0,
               "avgLapSpeed": "138.714"
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -115280,7 +116315,7 @@
               "time": "27:03.506",
               "gap": "",
               "bestLap": "59.148",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "146.348"
             },
             {
@@ -115292,7 +116327,7 @@
               "time": "",
               "gap": "+2.117",
               "bestLap": "58.948",
-              "points": 17,
+              "points": 18,
               "avgLapSpeed": "146.157"
             },
             {
@@ -115559,6 +116594,50 @@
               "bestLap": "59.150",
               "points": 0,
               "avgLapSpeed": "139.493"
+            },
+            {
+              "pos": 0,
+              "no": 31,
+              "driver": "Jack Goff",
+              "team": "MG 888 Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 55,
+              "driver": "Jeff Smith",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 54,
+              "driver": "Hunter Abbott",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {
@@ -120825,7 +121904,7 @@
               "time": "31:15.989",
               "gap": "",
               "bestLap": "1:31.387",
-              "points": 21,
+              "points": 23,
               "avgLapSpeed": "135.26",
               "fastestLap": true
             },
@@ -121128,6 +122207,50 @@
               "bestLap": "1:31.567",
               "points": 0,
               "avgLapSpeed": "123.826"
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 9,
+              "driver": "Alain Menu",
+              "team": "Team BMR RCIB Insurance",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Alex Martin",
+              "team": "Dextra Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -126001,7 +127124,7 @@
               "time": "31:04.610",
               "gap": "",
               "bestLap": "1:31.982",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "136.086"
             },
             {
@@ -126280,6 +127403,72 @@
               "bestLap": "1:32.521",
               "points": 0,
               "avgLapSpeed": "126.867"
+            },
+            {
+              "pos": 0,
+              "no": 1,
+              "driver": "Colin Turkington",
+              "team": "Team BMR RCIB Insurance",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 30,
+              "driver": "Martin Depper",
+              "team": "Eurotech Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 13,
+              "driver": "Dan Welch",
+              "team": "Welch Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 14,
+              "driver": "Alex Martin",
+              "team": "Dextra Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "NC",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Derek Palmer",
+              "team": "Support Our Paras Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "bestSpeeds": {
@@ -131009,7 +132198,7 @@
               "time": "31:47.185",
               "gap": "",
               "bestLap": "1:31.645",
-              "points": 20,
+              "points": 21,
               "avgLapSpeed": "133.048"
             },
             {
@@ -131288,6 +132477,61 @@
               "bestLap": "1:35.116",
               "points": 0,
               "avgLapSpeed": "129.133"
+            },
+            {
+              "pos": 0,
+              "no": 80,
+              "driver": "Tom Ingram",
+              "team": "Speedworks Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 101,
+              "driver": "Rob Austin",
+              "team": "Exocet AlcoSense",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 17,
+              "driver": "Dave Newsham",
+              "team": "Power Maxed Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 95,
+              "driver": "Stewart Lines",
+              "team": "Houseman Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 29,
+              "driver": "Jake Hill",
+              "team": "AmD Tuning.com",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0
             }
           ],
           "weather": {

@@ -398,6 +398,84 @@ describe('Season data integrity', () => {
     });
   });
 
+  // data/results{year}.json is what the website reads for past seasons. Its
+  // race rows had lost most non-finishers and the bonus points. Since
+  // 2026-12-20 (tools/scraper/archive/padding_rows/website_copies.py) every
+  // 2013-2025 race matches the bundled season on places and points. The website keeps its own spelling ("Nic Hamilton") and timings.
+  describe('website copies', () => {
+    const WEB_YEARS = SEASONS.filter(y => y >= 2013);
+    const ALIASES = {arontaylorsmith: ['aronsmith'], olliejackson: ['oliverjackson']};
+    const flat = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/\s+jr\.?$/, '');
+    const key = s => flat(s).replace(/[^a-z]/g, '');
+    const split = s => {
+      const parts = flat(s).trim().split(/\s+/);
+      return [key(parts[0]), key(parts.slice(1).join(' '))];
+    };
+    const sameDriver = (a, b) => {
+      const [ka, kb] = [key(a), key(b)];
+      if (ka === kb || (ALIASES[ka] || []).includes(kb) || (ALIASES[kb] || []).includes(ka)) return true;
+      const [fa, sa] = split(a);
+      const [fb, sb] = split(b);
+      return !!sa && sa === sb && (fa.startsWith(fb) || fb.startsWith(fa));
+    };
+    // in the TSL book but missing from the bundled 2015 season
+    const BOOK_ONLY = new Set(['2015 5 Race 1', '2015 5 Race 2', '2015 5 Race 3', '2015 6 Race 2',
+      '2015 6 Race 3', '2015 8 Race 1', '2015 8 Race 2', '2015 8 Race 3', '2015 9 Race 3']);
+    const racesOf = doc => doc.rounds.flatMap(r => r.races
+      .filter(x => ['Race 1', 'Race 2', 'Race 3'].includes(x.label))
+      .map(x => ({id: `${r.round} ${x.label}`, rows: x.results})));
+
+    for (const year of WEB_YEARS) {
+      it(`${year}: every race matches the bundled season on places and points`, () => {
+        const web = new Map(racesOf(require(`../../data/results${year}.json`)).map(r => [r.id, r.rows]));
+        const bad = [];
+        for (const race of racesOf(require(`../../src/assets/data/season_${year}.json`))) {
+          const rows = web.get(race.id) || [];
+          for (const s of race.rows) {
+            const w = rows.find(x => sameDriver(x.driver, s.driver));
+            if (!w || w.pos !== s.pos || w.points !== s.points) {
+              bad.push(`${race.id} ${s.driver}: ${w ? `P${w.pos} ${w.points}pts` : 'missing'} vs P${s.pos} ${s.points}pts`);
+            }
+          }
+          for (const w of rows) {
+            if (!race.rows.some(s => sameDriver(s.driver, w.driver))
+                && !(BOOK_ONLY.has(`${year} ${race.id}`) && w.driver === 'Nic Hamilton')) {
+              bad.push(`${race.id} ${w.driver}: not in the bundled season`);
+            }
+          }
+        }
+        expect(bad).toEqual([]);
+      });
+
+      it(`${year}: no race repeats a driver or a place and car numbers stay unique`, () => {
+        const bad = [];
+        for (const race of racesOf(require(`../../data/results${year}.json`))) {
+          const places = race.rows.filter(x => x.pos).map(x => x.pos);
+          const nos = race.rows.map(x => x.no);
+          const drivers = race.rows.map(x => x.driver);
+          if (new Set(places).size !== places.length) bad.push(`${race.id}: place`);
+          if (nos.some(n => !n) || new Set(nos).size !== nos.length) bad.push(`${race.id}: car number`);
+          if (drivers.some((d, i) => drivers.slice(0, i).some(e => sameDriver(d, e)))) bad.push(`${race.id}: driver`);
+        }
+        expect(bad).toEqual([]);
+      });
+    }
+
+    it('2021 Croft Race 1: Rory Butcher is P19 with no points (was a copy of P9)', () => {
+      const race = require('../../data/results2021.json').rounds.find(r => r.round === 7)
+        .races.find(x => x.label === 'Race 1').results;
+      expect(race.find(x => x.driver === 'Rory Butcher')).toMatchObject({pos: 19, points: 0});
+    });
+
+    it('2025: race points add up to the official totals (no 25-20-16 scale)', () => {
+      const total = name => require('../../data/results2025.json').rounds
+        .flatMap(r => r.races).flatMap(x => x.results)
+        .filter(x => x.driver === name).reduce((a, x) => a + x.points, 0);
+      expect(total('Tom Ingram')).toBe(462);
+    });
+  });
+
   // Regression anchors — pin known correct values
   describe('spot checks', () => {
     it('2025: Tom Ingram — 462 points, 7 wins, 8 seconds, 3 thirds', () => {

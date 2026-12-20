@@ -173,9 +173,32 @@ or Neal as winner) and 2024 R1 Race 1 (Adam Morgan P14 or P8) look like
 amended results; the standings agree with the archive. 2010-2011 rows give
 places and points to drivers the book has as DNF (likely class results
 mixed into the overall order) and those races also hold unparsed book
-lines. The website copies of 2014-2023 are lossy on their own. Each season
-lacks 91 to 191 of the bundled rows (mostly the non-finishers). Points
-differ from the bundled copy on 35 to 104 rows per season (2014-2025). A
-few races repeat a driver (2016 R9 Race 2, 2017 R6 Race 3) or copy the
-place of the car ahead (Rory Butcher P9 for P19 in 2021 R7 Race 1).
-Rebuilding them from the bundled copies would be its own task.
+lines. The website copies had problems of their own, handled by
+`website_copies.py` below.
+
+## padding_rows/website_copies.py
+
+One-off, run 2026-12-20 after `fake_finishes.py`. The website copies
+`data/results{year}.json` had drifted from the bundled seasons. In
+2014-2023 every non-finisher was gone (91 to 191 rows per season). Race
+points left out the bonus points (2014-2024) or used another scale (2025
+gave 25-20-16), so driver totals missed the standings by up to 534. A few
+races repeated a driver (2016 R9 Race 2 and 2017 R6 Race 3) or copied the place of the car ahead (Rory Butcher P9 for P19 in 2021 R7
+Race 1). 2020 R6 had no rows at all.
+
+For 2013-2025 it rebuilds each race from the bundled season, which the
+books back on who took part, places, teams and points. The book backs the
+website copy on gaps and best laps where the two differ (2019 and 2021-2022
+have dozens), so a paired row keeps its website text and spelling. Added
+rows get the website's format with the book's car number (the bundled
+non-finisher numbers were made up) and the book status as the gap. A
+website row the bundled season lacks stays when the book confirms it: nine
+2015 results of Nic Hamilton, which the bundled 2015 season is missing.
+Duplicates go. Website row order is kept for rows it already had.
+
+Result: 10,691 race rows instead of 9,258 with every race in line with the
+bundled season on places and points. No race repeats a driver or a place
+and every row has its own car number. Nothing outside the race rows changes. Re-running changes nothing.
+2004-2012 are not covered: there the bundled copy has its own timing faults
+(e.g. 2011 R1 Race 1 James Nash at 1:33 round Brands Hatch Indy) so it can't
+be the source.
