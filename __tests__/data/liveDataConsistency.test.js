@@ -17,7 +17,7 @@
  *   8. schedule.json <-> calendar.json  (round and session alignment)
  *   9. results2026.json internal integrity  (venues, grid drivers, no impossible positions)
  *  10. drivers.json history <-> historical results files  (wins/podiums 2022-2025)
- *  10b-10e. drivers.json history <-> season bundles (2004-2025) and official standings (2010-2025)
+ *  10c-10e. drivers.json history <-> season bundles and official standings (2004-2025)
  *  11. results2026.json <-> standings.json - points totals per driver
  *  12. results2026.json entry integrity - DQ/DNS bonus-point rules
  *  13. calendar.json - no legacy youtubeUrls keys in rounds
@@ -752,14 +752,7 @@ describe('drivers.json history <-> historical results files (2022-2025)', () => 
   }
 });
 
-// ── 10b. Driver history points <-> season bundle files (2004-2009) ────────────
-// Regression: drivers.json history[].points had never been checked against
-// anything at all - a wrong value (Nick Halstead's 2023 entry, sourced from an
-// unreliable external site) sat undetected because the "Season" tab renders
-// from src/assets/data/season_{year}.json (not data/results{year}.json, which
-// the wins/podiums check above uses, and which is itself incomplete for some
-// years - see project memory). This checks against the same bundle the app
-// actually displays, so a divergence here means two screens would disagree.
+// ── Shared by 10c-10e: season bundle name aliases and years ──────────────────
 
 // Historical name variants in season_{year}.json that don't match current
 // drivers.json spelling - see tools/scraper/career_stats.py's identical map.
@@ -778,49 +771,7 @@ function aliasedName(rawName) {
 
 const BUNDLE_YEARS = Array.from({length: 2025 - 2004 + 1}, (_, i) => 2004 + i);
 
-// From this season on, history pos/points follow the official standings (10e)
-// rather than summed race rows. An official total is the race sum minus
-// penalties (Josh Cook 2017: 84 raced, 75 after a 9-point deduction) and some
-// season files' race rows are incomplete (2018), so a race sum is only the
-// reference for 2004-2009, where no official table has been checked yet.
-const OFFICIAL_TABLE_FROM = 2010;
-
-describe('drivers.json history points <-> season bundle files (2004-2009)', () => {
-  function buildSeasonPoints(year) {
-    const data = require(`../../src/assets/data/season_${year}.json`);
-    const totals = {};
-    for (const rnd of data.rounds || []) {
-      for (const race of rnd.races || []) {
-        for (const e of race.results || []) {
-          if (!e.driver) continue;
-          const k = aliasedName(e.driver);
-          totals[k] = (totals[k] || 0) + (e.points || 0);
-        }
-      }
-    }
-    return totals;
-  }
-
-  for (const year of BUNDLE_YEARS.filter(y => y < OFFICIAL_TABLE_FROM)) {
-    it(`${year}: driver history points match the season bundle race sums`, () => {
-      const totals = buildSeasonPoints(year);
-      const mismatches = [];
-      for (const d of DRIVERS) {
-        const h = (d.history || []).find(e => e.year === year);
-        if (!h) continue;
-        const norm = aliasedName(d.name);
-        const computed = totals[norm];
-        if (computed === undefined) continue; // driver didn't race that year in the bundle
-        if (h.points !== computed) {
-          mismatches.push(`${d.name}: history_points=${h.points} season_bundle_points=${computed}`);
-        }
-      }
-      expect(mismatches).toEqual([]);
-    });
-  }
-});
-
-// ── 10c. Driver history wins/podiums/fastestLaps/dnfs (+pos to 2009) <-> season bundle
+// ── 10c. Driver history wins/podiums/fastestLaps/dnfs <-> season bundle ────────
 // Ports tools/scraper/career_stats.py's computation into JS so the same
 // invariants are enforced in CI, not just when someone remembers to re-run the
 // Python tool. Keep the two implementations in sync if either changes.
@@ -833,9 +784,7 @@ describe('drivers.json history points <-> season bundle files (2004-2009)', () =
 // (project_history_points_consistency_fix.md) for the Wikipedia cross-check
 // that filled in the gaps this floor check can't catch on its own.
 
-describe('drivers.json history wins/podiums/fastestLaps/dnfs/pos <-> season bundle', () => {
-  // Mirrors GUEST_ENTRIES in tools/scraper/career_stats.py.
-  const GUEST_ENTRIES = {2021: ['Andrew Jordan']};
+describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle', () => {
 
   function buildYearStandings(year) {
     const data = require(`../../src/assets/data/season_${year}.json`);
@@ -897,31 +846,13 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs/pos <-> season bund
       }
     }
 
-    // Rank by (points desc, wins desc, seconds desc, thirds desc, name) per
-    // reg 1.6.9-1.6.10 - verified this identifies the correct champion for
-    // all 22/22 years 2004-2025 (see tools/scraper/career_stats.py).
-    // Plain `<`/`>` (codepoint order), not localeCompare - must match Python's
-    // default string comparison exactly, or the two implementations silently
-    // disagree on the arbitrary final tiebreak for fully-tied backmarkers
-    // (confirmed: localeCompare's accent-aware collation reordered a driver
-    // with an accented name relative to career_stats.py's codepoint sort).
-    // Guest entries (class G in the TSL book) race but take no championship
-    // place: 2021 Silverstone, Andrew Jordan in the hybrid demonstrator.
-    const guests = new Set((GUEST_ENTRIES[year] || []).map(aliasedName));
-    const ranked = Object.entries(stats).filter(([name]) => !guests.has(name)).sort((a, b) =>
-      b[1].points - a[1].points || b[1].wins - a[1].wins ||
-      b[1].seconds - a[1].seconds || b[1].thirds - a[1].thirds ||
-      (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-    ranked.forEach(([, s], i) => { s.pos = i + 1; });
-
     return stats;
   }
 
   for (const year of BUNDLE_YEARS) {
     const standings = buildYearStandings(year);
-    // pos from 2010 is checked against the official standings in 10e instead.
+    // pos and points are checked against the official standings in 10e.
     const fields = ['wins', 'podiums', 'fastestLaps', 'dnfs'];
-    if (year < OFFICIAL_TABLE_FROM) fields.push('pos');
 
     it(`${year}: driver history ${fields.join('/')} match the season bundle`, () => {
       const mismatches = [];
@@ -955,9 +886,9 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs/pos <-> season bund
   }
 });
 
-// ── 10d. Champion identification regression (cross-validates the tiebreak) ────
-// If this ever fails, the ranking logic above (or its Python twin) has
-// drifted from reg 1.6.9-1.6.10's actual tiebreak rule.
+// ── 10d. Champion identification regression ──────────────────────────────────
+// A stored champion flag must sit on a P1 history row and every P1 row in a
+// championship year must carry the flag.
 
 describe('drivers.json history champion identification', () => {
   const CHAMPIONS = {
@@ -986,13 +917,17 @@ describe('drivers.json history champion identification', () => {
   });
 });
 
-// ── 10e. Driver history pos/points <-> official standings (2010-2025) ─────────
-// The Season tab shows each season file's standings table, which for 2010-2025
-// is the official TSL championship standings (see seasonDataIntegrity.test.js).
+// ── 10e. Driver history pos/points <-> official standings (2004-2025) ─────────
+// The Season tab shows each season file's standings table, which is the
+// official championship standings for every season (see
+// seasonDataIntegrity.test.js). Regression: history points were once never
+// checked at all (Nick Halstead 2023), then pinned to race sums, which miss
+// penalties and wrongly scored race rows (Tom Chilton 2009 raced 72 on the
+// race rows, official 55).
 // A profile's season rows must agree with it, so the two screens never show a
 // different place or total for the same season.
 
-describe('drivers.json history pos/points <-> official standings (2010-2025)', () => {
+describe('drivers.json history pos/points <-> official standings (2004-2025)', () => {
   function tableRows(year) {
     const rows = {};
     for (const r of require(`../../src/assets/data/season_${year}.json`).drivers) {
@@ -1006,7 +941,7 @@ describe('drivers.json history pos/points <-> official standings (2010-2025)', (
     return (d?.history || []).find(e => e.year === year);
   }
 
-  for (const year of BUNDLE_YEARS.filter(y => y >= OFFICIAL_TABLE_FROM)) {
+  for (const year of BUNDLE_YEARS) {
     it(`${year}: driver history pos and points match the official standings`, () => {
       const table = tableRows(year);
       const mismatches = [];
@@ -1036,6 +971,7 @@ describe('drivers.json history pos/points <-> official standings (2010-2025)', (
     expect(historyRow('Daniel Rowbottom', 2019)).toMatchObject({pos: 27, points: 5});
     expect(historyRow('Nicolas Hamilton', 2021)).toMatchObject({pos: 30, points: 0});
     expect(historyRow('Nick Halstead', 2021)).toMatchObject({pos: 31, points: 0});
+    expect(historyRow('Tom Chilton', 2009)).toMatchObject({pos: 13, points: 55});
   });
 });
 

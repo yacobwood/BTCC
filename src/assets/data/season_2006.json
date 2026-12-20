@@ -201,8 +201,8 @@
     },
     {
       "position": 19,
-      "name": "Tom Ferrier",
-      "team": "Motorbase Performance",
+      "name": "Paul O'Neill",
+      "team": "Thurlby Motors Boston Bowl",
       "points": 7,
       "wins": 0,
       "seconds": 0,
@@ -212,8 +212,8 @@
     },
     {
       "position": 20,
-      "name": "Paul O'Neill",
-      "team": "Thurlby Motors Boston Bowl",
+      "name": "Tom Ferrier",
+      "team": "Motorbase Performance",
       "points": 7,
       "wins": 0,
       "seconds": 0,
@@ -241,6 +241,76 @@
       "seconds": 0,
       "thirds": 0,
       "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 23,
+      "name": "Nick Leason",
+      "team": "Team NJL Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 24,
+      "name": "Darren Dowling",
+      "team": "BTC Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 25,
+      "name": "Chris Stockton",
+      "team": "BTC Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Richard Marsh",
+      "team": "Team Farécla",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
+      "name": "Mark Jones",
+      "team": "Team Forward Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 28,
+      "name": "Erkut Kizilirmak",
+      "team": "VX Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "M"
+    },
+    {
+      "position": 29,
+      "name": "Mark Smith",
+      "team": "InFront Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
       "cls": "I"
     }
   ],

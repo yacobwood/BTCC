@@ -234,17 +234,6 @@
     },
     {
       "position": 22,
-      "name": "Martin Johnson",
-      "team": "Boulevard Team Racing",
-      "points": 2,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "car": "",
-      "cls": "I"
-    },
-    {
-      "position": 23,
       "name": "Martyn Bell",
       "team": "Sunshine.co.uk with Tech-Speed Motorsport",
       "points": 2,
@@ -255,7 +244,7 @@
       "cls": "I"
     },
     {
-      "position": 24,
+      "position": 23,
       "name": "Alan Morrison",
       "team": "Team Aon",
       "points": 2,
@@ -263,6 +252,57 @@
       "seconds": 0,
       "thirds": 0,
       "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 24,
+      "name": "Martin Johnson",
+      "team": "Boulevard Team Racing",
+      "points": 2,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 25,
+      "name": "John George",
+      "team": "TH Motorsport Racing with JAG",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Matt Hamilton",
+      "team": "TH Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
+      "name": "Nick Leason",
+      "team": "Team AFM Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 28,
+      "name": "Liam McMillan",
+      "team": "Maxtreme",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
       "cls": "I"
     }
   ],

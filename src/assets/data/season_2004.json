@@ -201,17 +201,6 @@
     },
     {
       "position": 19,
-      "name": "Justin Keen",
-      "team": "Edenbridge Racing",
-      "points": 2,
-      "wins": 0,
-      "seconds": 0,
-      "thirds": 0,
-      "car": "",
-      "cls": "I"
-    },
-    {
-      "position": 20,
       "name": "Gavin Smith",
       "team": "Team Sureterm",
       "points": 2,
@@ -222,8 +211,19 @@
       "cls": "I"
     },
     {
+      "position": 20,
+      "name": "Justin Keen",
+      "team": "Edenbridge Racing",
+      "points": 2,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "car": "",
+      "cls": "I"
+    },
+    {
       "position": 21,
-      "name": "Charlie Butler-Henderson",
+      "name": "Paul Wallace",
       "team": "Team Sureterm",
       "points": 1,
       "wins": 0,
@@ -234,13 +234,63 @@
     },
     {
       "position": 22,
-      "name": "Paul Wallace",
+      "name": "Charlie Butler-Henderson",
       "team": "Team Sureterm",
       "points": 1,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
       "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 23,
+      "name": "Farique Hairuman",
+      "team": "Team PSP",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "M"
+    },
+    {
+      "position": 24,
+      "name": "John George",
+      "team": "Mardi Gras Motorsport",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 25,
+      "name": "Richard Marsh",
+      "team": "Team Quest/Varta",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Jay Wheals",
+      "team": "Team Quest/Varta",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 27,
+      "name": "Gavin Pyper",
+      "team": "Team Sureterm",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
       "cls": "I"
     }
   ],

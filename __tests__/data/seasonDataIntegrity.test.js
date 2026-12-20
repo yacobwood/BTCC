@@ -44,8 +44,9 @@ const KNOWN_POINTS_GAPS = {
   '2025_josh cook': -30,
   '2025_árón taylor-smith': -15,
   '2025_mikey doble': -5,
-  // 2009: newly added entries for part-season drivers were assigned calculated points
-  // but many of these drivers didn't score in the main championship (Independents/guests)
+  // 2009: the race rows give 5-4-3-2-1 points for 11th-15th (the 2010+ scale)
+  // but 2009 only scored the top 10, so these rows sum high. The standings
+  // are the official 2009 PDF totals.
   '2009_james thompson': -5,   // 114 standings vs 119 results
   '2009_tom chilton': -17,     // 55 standings vs 72 results
   '2009_james nash': -25,      // 24 standings vs 49 results
@@ -55,6 +56,9 @@ const KNOWN_POINTS_GAPS = {
   '2009_tom onslow-cole': -7,  // 4 standings vs 11 results
   '2009_martin johnson': -29,  // 2 standings vs 31 results
   '2009_alan morrison': -14,   // 2 standings vs 16 results
+  '2009_john george': -32,     // 0 standings vs 32 results
+  '2009_liam mcmillan': -7,    // 0 standings vs 7 results
+  '2009_matt hamilton': -5,    // 0 standings vs 5 results
   // 2011: some drivers were non-championship/Independents entries — their results JSON
   // includes points-scoring finishes that weren't awarded in the main championship standings
   '2011_tom onslow-cole': -12,  // 61 standings vs 73 results
@@ -211,14 +215,15 @@ describe('Season data integrity', () => {
     });
   }
 
-  // The 2010-2025 standings tables are the official TSL championship
-  // standings, fixed 2026-12-20 from the PDFs (local Post Race Docs/Chapionship
-  // points, plus TSL's own ptstrg files for 2011-2012 and 2019-2021, where the
-  // local copies are other series). Before that several seasons ranked by
-  // summed race points (no penalties), shared tied places, skipped 0-point
-  // entrants or listed two drivers TSL leaves out.
-  describe('official standings tables (2010-2025)', () => {
+  // The 2004-2025 standings tables are the official championship standings,
+  // fixed 2026-12-20 from the PDFs (local Post Race Docs/Chapionship points,
+  // plus TSL's own ptstrg files for 2011-2012 and 2019-2021, where the local
+  // copies are other series). Before that several seasons ranked by summed
+  // race points (no penalties), shared tied places, skipped 0-point entrants
+  // or listed two drivers TSL leaves out.
+  describe('official standings tables (2004-2025)', () => {
     const OFFICIAL_ROWS = {
+      2004: 27, 2005: 18, 2006: 29, 2007: 33, 2008: 26, 2009: 28,
       2010: 29, 2011: 34, 2012: 28, 2013: 40, 2014: 32, 2015: 38, 2016: 35, 2017: 37,
       2018: 41, 2019: 32, 2020: 36, 2021: 35, 2022: 32, 2023: 31, 2024: 22, 2025: 29,
     };
@@ -243,7 +248,11 @@ describe('Season data integrity', () => {
       expect(row(2014, 'Daniel Welch')).toMatchObject({position: 32, points: -40});
       expect(row(2023, 'Bobby Thompson')).toMatchObject({position: 17, points: 74});
       expect(row(2021, 'Nicolas Hamilton')).toMatchObject({position: 30, points: 0});
-      expect(row(2011, 'Dave Pinkney')).toMatchObject({position: 26, team: 'Rob Austin Racing'});
+      expect(row(2011, 'David Pinkney')).toMatchObject({position: 26, team: 'Rob Austin Racing'});
+      expect(row(2009, 'Tom Chilton')).toMatchObject({position: 13, points: 55});
+      expect(row(2007, 'Alan Taylor')).toMatchObject({cls: 'I'});
+      expect(row(2008, 'Erkut Kizilirmak')).toMatchObject({cls: 'I'});
+      expect(row(2004, 'Farique Hairuman')).toMatchObject({position: 23, points: 0, team: 'Team PSP'});
       // Raced but not classified by TSL, so no place in the table
       expect(row(2015, 'Jake Hill')).toBeUndefined();
       expect(row(2016, 'Andy Neate')).toBeUndefined();

@@ -76,10 +76,10 @@ describe('driver_careers.json vs the season standings', () => {
 
 describe('driver_careers.json vs data/drivers.json history', () => {
   // Both come from tools/scraper/career_stats.py, so wins, podiums, fastest
-  // laps and DNFs must agree. From 2010 both take place and points from the
-  // official standings table too. Before 2010 drivers.json still uses race
-  // sums, so those years skip pos/points. Its poles were corrected by hand.
-  it('agrees on wins, podiums, fastest laps, DNFs (and pos/points from 2010) for current drivers', () => {
+  // laps and DNFs must agree. Both take place and points from the official
+  // standings table for every archived year. drivers.json poles were
+  // corrected by hand, so poles are not compared.
+  it('agrees on wins, podiums, fastest laps, DNFs, pos and points for current drivers', () => {
     const mismatches = [];
     for (const d of DRIVERS) {
       for (const h of d.history || []) {
@@ -87,8 +87,7 @@ describe('driver_careers.json vs data/drivers.json history', () => {
         const career = BY_NAME.get(d.name);
         const c = career?.history.find(e => e.year === h.year);
         if (!c) { mismatches.push(`${d.name} ${h.year}: missing`); continue; }
-        const fields = ['wins', 'podiums', 'fastestLaps', 'dnfs'];
-        if (h.year >= 2010) fields.push('pos', 'points');
+        const fields = ['wins', 'podiums', 'fastestLaps', 'dnfs', 'pos', 'points'];
         for (const k of fields) {
           if ((h[k] || 0) !== c[k]) mismatches.push(`${d.name} ${h.year} ${k}: drivers.json ${h[k]} vs careers ${c[k]}`);
         }

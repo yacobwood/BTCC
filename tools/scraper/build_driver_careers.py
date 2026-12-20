@@ -49,6 +49,7 @@ RECORDS_PATH = DATA_DIR / "records.json"
 CAREER_NAME_ALIASES = {
     "Rob Huff": "Robert Huff",     # season_2024; 2004/2017/2023 say Robert
     "Dan Welch": "Daniel Welch",   # season_2016; 2011-2015 and 2018 say Daniel
+    "Matt Hamilton": "Matthew Hamilton",  # season_2009 (car 98, TH Motorsport); 2010 says Matthew
 }
 
 # Race results (season rounds and the website's data/results{year}.json)

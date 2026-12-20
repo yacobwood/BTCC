@@ -223,6 +223,17 @@
     },
     {
       "position": 21,
+      "name": "Erkut Kizilirmak",
+      "team": "Arkas Racing with Sunshine.co.uk",
+      "points": 1,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "car": "",
+      "cls": "I"
+    },
+    {
+      "position": 22,
       "name": "John George",
       "team": "TH Motorsport Racing with JAG",
       "points": 1,
@@ -233,15 +244,44 @@
       "cls": "I"
     },
     {
-      "position": 22,
-      "name": "Erkut Kizilirmak",
+      "position": 23,
+      "name": "Martyn Bell",
       "team": "Arkas Racing with Sunshine.co.uk",
-      "points": 1,
+      "points": 0,
       "wins": 0,
       "seconds": 0,
       "thirds": 0,
-      "car": "",
-      "cls": "M"
+      "cls": "I"
+    },
+    {
+      "position": 24,
+      "name": "Alan Taylor",
+      "team": "Robertshaw Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 25,
+      "name": "Stuart Oliver",
+      "team": "BTC Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
+    },
+    {
+      "position": 26,
+      "name": "Gareth Howell",
+      "team": "BTC Racing",
+      "points": 0,
+      "wins": 0,
+      "seconds": 0,
+      "thirds": 0,
+      "cls": "I"
     }
   ],
   "teams": [
