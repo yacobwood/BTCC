@@ -76,8 +76,11 @@ describe('driver_careers.json vs the season standings', () => {
 
 describe('driver_careers.json vs data/drivers.json history', () => {
   // Both come from tools/scraper/career_stats.py, so wins, podiums, fastest
-  // laps and DNFs must agree (drivers.json positions/points predate using
-  // the official standings, and its poles were corrected by hand).
+  // laps and DNFs must agree. Positions/points are left out: careers copy each
+  // season file's table, while drivers.json follows the official standings
+  // PDFs where that table is wrong (OFFICIAL_CORRECTIONS in
+  // liveDataConsistency.test.js) and uses race sums before 2010. Its poles
+  // were corrected by hand.
   it('agrees on wins, podiums, fastest laps and DNFs for current drivers', () => {
     const mismatches = [];
     for (const d of DRIVERS) {
