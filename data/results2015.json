@@ -72480,6 +72480,18 @@
               "avgLapSpeed": "131.537"
             },
             {
+              "pos": 17,
+              "no": 44,
+              "driver": "James Cole",
+              "team": "Motorbase Performance",
+              "laps": 25,
+              "time": "",
+              "gap": "+32.381",
+              "bestLap": "53.063",
+              "points": 0,
+              "avgLapSpeed": "131.471"
+            },
+            {
               "pos": 18,
               "no": 17,
               "driver": "Dave Newsham",
@@ -72562,18 +72574,6 @@
               "bestLap": "53.842",
               "points": 0,
               "avgLapSpeed": "125.693"
-            },
-            {
-              "pos": 25,
-              "no": 44,
-              "driver": "James Cole",
-              "team": "Motorbase Performance",
-              "laps": 25,
-              "time": "",
-              "gap": "+32.381",
-              "bestLap": "53.063",
-              "points": 0,
-              "avgLapSpeed": "131.471"
             },
             {
               "pos": 25,

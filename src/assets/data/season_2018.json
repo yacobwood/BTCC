@@ -56768,21 +56768,6 @@
             },
             {
               "pos": 26,
-              "no": 26,
-              "driver": "Bobby Thompson",
-              "team": "Team HARD. with Trade Price Cars",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 27,
               "no": 66,
               "driver": "Josh Cook",
               "team": "Power Maxed TAG Racing",
@@ -56796,6 +56781,21 @@
               "p": false,
               "displayTime": "+2 lap",
               "avgLapSpeed": "126.48"
+            },
+            {
+              "pos": 0,
+              "no": 26,
+              "driver": "Bobby Thompson",
+              "team": "Team HARD. with Trade Price Cars",
+              "laps": 0,
+              "time": "",
+              "gap": "",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-"
             },
             {
               "pos": 0,
@@ -133878,21 +133878,6 @@
             {
               "pos": 23,
               "no": 23,
-              "driver": "Ollie Jackson",
-              "team": "AmD with Cobra Exhausts",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 23,
-              "no": 23,
               "driver": "Sam Smelt",
               "team": "AmD with Cobra Exhausts",
               "laps": 25,
@@ -133937,6 +133922,21 @@
               "p": false,
               "displayTime": "+33.965",
               "avgLapSpeed": "142.911"
+            },
+            {
+              "pos": 0,
+              "no": 23,
+              "driver": "Ollie Jackson",
+              "team": "AmD with Cobra Exhausts",
+              "laps": 0,
+              "time": "",
+              "gap": "",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-"
             },
             {
               "pos": 0,
@@ -154447,7 +154447,7 @@
       "wins": 2,
       "podiums": 6,
       "poles": 3,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "driver": "Matt Neal",
@@ -154582,7 +154582,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 5
+      "dnfs": 6
     },
     {
       "driver": "Jason Plato",

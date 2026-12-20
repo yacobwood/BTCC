@@ -308,16 +308,15 @@ describe('Season data integrity', () => {
       expect(padded).toEqual([]);
     });
 
-    it('2013-2025: classified rows come first and in finishing order', () => {
-      // the Leaderboard tab draws rows in array order. Equal neighbours are
-      // allowed: 2018 R9 Race 3 has a duplicate P23 from the source archive
+    it('2013-2025: classified rows come first in finishing order with no shared place', () => {
+      // the Leaderboard tab draws rows in array order
       const bad = [];
       for (const year of SEASONS.filter(y => y >= 2013)) {
         for (const r of raceRows(require(`../../src/assets/data/season_${year}.json`))) {
           const pos = r.results.map(x => x.pos || 0);
           const firstOut = pos.indexOf(0);
           const placed = firstOut === -1 ? pos : pos.slice(0, firstOut);
-          const sorted = placed.every((p, i) => i === 0 || p >= placed[i - 1]);
+          const sorted = placed.every((p, i) => i === 0 || p > placed[i - 1]);
           const tailClean = firstOut === -1 || pos.slice(firstOut).every(p => p === 0);
           if (!sorted || !tailClean) bad.push(`${year} R${r.round} ${r.label}`);
         }
@@ -358,6 +357,44 @@ describe('Season data integrity', () => {
       const race = season.rounds.find(r => r.round === 2).races.find(x => x.label === 'Race 1');
       const girling = race.results.find(x => normName(x.driver) === 'joe girling');
       expect(girling.pos).toBe(21);
+    });
+
+    // Fake finishes: rows that gave a place to a driver the book has as not
+    // classified, with the cars behind one place too low (fixed 2026-12-20 by
+    // tools/scraper/archive/padding_rows/fake_finishes.py, outside the points only)
+    describe('fake finishes', () => {
+      const raceOf = (file, round, label) => require(file).rounds
+        .find(r => r.round === round).races.find(x => x.label === label).results;
+      const posOf = (results, name) => results.find(x => normName(x.driver) === name).pos;
+
+      it('2018 Silverstone Race 3 duplicate P23: Ollie Jackson retired, Sam Smelt keeps P23', () => {
+        const race = raceOf('../../src/assets/data/season_2018.json', 9, 'Race 3');
+        expect(posOf(race, 'ollie jackson')).toBe(0);
+        expect(posOf(race, 'sam smelt')).toBe(23);
+      });
+
+      it('2018 R4 Race 2: Bobby Thompson retired, Josh Cook moves up to P26', () => {
+        const race = raceOf('../../src/assets/data/season_2018.json', 4, 'Race 2');
+        expect(posOf(race, 'bobby thompson')).toBe(0);
+        expect(posOf(race, 'josh cook')).toBe(26);
+      });
+
+      it('2021 R9 Race 3: Senna Proctor retired, Parfitt ahead of Mitchell (both copies)', () => {
+        for (const file of ['../../src/assets/data/season_2021.json', '../../data/results2021.json']) {
+          const race = raceOf(file, 9, 'Race 3');
+          expect(posOf(race, 'senna proctor')).toBe(0);
+        }
+        const race = raceOf('../../src/assets/data/season_2021.json', 9, 'Race 3');
+        expect(posOf(race, 'rick parfitt jr.')).toBe(21);
+        expect(posOf(race, 'jack mitchell')).toBe(22);
+      });
+
+      it('2025 website copy: excluded or unclassified drivers have no place', () => {
+        expect(posOf(raceOf('../../data/results2025.json', 5, 'Race 2'), 'charles rainford')).toBe(0);
+        const r7 = raceOf('../../data/results2025.json', 7, 'Race 1');
+        expect(posOf(r7, 'nicolas hamilton')).toBe(0);
+        expect(posOf(r7, 'nick halstead')).toBe(0);
+      });
     });
   });
 

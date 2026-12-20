@@ -96967,7 +96967,7 @@
               "avgLapSpeed": "118.305"
             },
             {
-              "pos": 28,
+              "pos": 0,
               "no": 42,
               "driver": "Carl Boardley",
               "team": "Team HARD. with Trade Price Cars",
@@ -108562,18 +108562,6 @@
             },
             {
               "pos": 23,
-              "no": 42,
-              "driver": "Carl Boardley",
-              "team": "Team HARD. with Trade Price Cars",
-              "laps": 27,
-              "time": "",
-              "gap": "34.450",
-              "bestLap": "57.073",
-              "points": 0,
-              "avgLapSpeed": "116.973"
-            },
-            {
-              "pos": 24,
               "no": 55,
               "driver": "Ricky Collard",
               "team": "Team BMW",
@@ -108585,7 +108573,7 @@
               "avgLapSpeed": "114.822"
             },
             {
-              "pos": 25,
+              "pos": 24,
               "no": 21,
               "driver": "Mike Bushell",
               "team": "Trade Price Cars with Brisky Racing",
@@ -108595,6 +108583,18 @@
               "bestLap": "56.208",
               "points": 0,
               "avgLapSpeed": "108.003"
+            },
+            {
+              "pos": 0,
+              "no": 42,
+              "driver": "Carl Boardley",
+              "team": "Team HARD. with Trade Price Cars",
+              "laps": 27,
+              "time": "",
+              "gap": "34.450",
+              "bestLap": "57.073",
+              "points": 0,
+              "avgLapSpeed": "116.973"
             }
           ],
           "weather": {

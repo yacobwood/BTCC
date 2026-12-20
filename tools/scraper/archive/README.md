@@ -109,9 +109,9 @@ How names are chosen:
   driver's entrant at the last round they ran.
 
 2004-2009 are not covered: those books are MST timing and print no
-entrant column. The PDFs live only in the main checkout: run from there,
-or from a worktree with `BTCC_BOOKS` set to the main checkout's
-`Post Race Docs/Full timings`. Steps in order: `tsl_entrants.py YEAR...`,
+entrant column. The PDFs live only in the main checkout. Run from there
+(from a worktree, set `BTCC_BOOKS` to the main checkout's
+`Post Race Docs/Full timings`). Steps in order: `tsl_entrants.py YEAR...`,
 then `apply.py . YEAR...` (dry run) and `apply.py . --write YEAR...`.
 
 ## padding_rows/ (padding_rows.py)
@@ -148,9 +148,34 @@ Usage (dry run without `--write`):
 2004-2009 are not covered: 2004-2006 books use another layout and the
 2007-2009 ones do not match the archive well enough to trust.
 
-Left as found (reported 2026-12-20): 22 places in 2014-2025 differ from
-the book. Most are amended results such as 2020 Croft Race 2. A few are
-rows like 2018 R9 Race 3, where Ollie Jackson has a duplicate P23 but the
-book has him as DNF. In 2010 seven finishers stay at `pos: 0` because
-their book place scored points. Some 2009-2012 races are still out of
-finishing order.
+Left as found (reported 2026-12-20): in 2010 seven finishers stay at
+`pos: 0` because their book place scored points. Some 2009-2012 races are
+still out of finishing order.
+
+## padding_rows/fake_finishes.py
+
+One-off, run 2026-12-20 straight after `padding_rows.py`. Some rows gave a
+place to a driver the book has as not classified (2018 R9 Race 3 had two
+P23s: Sam Smelt and Ollie Jackson, who had retired). The cars behind sat
+one place too low. For 2013-2025 it sets every row of such a race to its
+book status: the book's place (or `pos: 0` when the book has the driver as
+DNF, NC, DQ or EX). A race is only changed when every row has a parsed book status
+and every changed row stays outside the points with 0 points, so the
+standings are untouched. Same text edit and checks as `padding_rows.py`.
+`driverStats` takes the book's count the same way.
+
+Changed: 13 places in 7 races of the bundled seasons (2015-2023) plus 30 in
+the website copies `data/results{year}.json` (2014-2025), where the rows
+now agree with the bundled copy as well.
+
+Left as found: places where points would move. 2020 Croft Race 2 (Cook
+or Neal as winner) and 2024 R1 Race 1 (Adam Morgan P14 or P8) look like
+amended results; the standings agree with the archive. 2010-2011 rows give
+places and points to drivers the book has as DNF (likely class results
+mixed into the overall order) and those races also hold unparsed book
+lines. The website copies of 2014-2023 are lossy on their own. Each season
+lacks 91 to 191 of the bundled rows (mostly the non-finishers). Points
+differ from the bundled copy on 35 to 104 rows per season (2014-2025). A
+few races repeat a driver (2016 R9 Race 2, 2017 R6 Race 3) or copy the
+place of the car ahead (Rory Butcher P9 for P19 in 2021 R7 Race 1).
+Rebuilding them from the bundled copies would be its own task.

@@ -18435,17 +18435,6 @@
             },
             {
               "pos": 19,
-              "no": 300,
-              "driver": "Luke Davenport",
-              "team": "Team Shredded Wheat Racing with DUO",
-              "laps": 16,
-              "time": "",
-              "gap": "23.791",
-              "bestLap": "1:10.931",
-              "points": 0
-            },
-            {
-              "pos": 20,
               "no": 17,
               "driver": "Dave Newsham",
               "team": "BTC Norlin Racing",
@@ -18457,7 +18446,7 @@
               "avgLapSpeed": "157.343"
             },
             {
-              "pos": 21,
+              "pos": 20,
               "no": 7,
               "driver": "Stephen Jelley",
               "team": "Team Parker with Maximum Motorsport",
@@ -18469,7 +18458,7 @@
               "avgLapSpeed": "157.283"
             },
             {
-              "pos": 22,
+              "pos": 21,
               "no": 28,
               "driver": "Josh Price",
               "team": "Adrian Flux Subaru Racing",
@@ -18481,7 +18470,7 @@
               "avgLapSpeed": "155.415"
             },
             {
-              "pos": 23,
+              "pos": 22,
               "no": 61,
               "driver": "Will Burns",
               "team": "Autoaid/RCIB Insurance Racing",
@@ -18493,7 +18482,7 @@
               "avgLapSpeed": "155.065"
             },
             {
-              "pos": 24,
+              "pos": 23,
               "no": 40,
               "driver": "Aron Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
@@ -18503,6 +18492,17 @@
               "bestLap": "1:11.094",
               "points": 0,
               "avgLapSpeed": "143.772"
+            },
+            {
+              "pos": 0,
+              "no": 300,
+              "driver": "Luke Davenport",
+              "team": "Team Shredded Wheat Racing with DUO",
+              "laps": 16,
+              "time": "",
+              "gap": "23.791",
+              "bestLap": "1:10.931",
+              "points": 0
             }
           ],
           "weather": {

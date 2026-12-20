@@ -123443,6 +123443,21 @@
             },
             {
               "pos": 21,
+              "no": 62,
+              "driver": "Rick Parfitt Jr.",
+              "team": "Excelr8 with TradePriceCars.com",
+              "laps": 18,
+              "time": "",
+              "gap": "29.252",
+              "bestLap": "1:10.254",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "+29.252"
+            },
+            {
+              "pos": 22,
               "no": 19,
               "driver": "Jack Mitchell",
               "team": "Team HARD with Autobrite Direct",
@@ -123456,21 +123471,6 @@
               "p": false,
               "displayTime": "+29.928",
               "avgLapSpeed": "149.709"
-            },
-            {
-              "pos": 22,
-              "no": 62,
-              "driver": "Rick Parfitt Jr.",
-              "team": "Excelr8 with TradePriceCars.com",
-              "laps": 18,
-              "time": "",
-              "gap": "29.252",
-              "bestLap": "1:10.254",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "+29.252"
             },
             {
               "pos": 23,
@@ -123536,7 +123536,7 @@
               "avgLapSpeed": "131.717"
             },
             {
-              "pos": 27,
+              "pos": 0,
               "no": 18,
               "driver": "Senna Proctor",
               "team": "BTC Racing",
