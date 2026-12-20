@@ -109,6 +109,48 @@ How names are chosen:
   driver's entrant at the last round they ran.
 
 2004-2009 are not covered: those books are MST timing and print no
-entrant column. Run from the main checkout (the only place the PDFs
-are), steps in order: `tsl_entrants.py YEAR...`, then
-`apply.py . YEAR...` (dry run) and `apply.py . --write YEAR...`.
+entrant column. The PDFs live only in the main checkout: run from there,
+or from a worktree with `BTCC_BOOKS` set to the main checkout's
+`Post Race Docs/Full timings`. Steps in order: `tsl_entrants.py YEAR...`,
+then `apply.py . YEAR...` (dry run) and `apply.py . --write YEAR...`.
+
+## padding_rows/ (padding_rows.py)
+
+One-off, run 2026-12-20 for 2010-2025 after the team-name work showed
+drivers listed as DNF in races they never entered (Stephen Jelley and
+Finn Leslie at 2025 Brands Hatch GP). The archives list every driver of
+the season in every race, with a `pos: 0` row for anyone not there. The
+app drew those rows as DNFs and the stats counted them.
+
+Reuses the book reader and name matching from `entrant_names/` and reads
+each race classification with every driver's status (a place or a
+not-classified mark). For each archive race it then:
+- Cuts a `pos: 0` row when the driver is not printed in that race's
+  classification. The row is held back instead when an unprinted book
+  name could be the same person. It is also held back when the driver's
+  full name appears anywhere in the race's classification pages or
+  red-flag sheet (the check that catches rows lost at a page break: it
+  finds every kept 2014-2025 row).
+- Gives a finisher stored as `pos: 0` the book's place when that place
+  scores no points (below 15th) and is free, then puts the race's rows
+  back in finishing order (the Leaderboard tab draws them in array order).
+
+`driverStats` races/dnfs then take the book's own count, only when the
+cleaned rows agree with the book on every race the driver took part in.
+Seasons whose layout does not fully parse (2010-2012) keep their stored
+values.
+
+Rounds where the book is missing a race only lose rows for drivers the
+book has nowhere that weekend. Files are edited as text and re-parsed
+against the expected data before writing. Re-running changes nothing.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I padding_rows.py 2010 ... 2025 --write`.
+2004-2009 are not covered: 2004-2006 books use another layout and the
+2007-2009 ones do not match the archive well enough to trust.
+
+Left as found (reported 2026-12-20): 22 places in 2014-2025 differ from
+the book. Most are amended results such as 2020 Croft Race 2. A few are
+rows like 2018 R9 Race 3, where Ollie Jackson has a duplicate P23 but the
+book has him as DNF. In 2010 seven finishers stay at `pos: 0` because
+their book place scored points. Some 2009-2012 races are still out of
+finishing order.

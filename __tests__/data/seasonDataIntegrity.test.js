@@ -284,6 +284,83 @@ describe('Season data integrity', () => {
     });
   });
 
+  // The archives used to list every driver of the season in every race, with
+  // a `pos: 0` row for anyone not entered that weekend, which the app drew as
+  // a DNF and counted as a start. Since 2026-12-20 a race only lists drivers
+  // printed in its TSL book classification (2010-2025, see
+  // tools/scraper/archive/padding_rows/). 2004-2009 are left as they were.
+  describe('race entries', () => {
+    const raceRows = season => season.rounds.flatMap(r => r.races
+      .filter(race => ['Race 1', 'Race 2', 'Race 3'].includes(race.label))
+      .map(race => ({round: r.round, label: race.label, results: race.results})));
+
+    it('no race lists every driver who raced that season (the padding signature)', () => {
+      const padded = [];
+      for (const year of SEASONS) {
+        const races = raceRows(require(`../../src/assets/data/season_${year}.json`));
+        const everyone = new Set(races.flatMap(r => r.results.map(x => x.driver)));
+        for (const r of races) {
+          if (new Set(r.results.map(x => x.driver)).size === everyone.size) {
+            padded.push(`${year} R${r.round} ${r.label}`);
+          }
+        }
+      }
+      expect(padded).toEqual([]);
+    });
+
+    it('2013-2025: classified rows come first and in finishing order', () => {
+      // the Leaderboard tab draws rows in array order. Equal neighbours are
+      // allowed: 2018 R9 Race 3 has a duplicate P23 from the source archive
+      const bad = [];
+      for (const year of SEASONS.filter(y => y >= 2013)) {
+        for (const r of raceRows(require(`../../src/assets/data/season_${year}.json`))) {
+          const pos = r.results.map(x => x.pos || 0);
+          const firstOut = pos.indexOf(0);
+          const placed = firstOut === -1 ? pos : pos.slice(0, firstOut);
+          const sorted = placed.every((p, i) => i === 0 || p >= placed[i - 1]);
+          const tailClean = firstOut === -1 || pos.slice(firstOut).every(p => p === 0);
+          if (!sorted || !tailClean) bad.push(`${year} R${r.round} ${r.label}`);
+        }
+      }
+      expect(bad).toEqual([]);
+    });
+
+    it('2025 Brands Hatch GP Race 1: 21 finishers plus Daryl DeLeon, no absent drivers', () => {
+      const season = require('../../src/assets/data/season_2025.json');
+      const race = season.rounds.find(r => r.round === 10).races.find(x => x.label === 'Race 1');
+      expect(race.results).toHaveLength(22);
+      expect(race.results.filter(x => !x.pos).map(x => x.driver)).toEqual(['Daryl DeLeon']);
+      const names = race.results.map(x => normName(x.driver));
+      expect(names).not.toContain('stephen jelley');
+      expect(names).not.toContain('finn leslie');
+    });
+
+    it('driverStats no longer counts weekends a driver missed as DNFs', () => {
+      const stat = (year, name) => require(`../../src/assets/data/season_${year}.json`)
+        .driverStats.find(s => normName(s.driver) === name);
+      expect(stat(2025, 'finn leslie')).toMatchObject({races: 3, dnfs: 0});
+      expect(stat(2025, 'ryan bensley')).toMatchObject({races: 3, dnfs: 0});
+      expect(stat(2015, 'andy wilmot')).toMatchObject({races: 10, dnfs: 5});
+    });
+
+    it('driverStats never has more DNFs than races', () => {
+      const bad = [];
+      for (const year of SEASONS) {
+        for (const s of require(`../../src/assets/data/season_${year}.json`).driverStats) {
+          if (s.dnfs > s.races) bad.push(`${year} ${s.driver}: ${s.dnfs}/${s.races}`);
+        }
+      }
+      expect(bad).toEqual([]);
+    });
+
+    it('finishers the archive had lost keep their book place (2013 Donington Race 1)', () => {
+      const season = require('../../src/assets/data/season_2013.json');
+      const race = season.rounds.find(r => r.round === 2).races.find(x => x.label === 'Race 1');
+      const girling = race.results.find(x => normName(x.driver) === 'joe girling');
+      expect(girling.pos).toBe(21);
+    });
+  });
+
   // Regression anchors — pin known correct values
   describe('spot checks', () => {
     it('2025: Tom Ingram — 462 points, 7 wins, 8 seconds, 3 thirds', () => {

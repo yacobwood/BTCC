@@ -18,6 +18,11 @@ see the "Historical team names" entry in the root README). 2004-2009 are
 unverified. The `season_*.json` archives are "never touched again" except
 for corrections like this one.
 
+Race entries (2026-12-20): for 2010-2025 a race only lists drivers printed
+in its TSL book classification. The archives had a `pos: 0` row for every
+season driver in every race, which the app showed as DNFs (see the
+"Past-season race entries" entry in the root README).
+
 When 2026 ends, expect `results2026.json` to be promoted into a
 `season_2026.json` in the richer format, and a fresh `results2027.json` to
 take its place as the live mirror.

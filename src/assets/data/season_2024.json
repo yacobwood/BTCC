@@ -600,36 +600,6 @@
               "l": false,
               "p": false,
               "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -4247,51 +4217,6 @@
             },
             {
               "pos": 0,
-              "no": 19,
-              "driver": "Sam Osborne",
-              "team": "NAPA Racing UK",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
               "no": 29,
               "driver": "Scott Sumpton",
               "team": "Restart Racing",
@@ -7777,36 +7702,6 @@
               "l": false,
               "p": false,
               "displayTime": "+18 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -11530,36 +11425,6 @@
               "l": false,
               "p": false,
               "displayTime": "+4 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -15945,36 +15810,6 @@
               "l": false,
               "p": false,
               "displayTime": "+8 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             },
             {
               "pos": 0,
@@ -20610,36 +20445,6 @@
               "l": false,
               "p": false,
               "displayTime": "+13 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -24994,21 +24799,6 @@
               "p": false,
               "displayTime": "+1 Lap",
               "avgLapSpeed": "129.093"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -27846,36 +27636,6 @@
               "p": false,
               "displayTime": "+1 Lap",
               "avgLapSpeed": "114.93"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Nick Halstead",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -30601,36 +30361,6 @@
               "p": false,
               "displayTime": "-",
               "avgLapSpeed": "142.483"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Nick Halstead",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -33421,36 +33151,6 @@
               "p": false,
               "displayTime": "+48.924",
               "avgLapSpeed": "156.09"
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             },
             {
               "pos": 0,
@@ -37180,36 +36880,6 @@
               "p": false,
               "displayTime": "+15 Lap",
               "avgLapSpeed": "136.361"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -40494,36 +40164,6 @@
               "l": false,
               "p": false,
               "displayTime": "+7 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 20,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             },
             {
               "pos": 0,
@@ -44298,36 +43938,6 @@
               "p": false,
               "displayTime": "+1 Lap",
               "avgLapSpeed": "131.706"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -47596,36 +47206,6 @@
               "p": false,
               "displayTime": "+12 Lap",
               "avgLapSpeed": "126.842"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -50721,36 +50301,6 @@
               "p": false,
               "displayTime": "+5 Lap",
               "avgLapSpeed": "131.295"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -53571,36 +53121,6 @@
               "p": false,
               "displayTime": "+52.706",
               "avgLapSpeed": "140.083"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -56843,36 +56363,6 @@
             },
             {
               "pos": 0,
-              "no": 20,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
               "no": 22,
               "driver": "Nick Halstead",
               "team": "Team Bristol Street Motors",
@@ -60029,36 +59519,6 @@
               "p": false,
               "displayTime": "+4 Lap",
               "avgLapSpeed": "156.898"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -63193,36 +62653,6 @@
               "p": false,
               "displayTime": "+14 Lap",
               "avgLapSpeed": "148.905"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -67860,36 +67290,6 @@
               "p": false,
               "displayTime": "+2 Lap",
               "avgLapSpeed": "144.397"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -72578,21 +71978,6 @@
             },
             {
               "pos": 0,
-              "no": 18,
-              "driver": "Mikey Doble",
-              "team": "Evans Halshaw Power Maxed Racing",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
               "no": 11,
               "driver": "Andrew Watson",
               "team": "Toyota Gazoo Racing UK",
@@ -72612,36 +71997,6 @@
               "no": 20,
               "driver": "Daryl DeLeon",
               "team": "Duckhams Racing with Bartercard",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Dan Zelos",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
               "laps": 0,
               "time": "",
               "gap": "",
@@ -77013,36 +76368,6 @@
               "p": false,
               "displayTime": "+15 Lap",
               "avgLapSpeed": "144.85"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -80510,36 +79835,6 @@
               "p": false,
               "displayTime": "+11 Lap",
               "avgLapSpeed": "142.421"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -83487,21 +82782,6 @@
             },
             {
               "pos": 0,
-              "no": 20,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
               "no": 222,
               "driver": "Chris Smiley",
               "team": "Restart Racing",
@@ -83515,21 +82795,6 @@
               "p": false,
               "displayTime": "+12 Lap",
               "avgLapSpeed": "66.787"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -86924,36 +86189,6 @@
               "p": false,
               "displayTime": "-",
               "avgLapSpeed": "135.601"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -91035,36 +90270,6 @@
               "p": false,
               "displayTime": "+11 Lap",
               "avgLapSpeed": "148.202"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -95393,36 +94598,6 @@
               "l": false,
               "p": false,
               "displayTime": "+22 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -99988,36 +99163,6 @@
               "l": false,
               "p": false,
               "displayTime": "+8 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -102814,36 +101959,6 @@
               "l": false,
               "p": false,
               "displayTime": "+6 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -105624,36 +104739,6 @@
               "l": false,
               "p": false,
               "displayTime": "+6 Lap"
-            },
-            {
-              "pos": 0,
-              "no": 21,
-              "driver": "Ronan Pearson",
-              "team": "Team Bristol Street Motors",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
-            },
-            {
-              "pos": 0,
-              "no": 22,
-              "driver": "Bobby Thompson",
-              "team": "Zeus Cloud Racing with WSR",
-              "laps": 0,
-              "time": "",
-              "gap": "",
-              "bestLap": "",
-              "points": 0,
-              "fl": false,
-              "l": false,
-              "p": false,
-              "displayTime": "-"
             }
           ]
         ,
@@ -108781,11 +107866,11 @@
     {
       "driver": "Ronan Pearson",
       "team": "Team Bristol Street Motors",
-      "races": 30,
+      "races": 21,
       "wins": 1,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 12
+      "dnfs": 3
     },
     {
       "driver": "Árón Taylor-Smith",
@@ -108808,11 +107893,11 @@
     {
       "driver": "Mikey Doble",
       "team": "Evans Halshaw Power Maxed Racing",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 3
+      "dnfs": 2
     },
     {
       "driver": "Adam Morgan",
@@ -108862,11 +107947,11 @@
     {
       "driver": "Nick Halstead",
       "team": "Team Bristol Street Motors",
-      "races": 30,
+      "races": 28,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
+      "dnfs": 2
     },
     {
       "driver": "Scott Sumpton",
@@ -108880,20 +107965,20 @@
     {
       "driver": "Sam Osborne",
       "team": "NAPA Racing UK",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 3
+      "dnfs": 2
     },
     {
       "driver": "Dan Zelos",
       "team": "Team Bristol Street Motors",
-      "races": 30,
+      "races": 9,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 21
+      "dnfs": 0
     }
   ],
   "progression": [

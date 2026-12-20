@@ -5,12 +5,13 @@ Needs pdftotext (poppler) and the local Post Race Docs archive. 2010+ only: the
 2004-2009 books are MST timing and print no entrant column.
 Reads only the race classifications ("ROUND N - CLASSIFICATION", incl. AMENDED).
 """
-import json, re, subprocess, sys, collections, tempfile
+import json, os, re, subprocess, sys, collections, tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 WORK = Path(tempfile.gettempdir()) / 'btcc-entrant-names'  # pdftotext output + per-season maps
-BOOKS = REPO / 'Post Race Docs' / 'Full timings'  # local only (gitignored)
+# local only (gitignored); set BTCC_BOOKS when running from a worktree
+BOOKS = Path(os.environ.get('BTCC_BOOKS') or REPO / 'Post Race Docs' / 'Full timings')
 TXT = WORK / 'txt'
 OUT = WORK / 'entrants'
 TXT.mkdir(parents=True, exist_ok=True)
