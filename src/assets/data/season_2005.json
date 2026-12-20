@@ -5208,6 +5208,20 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 10,
+              "driver": "James Kaye",
+              "team": "Synchro Motorsport",
+              "laps": 4,
+              "time": "",
+              "gap": "+12 Laps",
+              "bestLap": "1:19.629",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
             }
           ]
         ,
@@ -9998,6 +10012,20 @@
               "time": "",
               "gap": "+4 Laps",
               "bestLap": "1:38.039",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 78,
+              "driver": "Ian Curley",
+              "team": "HPI Racing with Friends Reunited",
+              "laps": 11,
+              "time": "",
+              "gap": "+13 Laps",
+              "bestLap": "0:52.577",
               "points": 0,
               "fl": false,
               "p": false,
@@ -22640,6 +22668,20 @@
               "avgLapSpeed": ""
             },
             {
+              "pos": 11,
+              "no": 82,
+              "driver": "Fiona Leggate",
+              "team": "Tech-Speed Motorsport",
+              "laps": 11,
+              "time": "",
+              "gap": "+101.009",
+              "bestLap": "1:29.714",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
               "pos": 12,
               "no": 78,
               "driver": "Ian Curley",
@@ -24153,6 +24195,20 @@
               "time": "",
               "gap": "+59.372",
               "bestLap": "1:27.305",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 14,
+              "no": 82,
+              "driver": "Fiona Leggate",
+              "team": "Tech-Speed Motorsport",
+              "laps": 15,
+              "time": "",
+              "gap": "+61.801",
+              "bestLap": "1:30.204",
               "points": 0,
               "fl": false,
               "p": false,
@@ -58008,6 +58064,20 @@
               "avgLapSpeed": ""
             },
             {
+              "pos": 12,
+              "no": 44,
+              "driver": "Andy Neate",
+              "team": "Team Nuts with Daniels Motorsport",
+              "laps": 15,
+              "time": "",
+              "gap": "+16.147",
+              "bestLap": "1:36.026",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
               "pos": 13,
               "no": 82,
               "driver": "Fiona Leggate",
@@ -64415,7 +64485,7 @@
     {
       "driver": "Andy Neate",
       "team": "Team Nuts with Daniels Motorsport",
-      "races": 2,
+      "races": 3,
       "wins": 0,
       "podiums": 0,
       "poles": 0,

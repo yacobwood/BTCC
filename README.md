@@ -1260,6 +1260,8 @@ Four `carImages/` files (`bensley.webp`, `gilbert.webp`, `halstead.webp`, `sutto
 
 **Past-season website copies (2009-2012)** - The 2009-2012 `data/results{year}.json` copies held the right race points but lacked 434 rows next to the bundled seasons: most non-finishers and many finishers outside the points. The bundled seasons can't fill them because they mix class results into the races. On 2026-12-20 `tools/scraper/archive/padding_rows/website_copies_fill.py` read each race classification from the TSL books in full and added the 423 drivers the website lacked (0 points, book place or status with laps, gap and best lap). Six 0-point places moved to the book's: 2009 Thruxton Race 3 follows the amended result and 2011 Brands Hatch Race 3 no longer skips P11. Every 2009-2012 race now runs P1 to PN with no gap and `seasonDataIntegrity.test.js` checks it with the official points totals. Live on push, no app release needed.
 
+**Missing drivers (2004-2009)** - Many 2004-2009 races in the archive stopped at the points (2004 Thruxton Race 1 ended at 10th) and drivers who never scored were missing from whole seasons (John George in 2004, Martyn Bell in 2008). On 2026-12-20 `tools/scraper/archive/padding_rows/missing_rows.py` read the older TSL book layouts and added the rest of each race: 461 rows in the bundled seasons (295 finishers below the points and 166 retirements) and 460 in the 2004-2008 website copies (the 2009 one was filled by `website_copies_fill.py`). 22 driver seasons are new and about 3,500 lap chart entries that showed "Car 17" now name the driver. Points and standings stay as they were. Bundled seasons reach the app in the next AAB; the website copies and the career data are live on push.
+
 ---
 
 ## 21. Admin Interface

@@ -688,6 +688,74 @@ describe('Season data integrity', () => {
         expect(row(2012, 1, 'Race 3', 'John Thorne').no).toBe(66);
       });
     });
+
+    // 2004-2009 races the archive cut short, completed from the books by
+    // missing_rows.py: finishers below the points and the cars that retired.
+    describe('missing drivers (2004-2009)', () => {
+      const FULL_YEARS = [2004, 2005, 2006, 2007, 2008];
+      const FILES = y => [`../../src/assets/data/season_${y}.json`, `../../data/results${y}.json`];
+      const raceOf = (file, round, label) => require(file).rounds.find(r => r.round === round)
+        .races.find(x => x.label === label);
+
+      for (const year of FULL_YEARS) {
+        it(`${year}: no race repeats a place or a driver and no lap chart car is unnamed`, () => {
+          const bad = [];
+          for (const file of FILES(year)) {
+            for (const r of require(file).rounds) {
+              for (const race of r.races) {
+                const places = race.results.filter(x => x.pos > 0).map(x => x.pos);
+                const names = race.results.map(x => x.driver);
+                if (new Set(places).size !== places.length) bad.push(`${file} R${r.round} ${race.label}: place twice`);
+                if (new Set(names).size !== names.length) bad.push(`${file} R${r.round} ${race.label}: driver twice`);
+                const unnamed = (race.lapChart || []).flatMap(l => l.order).filter(o => /^Car \d+$/.test(o.driver));
+                if (unnamed.length) bad.push(`${file} R${r.round} ${race.label}: ${unnamed[0].driver}`);
+              }
+            }
+          }
+          expect(bad).toEqual([]);
+        });
+      }
+
+      it('2004 Thruxton Race 1 runs past the points: John George P15, Farique Hairuman out on lap 1', () => {
+        for (const file of FILES(2004)) {
+          const rows = raceOf(file, 1, 'Race 1').results;
+          expect(rows.filter(x => x.pos > 0).map(x => x.pos)).toEqual([...Array(15)].map((_, i) => i + 1));
+          expect(rows.find(x => x.driver === 'John George')).toMatchObject({pos: 15, no: 17, laps: 15, gap: '+1 Lap', points: 0});
+          expect(rows.find(x => x.driver === 'Farique Hairuman')).toMatchObject({pos: 0, no: 15, laps: 0, points: 0});
+        }
+      });
+
+      it('drivers missing from whole seasons now have their races and stats', () => {
+        const season = y => require(`../../src/assets/data/season_${y}.json`);
+        const rowsOf = (y, name) => season(y).rounds.flatMap(r => r.races.flatMap(x => x.results))
+          .filter(x => x.driver === name);
+        expect(rowsOf(2008, 'Martyn Bell')).toHaveLength(30);
+        expect(season(2008).driverStats.find(s => s.driver === 'Martyn Bell')).toMatchObject({races: 30, wins: 0});
+        expect(new Set(rowsOf(2007, 'Fiona Leggate').map(x => x.team))).toEqual(new Set(['Boston Bowl/Kartworld']));
+        expect(rowsOf(2004, 'John George').every(x => x.points === 0)).toBe(true);
+      });
+
+      it('drivers new to a season score nothing in it (all their places are below the points)', () => {
+        const NEW = {
+          2004: ['John George', 'Farique Hairuman', 'Richard Marsh', 'Gavin Pyper', 'Jay Wheals'],
+          2006: ['Mark Smith', 'Erkut Kizilirmak', 'Richard Marsh', 'Chris Stockton', 'Nick Leason', 'Darren Dowling', 'Mark Jones'],
+          2007: ['Nick Leason', 'Rick Kerry', 'Jim Pocklington', 'Richard Marsh', 'Fiona Leggate', "Paul O'Neill"],
+          2008: ['Alan Taylor', 'Martyn Bell', 'Stuart Oliver', 'Gareth Howell'],
+        };
+        const bad = [];
+        for (const [year, names] of Object.entries(NEW)) {
+          for (const file of FILES(year)) {
+            const rows = require(file).rounds.flatMap(r => r.races.flatMap(x => x.results));
+            for (const name of names) {
+              const mine = rows.filter(x => x.driver === name);
+              if (!mine.length) bad.push(`${file} ${name}: no rows`);
+              if (mine.some(x => x.points || (x.pos > 0 && x.pos <= 10))) bad.push(`${file} ${name}: scored`);
+            }
+          }
+        }
+        expect(bad).toEqual([]);
+      });
+    });
   });
 
   // Regression anchors — pin known correct values

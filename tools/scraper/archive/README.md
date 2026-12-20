@@ -268,10 +268,10 @@ Re-running changes nothing.
 
 Left as found: 13 phantom rows of Shaun Hollamby and Martin Byford in 2011
 keep a number the book never gives them, as their season number was another
-car's in those rounds. Some drivers are missing from whole seasons of the
-archive (e.g. John George in 2004 and Martyn Bell in 2008), so 800 to 950 lap
-chart entries a season in 2004 and 2006-2008 stay "Car N" with the right
-number.
+car's in those rounds. Drivers missing from whole seasons of the archive
+(e.g. John George in 2004 and Martyn Bell in 2008) left 800 to 950 lap chart
+entries a season in 2004 and 2006-2008 as "Car N": `missing_rows.py` below
+added their races and a second run named those cars.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I car_numbers.py 2004 ... 2012 --write`.
 
@@ -326,3 +326,51 @@ R1 Race 3 after the red flag. John Thorne's DNF in 2011
 R10 Race 1 is not added because neither copy has him that season.
 Usage (dry run without `--write`):
 `BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I website_copies_fill.py 2009 2010 2011 2012 --write`.
+
+## padding_rows/missing_rows.py
+
+One-off, run 2026-12-20 after `car_numbers.py`. The 2004-2009 archives cut
+many races short: 2004 Thruxton Race 1 stopped at 10th while the book has 15
+classified cars and 5 retirements. Drivers who never scored were missing
+from whole seasons (e.g. John George in 2004 and Martyn Bell in 2008).
+
+It reads the older race classification pages, whose layout changed in 2007
+and again in 2008 (from then the team sits on the line below the driver).
+The column order comes from each block's own header and an AMENDED reprint
+wins. On rows the archive already had, the reader agrees with the archive's
+laps and timings 90-99% of the time; the rest are the archive's own timing
+faults (e.g. 2007 Brands Hatch Indy Race 1 gives Jason Plato 22 laps and
+another race's best lap).
+
+- A book row the archive lacks is added in the archive's style with 0
+  points. Rows only go in below the points (from 11th down plus the cars not
+  classified) and never into a race whose places already disagree with the
+  book. 461 bundled rows went in (295 finishers and 166 retirements) and 460
+  in the 2004-2008 website copies. `website_copies_fill.py` above had already
+  filled the 2009 website copy from the books, so nothing was left to add
+  there.
+- 22 driver seasons were missing entirely. The team is the driver's own in
+  the archive or the one the book prints for them that season. The 2004-2006
+  books print the car instead of the entrant, so the 12 drivers new to 2004
+  and 2006 have no team.
+- `driverStats` follows `padding_rows.py`: the book's count when the
+  driver's rows now agree with the book on every race, else the stored value
+  (22 entries changed, 22 new). Gordon Shedden's 2006 `drivers.json` DNFs
+  went from 5 to 7 (two retirements at Brands Hatch the archive lacked).
+- `car_numbers.py` run again named about 3,500 lap chart entries, so no
+  2004-2008 lap chart has a "Car N" left. `build_driver_careers.py` rebuilt
+  27 profiles. Drivers new to a season are not in its standings (they scored
+  nothing), so they get no profile and the season table lists them at the
+  bottom.
+
+Points and standings stay as they were. Re-running changes nothing.
+
+Left as found (reported 2026-12-20): 2006 Brands Hatch Race 3 in round 1
+(Rob Collard still in a provisional P2 the amended result drops) and 2006
+Silverstone Race 2 (Colin Turkington P11 where the book has him retiring)
+keep their rows. Some 2009 rows sit in the wrong place or round (James Nash
+at rounds 3-5 and Anthony Reid at rounds 8-9) and 60 rows below 10th carry
+points. 2005 R1 has no race pages in its book. Archive rows for drivers a race's book does not print (the
+pre-2010 padding rows) stay.
+Usage (dry run without `--write`):
+`BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I missing_rows.py 2004 ... 2009 --write`.
