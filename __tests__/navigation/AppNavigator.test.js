@@ -95,6 +95,7 @@ jest.mock('../../src/screens/TrackDetailScreen',  () => ({__esModule: true, defa
 jest.mock('../../src/screens/LiveTimingScreen',   () => ({__esModule: true, default: makeScreen('LiveTiming')}));
 jest.mock('../../src/screens/DriversScreen',      () => ({__esModule: true, default: makeScreen('Drivers')}));
 jest.mock('../../src/screens/DriverDetailScreen', () => ({__esModule: true, default: makeScreen('DriverDetail')}));
+jest.mock('../../src/screens/AllDriversScreen',   () => ({__esModule: true, default: makeScreen('AllDrivers')}));
 jest.mock('../../src/screens/TeamDetailScreen',   () => ({__esModule: true, default: makeScreen('TeamDetail')}));
 jest.mock('../../src/screens/ResultsScreen',      () => ({__esModule: true, default: makeScreen('Results')}));
 jest.mock('../../src/screens/RoundResultsScreen', () => ({__esModule: true, default: makeScreen('RoundResults')}));

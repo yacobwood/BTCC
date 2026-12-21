@@ -621,10 +621,12 @@ describe('parseGrid', () => {
     expect(driver.history[0]).toEqual({
       year: 2016, team: 'Old Team', car: 'Old Car', pos: 1, points: 308,
       wins: 4, podiums: 10, poles: 4, fastestLaps: 3, dnfs: 0, isChampion: true,
+      className: '', classPos: 0,
     });
     expect(driver.history[1]).toEqual({
       year: 2017, team: 'Old Team', car: 'Old Car', pos: 0, points: 0,
       wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnfs: 0, isChampion: false,
+      className: '', classPos: 0,
     });
   });
 });
@@ -635,7 +637,13 @@ describe('parseDriverHistory', () => {
     expect(shaped).toEqual([{
       year: 2020, team: '', car: '', pos: 0, points: 0, wins: 0,
       podiums: 0, poles: 0, fastestLaps: 0, dnfs: 0, isChampion: true,
+      className: '', classPos: 0,
     }]);
+  });
+
+  test('keeps a class season as className and classPos (Production, pos 0)', () => {
+    const [h] = parseDriverHistory([{year: 2003, class: 'Production', pos: 0, classPos: 1, points: 243}]);
+    expect(h).toMatchObject({pos: 0, className: 'Production', classPos: 1, points: 243, isChampion: false});
   });
 
   test('returns an empty array for null/undefined input', () => {

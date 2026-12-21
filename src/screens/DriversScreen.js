@@ -323,6 +323,16 @@ export default function DriversScreen({navigation}) {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>2026 GRID</Text>
+        {/* Every driver since 2004 on one searchable list (AllDriversScreen). */}
+        <TouchableOpacity
+          style={styles.allDriversBtn}
+          activeOpacity={0.7}
+          onPress={() => navigation.navigate('AllDrivers', {source: 'grid'})}
+          accessibilityLabel="All drivers"
+          accessibilityRole="button">
+          <Icon name="search" size={16} color={Colors.yellow} />
+          <Text style={styles.allDriversText}>ALL DRIVERS</Text>
+        </TouchableOpacity>
       </View>
       <SwipeableTabs
         tabs={TABS}
@@ -347,8 +357,10 @@ export default function DriversScreen({navigation}) {
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: Colors.background},
   center: {flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center'},
-  header: {paddingTop: 54, paddingHorizontal: 16, paddingBottom: 8, backgroundColor: Colors.background},
+  header: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 54, paddingHorizontal: 16, paddingBottom: 8, backgroundColor: Colors.background},
   headerTitle: {color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1},
+  allDriversBtn: {flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(254,189,2,0.5)'},
+  allDriversText: {color: Colors.yellow, fontSize: 11, fontWeight: '900', letterSpacing: 1},
   tabRow: {flexDirection: 'row', backgroundColor: Colors.background, borderBottomWidth: 1, borderBottomColor: Colors.outline},
   tab: {flex: 1, paddingVertical: 12, alignItems: 'center'},
   tabText: {color: Colors.textSecondary, fontSize: 12, fontWeight: '800', letterSpacing: 1},

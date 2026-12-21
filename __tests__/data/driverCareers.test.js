@@ -97,16 +97,51 @@ describe('driver_careers.json vs data/drivers.json history', () => {
   });
 });
 
+describe('driver_careers.json seasons before the archive', () => {
+  // tools/scraper/pre_archive_seasons.json, merged in first by the builder.
+  it('labels a class season instead of giving it an overall place', () => {
+    for (const c of CAREERS.drivers) {
+      for (const h of c.history.filter(e => e.year < FIRST)) {
+        if (h.class) {
+          expect({name: c.name, year: h.year, pos: h.pos, wins: h.wins, champion: !!h.champion})
+            .toEqual({name: c.name, year: h.year, pos: 0, wins: 0, champion: false});
+        }
+      }
+    }
+  });
+
+  it('agrees with data/drivers.json history for current drivers (Tom Chilton, Gordon Shedden)', () => {
+    const fields = ['pos', 'points', 'wins', 'podiums', 'poles', 'fastestLaps', 'dnfs', 'class', 'classPos'];
+    const pick = h => Object.fromEntries(fields.map(k => [k, h[k] ?? null]));
+    let compared = 0;
+    for (const d of DRIVERS) {
+      const career = BY_NAME.get(d.name);
+      for (const h of (d.history || []).filter(e => e.year < FIRST)) {
+        const c = career.history.find(e => e.year === h.year);
+        expect({name: d.name, year: h.year, ...pick(c || {})}).toEqual({name: d.name, year: h.year, ...pick(h)});
+        compared++;
+      }
+    }
+    expect(compared).toBe(3);
+  });
+});
+
 describe('driver_careers.json allTime', () => {
-  it('only appears for careers starting in the first archived season, and never below the archive', () => {
+  it('only appears for careers starting in the first archived season and never below the whole career', () => {
     for (const c of CAREERS.drivers.filter(d => d.allTime)) {
-      expect(c.history[0].year).toBe(FIRST);
+      expect(c.history.find(h => h.year >= FIRST).year).toBe(FIRST);
       expect(c.allTime.wins).toBeGreaterThanOrEqual(c.history.reduce((n, h) => n + h.wins, 0));
       expect(c.allTime.championships).toBeGreaterThanOrEqual(c.history.filter(h => h.champion).length);
     }
   });
 
-  it("carries btcc.net's all-time count for a pre-2004 winner", () => {
-    expect(BY_NAME.get('Jason Plato').allTime).toEqual({wins: 97, championships: 2});
+  // With the seasons before 2004 merged in, Plato's history adds up to
+  // btcc.net's count, so the profile needs no official override.
+  it("sums a pre-2004 winner's whole career to btcc.net's count", () => {
+    const plato = BY_NAME.get('Jason Plato');
+    expect(plato.allTime).toBeUndefined();
+    expect(plato.history[0].year).toBe(1997);
+    expect(plato.history.reduce((n, h) => n + h.wins, 0)).toBe(97);
+    expect(plato.history.filter(h => h.champion).map(h => h.year)).toEqual([2001, 2010]);
   });
 });

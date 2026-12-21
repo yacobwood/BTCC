@@ -199,6 +199,10 @@ export function parseDriverHistory(history) {
     fastestLaps: h.fastestLaps || 0,
     dnfs: h.dnfs || 0,
     isChampion: h.champion || false,
+    // A pre-2004 class season (Production): pos is 0 and the class position
+    // sits here instead.
+    className: h.class || '',
+    classPos: h.classPos || 0,
   }));
 }
 

@@ -77,9 +77,10 @@ RECORDS = [
 
 class TestBuildCareers(unittest.TestCase):
 
-    def build(self, seasons, records=RECORDS, aliases=None):
+    def build(self, seasons, records=RECORDS, aliases=None, pre_archive=None):
         with SeasonFixture(seasons), mock.patch.dict(bdc.CAREER_NAME_ALIASES, aliases or {}, clear=False):
-            return {d["name"]: d for d in bdc.build_careers(records=records)["drivers"]}
+            careers = bdc.build_careers(records=records, pre_archive=pre_archive or {})
+            return {d["name"]: d for d in careers["drivers"]}
 
     def test_position_points_wins_and_team_come_from_the_official_table(self):
         careers = self.build({2004: SEASON_2004})
@@ -122,6 +123,52 @@ class TestBuildCareers(unittest.TestCase):
         careers = self.build({2004: SEASON_2004, 2005: later}, records=records)
         self.assertNotIn("allTime", careers["Charlie Driver"])
 
+    def test_pre_archive_seasons_go_first_in_the_history(self):
+        careers = self.build({2004: SEASON_2004}, pre_archive={"Alpha Driver": [
+            {"year": 2002, "team": "Old A", "pos": 9, "points": 40, "wins": 0, "podiums": 1,
+             "poles": 0, "fastestLaps": 1, "dnfs": 2},
+            {"year": 2001, "team": "Older A", "pos": 12, "points": 20, "wins": 0, "podiums": 0,
+             "poles": 0, "fastestLaps": 0, "dnfs": 4},
+        ]})
+        history = careers["Alpha Driver"]["history"]
+        self.assertEqual([h["year"] for h in history], [2001, 2002, 2004])
+        self.assertEqual(history[1]["team"], "Old A")
+
+    def test_all_time_compares_official_figures_with_the_whole_career(self):
+        # Bravo: official 30 wins and 3 titles, the archive 1 win and 1 title.
+        earlier = [
+            {"year": 2002, "team": "B", "pos": 1, "points": 200, "wins": 20, "podiums": 25,
+             "poles": 5, "fastestLaps": 6, "dnfs": 1, "champion": True},
+            {"year": 2003, "team": "B", "pos": 1, "points": 210, "wins": 9, "podiums": 20,
+             "poles": 4, "fastestLaps": 5, "dnfs": 2, "champion": True},
+        ]
+        careers = self.build({2004: SEASON_2004}, pre_archive={"Bravo Driver": earlier})
+        self.assertNotIn("allTime", careers["Bravo Driver"])
+        # Two wins short of the official count: allTime stays, titles reconcile.
+        short = [dict(earlier[0], wins=18), earlier[1]]
+        careers = self.build({2004: SEASON_2004}, pre_archive={"Bravo Driver": short})
+        self.assertEqual(careers["Bravo Driver"]["allTime"], {"wins": 30, "championships": 3})
+
+    def test_a_class_season_keeps_its_class_and_class_position(self):
+        careers = self.build({2004: SEASON_2004}, pre_archive={"Alpha Driver": [
+            {"year": 2003, "team": "P Team", "class": "Production", "pos": 0, "classPos": 1,
+             "points": 240, "wins": 0, "podiums": 0, "poles": 0, "fastestLaps": 0, "dnfs": 3},
+        ]})
+        first = careers["Alpha Driver"]["history"][0]
+        self.assertEqual(list(first), ["year", "team", "class", "pos", "classPos", "points", "wins",
+                                       "podiums", "poles", "fastestLaps", "dnfs"])
+        self.assertNotIn("champion", first)
+
+    def test_bad_pre_archive_entries_fail_the_build(self):
+        row = {"year": 2003, "team": "X", "pos": 5, "points": 10, "wins": 0, "podiums": 0,
+               "poles": 0, "fastestLaps": 0, "dnfs": 0}
+        with self.assertRaisesRegex(ValueError, "no archive career"):
+            self.build({2004: SEASON_2004}, pre_archive={"Nobody Driver": [row]})
+        with self.assertRaisesRegex(ValueError, "inside the archive"):
+            self.build({2004: SEASON_2004}, pre_archive={"Alpha Driver": [dict(row, year=2004)]})
+        with self.assertRaisesRegex(ValueError, "unknown keys"):
+            self.build({2004: SEASON_2004}, pre_archive={"Alpha Driver": [dict(row, poless=1)]})
+
     def test_slug_is_url_clean_and_matches_the_app(self):
         self.assertEqual(bdc.slugify("Jason Plato"), "jason-plato")
         self.assertEqual(bdc.slugify("Árón Taylor-Smith"), "aron-taylor-smith")
@@ -150,6 +197,29 @@ class TestBuildCareers(unittest.TestCase):
         self.assertEqual(len(text.strip().splitlines()), 4)
 
 
+# BTCC champions in seasons before the archive whose driver also raced in it
+# (season articles and btcc.net's title counts agree on each).
+PRE_ARCHIVE_CHAMPIONS = {
+    1997: "Alain Menu",
+    2000: "Alain Menu",
+    2001: "Jason Plato",
+    2002: "James Thompson",
+    2003: "Yvan Muller",
+}
+
+# btcc.net all-time wins and titles for drivers who raced before 2004.
+OFFICIAL_CAREERS = {
+    "Jason Plato": (97, 2),
+    "Alain Menu": (36, 2),
+    "James Thompson": (36, 2),
+    "Yvan Muller": (36, 1),
+    "Colin Turkington": (72, 4),
+    "Matt Neal": (63, 3),
+    "Anthony Reid": (15, 0),
+    "Kelvin Burt": (2, 0),
+}
+
+
 class TestCommittedFile(unittest.TestCase):
 
     @classmethod
@@ -167,9 +237,12 @@ class TestCommittedFile(unittest.TestCase):
                          "data/driver_careers.json is out of date: run python tools/scraper/build_driver_careers.py")
 
     def test_champions_match_the_curated_list(self):
+        first, last = self.committed["years"]
         champions = {h["year"]: d["name"] for d in self.committed["drivers"] for h in d["history"] if h.get("champion")}
-        expected = {y: n for y, n in cs.CHAMPIONS.items() if y <= self.committed["years"][1]}
-        self.assertEqual(champions, expected)
+        archive = {y: n for y, n in champions.items() if y >= first}
+        self.assertEqual(archive, {y: n for y, n in cs.CHAMPIONS.items() if y <= last})
+        # Before the archive only champions with a later career appear.
+        self.assertEqual({y: n for y, n in champions.items() if y < first}, PRE_ARCHIVE_CHAMPIONS)
 
     def test_renamed_drivers_are_one_career(self):
         names = {d["name"] for d in self.committed["drivers"]}
@@ -177,10 +250,33 @@ class TestCommittedFile(unittest.TestCase):
             self.assertNotIn(merged, names)
             self.assertIn(canonical, names)
 
-    def test_former_champion_all_time_line(self):
-        plato = next(d for d in self.committed["drivers"] if d["name"] == "Jason Plato")
-        self.assertEqual(plato["allTime"], {"wins": 97, "championships": 2})
-        self.assertEqual(sum(h["wins"] for h in plato["history"]), 83)
+    def test_careers_from_before_the_archive_add_up_to_the_official_counts(self):
+        # btcc.net's all-time wins and titles (records.json). With the
+        # earlier seasons merged in, each history sums to them, so no former
+        # driver needs allTime.
+        by_name = {d["name"]: d for d in self.committed["drivers"]}
+        for name, (wins, titles) in OFFICIAL_CAREERS.items():
+            history = by_name[name]["history"]
+            self.assertEqual((sum(h["wins"] for h in history), sum(1 for h in history if h.get("champion"))),
+                             (wins, titles), name)
+            self.assertNotIn("allTime", by_name[name])
+        # Plato's 2001 Silverstone Race 1 counts though Simon Harrison's
+        # Production car crossed the line first: 83 since 2004 and 14 before.
+        plato = by_name["Jason Plato"]["history"]
+        self.assertEqual(sum(h["wins"] for h in plato if h["year"] >= 2004), 83)
+
+    def test_pre_archive_file_is_sorted_and_only_before_the_archive(self):
+        data = json.loads(bdc.PRE_ARCHIVE_PATH.read_text())
+        self.assertTrue(data["source"])
+        first = self.committed["years"][0]
+        for name, rows in data["drivers"].items():
+            years = [r["year"] for r in rows]
+            self.assertEqual(years, sorted(set(years)), name)
+            self.assertLess(max(years), first, name)
+            for r in rows:
+                if "class" in r:
+                    # A class season is never an overall result.
+                    self.assertEqual((r["pos"], r["wins"], r["podiums"], r.get("champion")), (0, 0, 0, None), name)
 
 
 if __name__ == "__main__":

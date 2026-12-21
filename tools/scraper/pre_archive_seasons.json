@@ -1,0 +1,1369 @@
+{
+ "source": "Seasons before the 2004 archive. Each row is one season of the driver's 'Complete British Touring Car Championship results' table on English Wikipedia (fetched 2026-12-21), except James Kaye, who has no driver page: his rows come from the season articles' standings tables and entry lists. 2003 places and points are the official standings PDF. In 2000-2003 a top-class result is the class position, as btcc.net counts wins. A Production or Class B season has pos 0 with the class position in classPos and no wins, podiums, poles or fastest laps, since btcc.net counts none of that class's results. Poles count one a round: the first race's grid from 2003, the marked race before that. Checked against btcc.net's all-time wins and titles for every driver that has them (Plato 97 wins and 2 titles, Muller 36 and 1).",
+ "drivers": {
+  "Alain Menu": [
+   {
+    "year": 1992,
+    "team": "Team M Mobil",
+    "pos": 9,
+    "points": 27,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   },
+   {
+    "year": 1993,
+    "team": "Renault Dealer Racing",
+    "pos": 10,
+    "points": 57,
+    "wins": 1,
+    "podiums": 3,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 1994,
+    "team": "Renault Dealer Racing",
+    "pos": 2,
+    "points": 222,
+    "wins": 2,
+    "podiums": 10,
+    "poles": 4,
+    "fastestLaps": 2,
+    "dnfs": 2
+   },
+   {
+    "year": 1995,
+    "team": "Williams Renault Dealer Racing",
+    "pos": 2,
+    "points": 305,
+    "wins": 7,
+    "podiums": 13,
+    "poles": 4,
+    "fastestLaps": 8,
+    "dnfs": 3
+   },
+   {
+    "year": 1996,
+    "team": "Williams Renault Dealer Racing",
+    "pos": 2,
+    "points": 197,
+    "wins": 4,
+    "podiums": 11,
+    "poles": 3,
+    "fastestLaps": 3,
+    "dnfs": 5
+   },
+   {
+    "year": 1997,
+    "team": "Williams Renault Dealer Racing",
+    "pos": 1,
+    "points": 281,
+    "wins": 12,
+    "podiums": 21,
+    "poles": 8,
+    "fastestLaps": 12,
+    "dnfs": 1,
+    "champion": true
+   },
+   {
+    "year": 1998,
+    "team": "Blend 37 Williams Renault",
+    "pos": 4,
+    "points": 187,
+    "wins": 3,
+    "podiums": 11,
+    "poles": 1,
+    "fastestLaps": 2,
+    "dnfs": 7
+   },
+   {
+    "year": 1999,
+    "team": "Ford Team Mondeo",
+    "pos": 11,
+    "points": 84,
+    "wins": 1,
+    "podiums": 5,
+    "poles": 2,
+    "fastestLaps": 0,
+    "dnfs": 11
+   },
+   {
+    "year": 2000,
+    "team": "Ford Team Mondeo",
+    "pos": 1,
+    "points": 195,
+    "wins": 6,
+    "podiums": 11,
+    "poles": 3,
+    "fastestLaps": 1,
+    "dnfs": 4,
+    "champion": true
+   }
+  ],
+  "Alan Morrison": [
+   {
+    "year": 2000,
+    "team": "Touring Car V.I.P. Club",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 1,
+    "points": 264,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 2002,
+    "team": "Honda Racing",
+    "pos": 9,
+    "points": 68,
+    "wins": 1,
+    "podiums": 2,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 6
+   },
+   {
+    "year": 2003,
+    "team": "Honda Racing",
+    "pos": 5,
+    "points": 125,
+    "wins": 0,
+    "podiums": 6,
+    "poles": 1,
+    "fastestLaps": 2,
+    "dnfs": 5
+   }
+  ],
+  "Andy Neate": [
+   {
+    "year": 2001,
+    "team": "Cranfield Automotive Management",
+    "class": "Production",
+    "pos": 0,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   }
+  ],
+  "Andy Priaulx": [
+   {
+    "year": 2001,
+    "team": "egg:sport",
+    "pos": 11,
+    "points": 15,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 1,
+    "fastestLaps": 0,
+    "dnfs": 1
+   },
+   {
+    "year": 2002,
+    "team": "Honda Racing",
+    "pos": 5,
+    "points": 116,
+    "wins": 1,
+    "podiums": 4,
+    "poles": 2,
+    "fastestLaps": 1,
+    "dnfs": 3
+   }
+  ],
+  "Anthony Reid": [
+   {
+    "year": 1997,
+    "team": "Vodafone Nissan Racing",
+    "pos": 11,
+    "points": 56,
+    "wins": 0,
+    "podiums": 2,
+    "poles": 1,
+    "fastestLaps": 2,
+    "dnfs": 12
+   },
+   {
+    "year": 1998,
+    "team": "Vodafone Nissan Racing",
+    "pos": 2,
+    "points": 239,
+    "wins": 7,
+    "podiums": 15,
+    "poles": 7,
+    "fastestLaps": 11,
+    "dnfs": 3
+   },
+   {
+    "year": 1999,
+    "team": "Ford Team Mondeo",
+    "pos": 12,
+    "points": 78,
+    "wins": 0,
+    "podiums": 2,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 8
+   },
+   {
+    "year": 2000,
+    "team": "Ford Team Mondeo",
+    "pos": 2,
+    "points": 193,
+    "wins": 2,
+    "podiums": 12,
+    "poles": 1,
+    "fastestLaps": 3,
+    "dnfs": 3
+   },
+   {
+    "year": 2001,
+    "team": "MG Sport & Racing",
+    "pos": 0,
+    "points": 0,
+    "wins": 1,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   },
+   {
+    "year": 2002,
+    "team": "MG Sport & Racing",
+    "pos": 4,
+    "points": 136,
+    "wins": 1,
+    "podiums": 6,
+    "poles": 2,
+    "fastestLaps": 1,
+    "dnfs": 4
+   },
+   {
+    "year": 2003,
+    "team": "MG Sport & Racing",
+    "pos": 6,
+    "points": 121,
+    "wins": 1,
+    "podiums": 3,
+    "poles": 0,
+    "fastestLaps": 2,
+    "dnfs": 4
+   }
+  ],
+  "Carl Breeze": [
+   {
+    "year": 2002,
+    "team": "Team Halfords",
+    "pos": 17,
+    "points": 8,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   },
+   {
+    "year": 2003,
+    "team": "Team Halfords",
+    "pos": 13,
+    "points": 22,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   }
+  ],
+  "Colin Turkington": [
+   {
+    "year": 2002,
+    "team": "Team Atomic Kitten",
+    "pos": 14,
+    "points": 29,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 7
+   },
+   {
+    "year": 2003,
+    "team": "MG Sport & Racing",
+    "pos": 8,
+    "points": 97,
+    "wins": 1,
+    "podiums": 5,
+    "poles": 0,
+    "fastestLaps": 2,
+    "dnfs": 6
+   }
+  ],
+  "Dan Eaves": [
+   {
+    "year": 2000,
+    "team": "Touring Car V.I.P. Club",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 5,
+    "points": 53,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   },
+   {
+    "year": 2001,
+    "team": "Peugeot Sport UK",
+    "pos": 5,
+    "points": 115,
+    "wins": 0,
+    "podiums": 2,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 7
+   },
+   {
+    "year": 2002,
+    "team": "Team Halfords",
+    "pos": 10,
+    "points": 43,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 2003,
+    "team": "Team Halfords",
+    "pos": 15,
+    "points": 15,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 8
+   }
+  ],
+  "David Pinkney": [
+   {
+    "year": 1989,
+    "team": "Terry Drury Racing",
+    "pos": 60,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 1993,
+    "team": "Pinkney Motorsport",
+    "pos": 30,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2001,
+    "team": "JS Motorsport",
+    "pos": 13,
+    "points": 14,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   }
+  ],
+  "Gareth Howell": [
+   {
+    "year": 2000,
+    "team": "GR Motorsport",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 9,
+    "points": 18,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   },
+   {
+    "year": 2001,
+    "team": "GR Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 5,
+    "points": 139,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 8
+   },
+   {
+    "year": 2002,
+    "team": "Team Atomic Kitten",
+    "pos": 12,
+    "points": 32,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 7
+   },
+   {
+    "year": 2003,
+    "team": "GA Motorsports",
+    "pos": 17,
+    "points": 14,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   }
+  ],
+  "Gavin Pyper": [
+   {
+    "year": 2000,
+    "team": "Gary Ayles Motorsport",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 16,
+    "points": 1,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   },
+   {
+    "year": 2001,
+    "team": "GA -Janspeed Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 6,
+    "points": 120,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 11
+   },
+   {
+    "year": 2002,
+    "team": "Gary Ayles Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 4,
+    "points": 107,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2003,
+    "team": "GA Motorsport",
+    "pos": 12,
+    "points": 24,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   }
+  ],
+  "Gordon Shedden": [
+   {
+    "year": 2001,
+    "team": "GR Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 15,
+    "points": 30,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   }
+  ],
+  "James Kaye": [
+   {
+    "year": 1992,
+    "team": "Park Lane Racing",
+    "pos": 10,
+    "points": 19,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 1993,
+    "team": "Park Lane Toyota Junior Team",
+    "pos": 21,
+    "points": 3,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 1994,
+    "team": "Maxted Motorsport",
+    "pos": 29,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   },
+   {
+    "year": 1995,
+    "team": "Honda Team MSD",
+    "pos": 18,
+    "points": 26,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   },
+   {
+    "year": 1996,
+    "team": "Honda Team MSD",
+    "pos": 12,
+    "points": 33,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 2000,
+    "team": "Barwell Motorsport",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 2,
+    "points": 260,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2001,
+    "team": "Team Kaliber Sport with Barwell",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 2,
+    "points": 220,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 2002,
+    "team": "Synchro Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 1,
+    "points": 210,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2003,
+    "team": "Synchro Motorsport",
+    "pos": 14,
+    "points": 16,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   }
+  ],
+  "James Thompson": [
+   {
+    "year": 1994,
+    "team": "Woodkirk Peugeot",
+    "pos": 24,
+    "points": 1,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 1995,
+    "team": "Vauxhall Sport",
+    "pos": 7,
+    "points": 124,
+    "wins": 1,
+    "podiums": 4,
+    "poles": 2,
+    "fastestLaps": 1,
+    "dnfs": 4
+   },
+   {
+    "year": 1996,
+    "team": "Vauxhall Sport",
+    "pos": 10,
+    "points": 83,
+    "wins": 1,
+    "podiums": 2,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 8
+   },
+   {
+    "year": 1997,
+    "team": "Team Honda Sport",
+    "pos": 5,
+    "points": 132,
+    "wins": 1,
+    "podiums": 7,
+    "poles": 1,
+    "fastestLaps": 2,
+    "dnfs": 7
+   },
+   {
+    "year": 1998,
+    "team": "Team Honda Sport",
+    "pos": 3,
+    "points": 203,
+    "wins": 4,
+    "podiums": 11,
+    "poles": 2,
+    "fastestLaps": 3,
+    "dnfs": 5
+   },
+   {
+    "year": 1999,
+    "team": "Team Honda Sport",
+    "pos": 4,
+    "points": 174,
+    "wins": 4,
+    "podiums": 10,
+    "poles": 3,
+    "fastestLaps": 1,
+    "dnfs": 4
+   },
+   {
+    "year": 2000,
+    "team": "Redstone Team Honda",
+    "pos": 9,
+    "points": 129,
+    "wins": 1,
+    "podiums": 4,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 3
+   },
+   {
+    "year": 2001,
+    "team": "egg:sport",
+    "pos": 3,
+    "points": 276,
+    "wins": 4,
+    "podiums": 19,
+    "poles": 3,
+    "fastestLaps": 4,
+    "dnfs": 2
+   },
+   {
+    "year": 2002,
+    "team": "Vauxhall Motorsport",
+    "pos": 1,
+    "points": 183,
+    "wins": 6,
+    "podiums": 14,
+    "poles": 4,
+    "fastestLaps": 5,
+    "dnfs": 4,
+    "champion": true
+   },
+   {
+    "year": 2003,
+    "team": "VX Racing",
+    "pos": 2,
+    "points": 199,
+    "wins": 4,
+    "podiums": 11,
+    "poles": 6,
+    "fastestLaps": 3,
+    "dnfs": 2
+   }
+  ],
+  "Jason Hughes": [
+   {
+    "year": 2003,
+    "team": "Kartworld Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 11,
+    "points": 6,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   }
+  ],
+  "Jason Plato": [
+   {
+    "year": 1997,
+    "team": "Williams Renault Dealer Racing",
+    "pos": 3,
+    "points": 170,
+    "wins": 2,
+    "podiums": 9,
+    "poles": 3,
+    "fastestLaps": 1,
+    "dnfs": 5
+   },
+   {
+    "year": 1998,
+    "team": "Blend 37 Williams Renault",
+    "pos": 5,
+    "points": 163,
+    "wins": 1,
+    "podiums": 7,
+    "poles": 1,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 1999,
+    "team": "Nescafé Blend 37 Williams Renault",
+    "pos": 5,
+    "points": 122,
+    "wins": 1,
+    "podiums": 4,
+    "poles": 0,
+    "fastestLaps": 3,
+    "dnfs": 9
+   },
+   {
+    "year": 2000,
+    "team": "Vauxhall Motorsport",
+    "pos": 5,
+    "points": 160,
+    "wins": 2,
+    "podiums": 8,
+    "poles": 2,
+    "fastestLaps": 6,
+    "dnfs": 4
+   },
+   {
+    "year": 2001,
+    "team": "Vauxhall Motorsport",
+    "pos": 1,
+    "points": 336,
+    "wins": 8,
+    "podiums": 24,
+    "poles": 4,
+    "fastestLaps": 11,
+    "dnfs": 1,
+    "champion": true
+   }
+  ],
+  "Jay Wheals": [
+   {
+    "year": 2003,
+    "team": "Team Varta",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 9,
+    "points": 27,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   }
+  ],
+  "Kelvin Burt": [
+   {
+    "year": 1990,
+    "team": "BMW Team Finance",
+    "pos": 19,
+    "points": 26,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 1,
+    "fastestLaps": 1,
+    "dnfs": 1
+   },
+   {
+    "year": 1994,
+    "team": "Team Mondeo",
+    "pos": 27,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   },
+   {
+    "year": 1995,
+    "team": "Valvoline Team Mondeo",
+    "pos": 8,
+    "points": 117,
+    "wins": 1,
+    "podiums": 5,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 6
+   },
+   {
+    "year": 1996,
+    "team": "Volvo 850 Racing",
+    "pos": 11,
+    "points": 66,
+    "wins": 1,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 6
+   },
+   {
+    "year": 1997,
+    "team": "Volvo S40 Racing",
+    "pos": 10,
+    "points": 60,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 2002,
+    "team": "Gary Ayles Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   }
+  ],
+  "Luke Hines": [
+   {
+    "year": 2003,
+    "team": "Barwell Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 1,
+    "points": 243,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 1
+   }
+  ],
+  "Mat Jackson": [
+   {
+    "year": 2001,
+    "team": "GR Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 4,
+    "points": 151,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   }
+  ],
+  "Matt Neal": [
+   {
+    "year": 1991,
+    "team": "Pyramid Motorsport",
+    "pos": 30,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 1
+   },
+   {
+    "year": 1992,
+    "team": "Rimstock Racing",
+    "pos": 16,
+    "points": 5,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 1993,
+    "team": "Team Dynamics",
+    "pos": 20,
+    "points": 3,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   },
+   {
+    "year": 1994,
+    "team": "Team Mazda",
+    "pos": 23,
+    "points": 1,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   },
+   {
+    "year": 1995,
+    "team": "Team Dynamics",
+    "pos": 21,
+    "points": 12,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 1996,
+    "team": "Team Dynamics",
+    "pos": 22,
+    "points": 1,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 1997,
+    "team": "Team Dynamics",
+    "pos": 21,
+    "points": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 7
+   },
+   {
+    "year": 1998,
+    "team": "Team Dynamics Max Power",
+    "pos": 13,
+    "points": 35,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 10
+   },
+   {
+    "year": 1999,
+    "team": "Max Power Racing Team Dynamics",
+    "pos": 9,
+    "points": 109,
+    "wins": 1,
+    "podiums": 4,
+    "poles": 1,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 2000,
+    "team": "Team Dynamics Max Power Racing",
+    "pos": 8,
+    "points": 129,
+    "wins": 1,
+    "podiums": 5,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 3
+   },
+   {
+    "year": 2001,
+    "team": "Peugeot Sport UK",
+    "pos": 14,
+    "points": 11,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 0
+   },
+   {
+    "year": 2002,
+    "team": "egg:sport",
+    "pos": 3,
+    "points": 145,
+    "wins": 3,
+    "podiums": 8,
+    "poles": 3,
+    "fastestLaps": 5,
+    "dnfs": 6
+   },
+   {
+    "year": 2003,
+    "team": "Honda Racing",
+    "pos": 3,
+    "points": 148,
+    "wins": 6,
+    "podiums": 7,
+    "poles": 1,
+    "fastestLaps": 6,
+    "dnfs": 6
+   }
+  ],
+  "Michael Bentwood": [
+   {
+    "year": 2003,
+    "team": "Edenbridge Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 3,
+    "points": 186,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   }
+  ],
+  "Mike Jordan": [
+   {
+    "year": 1989,
+    "team": "Team Eurotech",
+    "pos": 22,
+    "points": 15,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 1
+   }
+  ],
+  "Paul O'Neill": [
+   {
+    "year": 2001,
+    "team": "Tech-Speed Motorsport",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 8,
+    "points": 74,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 11
+   },
+   {
+    "year": 2002,
+    "team": "egg:sport",
+    "pos": 8,
+    "points": 77,
+    "wins": 1,
+    "podiums": 2,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 5
+   },
+   {
+    "year": 2003,
+    "team": "VX Racing",
+    "pos": 4,
+    "points": 138,
+    "wins": 1,
+    "podiums": 7,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   }
+  ],
+  "Paul Wallace": [
+   {
+    "year": 2003,
+    "team": "GA Motorsports",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 6,
+    "points": 46,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 9
+   }
+  ],
+  "Richard Marsh": [
+   {
+    "year": 2003,
+    "team": "Team Varta",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 7,
+    "points": 46,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   }
+  ],
+  "Rob Collard": [
+   {
+    "year": 2000,
+    "team": "Bintcliffe Sport",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 4,
+    "points": 81,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 9
+   },
+   {
+    "year": 2001,
+    "team": "Collard Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 13,
+    "points": 46,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 9
+   },
+   {
+    "year": 2002,
+    "team": "Collard Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 12,
+    "points": 34,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 1
+   },
+   {
+    "year": 2003,
+    "team": "Collard Racing",
+    "pos": 10,
+    "points": 42,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   }
+  ],
+  "Tom Boardman": [
+   {
+    "year": 2001,
+    "team": "Tom Boardman Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 11,
+    "points": 66,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   },
+   {
+    "year": 2002,
+    "team": "Edenbridge Racing",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 6,
+    "points": 98,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2003,
+    "team": "Team Varta",
+    "class": "Production",
+    "pos": 0,
+    "classPos": 5,
+    "points": 57,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 11
+   }
+  ],
+  "Tom Chilton": [
+   {
+    "year": 2002,
+    "team": "Barwell Motorsport",
+    "pos": 15,
+    "points": 14,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 8
+   },
+   {
+    "year": 2003,
+    "team": "Honda Racing",
+    "pos": 9,
+    "points": 70,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 2
+   }
+  ],
+  "Tom Ferrier": [
+   {
+    "year": 2000,
+    "team": "Gary Ayles Motorsport",
+    "class": "Class B",
+    "pos": 0,
+    "classPos": 8,
+    "points": 18,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 3
+   },
+   {
+    "year": 2001,
+    "team": "JS Motorsport",
+    "pos": 10,
+    "points": 20,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 6
+   }
+  ],
+  "Yvan Muller": [
+   {
+    "year": 1998,
+    "team": "Audi Sport UK",
+    "pos": 7,
+    "points": 110,
+    "wins": 0,
+    "podiums": 3,
+    "poles": 0,
+    "fastestLaps": 1,
+    "dnfs": 1
+   },
+   {
+    "year": 1999,
+    "team": "Vauxhall Motorsport",
+    "pos": 6,
+    "points": 119,
+    "wins": 1,
+    "podiums": 5,
+    "poles": 0,
+    "fastestLaps": 0,
+    "dnfs": 4
+   },
+   {
+    "year": 2000,
+    "team": "Vauxhall Motorsport",
+    "pos": 4,
+    "points": 168,
+    "wins": 3,
+    "podiums": 7,
+    "poles": 1,
+    "fastestLaps": 2,
+    "dnfs": 3
+   },
+   {
+    "year": 2001,
+    "team": "Vauxhall Motorsport",
+    "pos": 2,
+    "points": 318,
+    "wins": 10,
+    "podiums": 22,
+    "poles": 5,
+    "fastestLaps": 11,
+    "dnfs": 4
+   },
+   {
+    "year": 2002,
+    "team": "Vauxhall Motorsport",
+    "pos": 2,
+    "points": 163,
+    "wins": 5,
+    "podiums": 9,
+    "poles": 3,
+    "fastestLaps": 7,
+    "dnfs": 4
+   },
+   {
+    "year": 2003,
+    "team": "VX Racing",
+    "pos": 1,
+    "points": 233,
+    "wins": 6,
+    "podiums": 17,
+    "poles": 2,
+    "fastestLaps": 1,
+    "dnfs": 2,
+    "champion": true
+   }
+  ]
+ }
+}

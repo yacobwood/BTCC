@@ -490,8 +490,8 @@ describe('DriverDetailScreen - former drivers', () => {
   const PLATO = resolveDriverProfile('Jason Plato');
   const HILL = resolveDriverProfile('Jake Hill');
   // The career tile (a View holding value and label) around a label Text, so
-  // a value is checked in its own tile: "72" also appears elsewhere on
-  // Turkington's profile.
+  // a value is checked in its own tile: the same number can also appear in
+  // the season list.
   const statTile = label => {
     let node = label;
     while (node && node.type !== 'View') node = node.parent;
@@ -535,48 +535,50 @@ describe('DriverDetailScreen - former drivers', () => {
     });
   });
 
-  // Plato's archive (2004-2022) holds 83 wins and 1 title; btcc.net's
-  // official count, shown on the Records screen, is 97 and 2. The headline
-  // tiles used to show 83 with 97 in a footnote, which read as two answers.
-  it("headlines btcc.net's official wins and titles for a career that began before the archive", async () => {
+  // Plato's history covers 1997-2022 (seasons before the 2004 archive come
+  // from tools/scraper/pre_archive_seasons.json) and adds up to btcc.net's
+  // 97 wins and 2 titles, so the tiles are plain sums with no footnote.
+  it('sums the whole career, seasons before the archive included', async () => {
     const {getByText, getAllByText, queryByText} = renderWithProviders(
       <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
     );
     await waitFor(() => expect(getByText('BTCC CAREER')).toBeTruthy());
-    expect(PLATO.history.reduce((n, h) => n + h.wins, 0)).toBe(83);
+    expect(PLATO.allTime).toBeNull();
     expect(within(statTile(getAllByText('Wins')[0])).getByText('97')).toBeTruthy();
-    expect(queryByText('83')).toBeNull();
     expect(within(statTile(getAllByText('Titles')[0])).getByText('2')).toBeTruthy();
+    expect(within(statTile(getAllByText('Seasons')[0])).getByText(String(PLATO.history.length))).toBeTruthy();
+    expect(getByText('2001')).toBeTruthy();
+    expect(queryByText(/official all-time count/)).toBeNull();
+    expect(queryByText(/figures start/)).toBeNull();
   });
 
-  it("explains the official count and gives the archive's own figures", async () => {
-    const {getByText, queryByText} = renderWithProviders(
-      <DriverDetailScreen route={makeRoute({driver: PLATO})} navigation={nav} />,
-    );
-    await waitFor(() => {
-      expect(getByText("Wins and titles are btcc.net's official all-time count. Other figures start in 2004, the first season in the app's archive (83 wins and 1 title since then).")).toBeTruthy();
-      expect(getByText('*Pole data for older seasons is incomplete, so poles are a minimum.')).toBeTruthy();
-    });
-    expect(queryByText(/Season figures start/)).toBeNull();
-  });
-
-  it('only lists the archive figure that differs (Turkington: 72 official wins, all 4 titles in the archive)', async () => {
-    const TURKINGTON = resolveDriverProfile('Colin Turkington');
+  it("explains an official count above the seasons' sums with what they add up to", async () => {
+    const official = {...PLATO, allTime: {wins: 100, championships: 2}};
     const {getByText, getAllByText} = renderWithProviders(
-      <DriverDetailScreen route={makeRoute({driver: TURKINGTON})} navigation={nav} />,
+      <DriverDetailScreen route={makeRoute({driver: official})} navigation={nav} />,
     );
-    await waitFor(() => expect(getByText(/official all-time count/)).toBeTruthy());
-    expect(within(statTile(getAllByText('Wins')[0])).getByText('72')).toBeTruthy();
-    expect(within(statTile(getAllByText('Titles')[0])).getByText('4')).toBeTruthy();
-    expect(getByText(/\(71 wins since then\)\.$/)).toBeTruthy();
+    await waitFor(() => expect(getByText("Wins are btcc.net's official all-time count. The seasons below add up to 97 wins.")).toBeTruthy());
+    expect(within(statTile(getAllByText('Wins')[0])).getByText('100')).toBeTruthy();
   });
 
-  it('says "no wins" when every official win came before the archive (Kelvin Burt)', async () => {
-    const BURT = resolveDriverProfile('Kelvin Burt');
+  it('names both figures when wins and titles are both above the sums', async () => {
+    const official = {...PLATO, allTime: {wins: 100, championships: 3}};
     const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={makeRoute({driver: BURT})} navigation={nav} />,
+      <DriverDetailScreen route={makeRoute({driver: official})} navigation={nav} />,
     );
-    await waitFor(() => expect(getByText(/\(no wins since then\)\.$/)).toBeTruthy());
+    await waitFor(() => expect(getByText("Wins and titles are btcc.net's official all-time count. The seasons below add up to 97 wins and 2 titles.")).toBeTruthy());
+  });
+
+  it('shows a Production class season by its class position, not an overall place', async () => {
+    const HINES = resolveDriverProfile('Luke Hines');
+    const {getByText, queryByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver: HINES})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('PRODUCTION')).toBeTruthy());
+    // 2003 Production class champion: class P1, no overall title.
+    expect(HINES.history.find(h => h.year === 2003)).toMatchObject({pos: 0, classPos: 1, className: 'Production', isChampion: false});
+    expect(queryByText('P0')).toBeNull();
+    expect(queryByText('Title')).toBeNull();
   });
 
   it('shows only the poles note for a driver whose whole career is in the archive', async () => {

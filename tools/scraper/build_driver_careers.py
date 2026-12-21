@@ -16,11 +16,16 @@ Where each season row comes from:
     pole flags are missing for many historical rounds.
   - champion: official position 1.
 
+Seasons before the archive come from pre_archive_seasons.json (curated,
+see the file's own "source" note) and go first in the history. A Production
+class season has pos 0, with the class position in classPos and "class":
+"Production", since it was not the overall championship.
+
 Per driver, `allTime` carries btcc.net's official all-time wins and titles
 from data/records.json (written daily by scrape_btcc_stats.py). It is only
 set when the driver's first archived season is the archive's first year (so
 they may have raced before it) and the official figure is higher than the
-archive's own total.
+whole history's total, earlier seasons included.
 
 Usage:
     python build_driver_careers.py          # writes data/driver_careers.json
@@ -40,6 +45,7 @@ SEASON_DIR = REPO_ROOT / "src" / "assets" / "data"
 DATA_DIR = REPO_ROOT / "data"
 OUT_PATH = DATA_DIR / "driver_careers.json"
 RECORDS_PATH = DATA_DIR / "records.json"
+PRE_ARCHIVE_PATH = Path(__file__).resolve().parent / "pre_archive_seasons.json"
 
 # Season standings spell a few drivers differently across years, which would
 # otherwise split one career into two profiles. Keyed by the spelling after
@@ -66,6 +72,8 @@ RESULT_SPELLINGS = {
 }
 
 HISTORY_KEYS = ("pos", "points", "wins", "podiums", "poles", "fastestLaps", "dnfs")
+PRE_ARCHIVE_KEYS = ("year", "team", "class", "pos", "classPos", "points", "wins", "podiums",
+                    "poles", "fastestLaps", "dnfs", "champion")
 
 
 def name_key(name):
@@ -101,10 +109,26 @@ def season_years():
     return sorted(years)
 
 
-def build_careers(years=None, records=None):
+def load_pre_archive():
+    return json.loads(PRE_ARCHIVE_PATH.read_text())["drivers"] if PRE_ARCHIVE_PATH.exists() else {}
+
+
+def pre_archive_row(row):
+    """A curated season in the history's own key order. Unknown keys are an
+    error so a typo in the curated file can't slip through silently."""
+    unknown = set(row) - set(PRE_ARCHIVE_KEYS)
+    if unknown:
+        raise ValueError(f"pre_archive_seasons.json: unknown keys {sorted(unknown)} in {row}")
+    # "is" checks because 0 == False in Python: a 0 must stay (0 wins).
+    return {k: row[k] for k in PRE_ARCHIVE_KEYS if k in row and row[k] is not None and row[k] is not False}
+
+
+def build_careers(years=None, records=None, pre_archive=None):
     years = years or season_years()
     if records is None:
         records = json.loads(RECORDS_PATH.read_text())["drivers"]
+    if pre_archive is None:
+        pre_archive = load_pre_archive()
 
     careers = {}      # canonical name -> {"name", "aliases", "history"}
     for year in years:
@@ -145,24 +169,35 @@ def build_careers(years=None, records=None):
         o["championships"] = max(o["championships"], r.get("championships") or 0)
 
     first_year = years[0] if years else None
+    for name in pre_archive:
+        if name not in careers:
+            raise ValueError(f"pre_archive_seasons.json: {name!r} has no archive career")
+        for row in pre_archive[name]:
+            if first_year is not None and row["year"] >= first_year:
+                raise ValueError(f"pre_archive_seasons.json: {name} {row['year']} is inside the archive")
+
     out = []
     for name in sorted(careers, key=lambda n: (name_key(n), n)):
         career = careers[name]
-        history = sorted(career["history"], key=lambda h: h["year"])
+        archived = sorted(career["history"], key=lambda h: h["year"])
+        earlier = sorted((pre_archive_row(r) for r in pre_archive.get(name, [])), key=lambda h: h["year"])
+        history = earlier + archived
         driver = {"name": name, "slug": slugify(name)}
         aliases = sorted(career["aliases"] | set(RESULT_SPELLINGS.get(name, [])))
         if aliases:
             driver["aliases"] = aliases
         driver["history"] = history
 
-        if history[0]["year"] == first_year:
+        if archived[0]["year"] == first_year:
             keys = {name_key(n) for n in [name, *aliases]}
             off_wins = max((official[k]["wins"] for k in keys if k in official), default=0)
             off_titles = max((official[k]["championships"] for k in keys if k in official), default=0)
-            arch_wins = sum(h["wins"] for h in history)
-            arch_titles = sum(1 for h in history if h.get("champion"))
-            if off_wins > arch_wins or off_titles > arch_titles:
-                driver["allTime"] = {"wins": max(off_wins, arch_wins), "championships": max(off_titles, arch_titles)}
+            # Whole career, earlier seasons included: no allTime once they
+            # add up to the official figures.
+            career_wins = sum(h["wins"] for h in history)
+            career_titles = sum(1 for h in history if h.get("champion"))
+            if off_wins > career_wins or off_titles > career_titles:
+                driver["allTime"] = {"wins": max(off_wins, career_wins), "championships": max(off_titles, career_titles)}
         out.append(driver)
 
     return {"years": [years[0], years[-1]] if years else [], "drivers": out}

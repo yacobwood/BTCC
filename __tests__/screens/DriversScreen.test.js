@@ -56,6 +56,12 @@ describe('DriversScreen', () => {
       expect(getByLabelText('Tom Ingram, Team Ingram, number 80')).toBeTruthy();
     });
 
+    it('the header\'s ALL DRIVERS button opens the all-drivers list', async () => {
+      const {getByLabelText} = await renderDrivers();
+      fireEvent.press(getByLabelText('All drivers'));
+      expect(nav.navigate).toHaveBeenCalledWith('AllDrivers', {source: 'grid'});
+    });
+
     it('pressing a driver card navigates to DriverDetail', async () => {
       const {getByLabelText} = await renderDrivers();
       await act(async () => {

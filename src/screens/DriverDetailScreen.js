@@ -161,21 +161,21 @@ export default function DriverDetailScreen({route, navigation}) {
 
   // Career stats  -  merge the live current season on top of historical data
   const totalSeasons = history.length + (live ? 1 : 0);
-  const archiveWins = history.reduce((s, h) => s + h.wins, 0) + (live?.wins || 0);
+  const seasonWins = history.reduce((s, h) => s + h.wins, 0) + (live?.wins || 0);
   const totalPodiums = history.reduce((s, h) => s + h.podiums, 0) + (live?.podiums || 0);
   const totalPoles = history.reduce((s, h) => s + h.poles, 0) + (live?.poles || 0);
   const totalFL = history.reduce((s, h) => s + h.fastestLaps, 0) + (live?.fastestLaps || 0);
   const totalPoints = history.reduce((s, h) => s + h.points, 0) + (live?.points || 0);
   const totalDNFs = history.reduce((s, h) => s + (h.dnfs || 0), 0) + (live?.dnfs || 0);
-  const archiveTitles = history.filter(h => h.isChampion).length;
-  // A former driver whose career began before the archive (Plato, Neal and
-  // six others) has btcc.net's official all-time wins and titles in allTime.
-  // Those headline the Wins and Title tiles, matching the Records screen and
-  // btcc.net, so Plato reads 97 wins rather than the 83 the archive holds.
-  // Every other tile can only be counted from the archive's seasons.
+  const seasonTitles = history.filter(h => h.isChampion).length;
+  // A former driver's history covers the whole career: build_driver_careers.py
+  // merges in the seasons before the 2004 archive. Every such career adds
+  // up to btcc.net's wins and titles (Plato 97 and 2). allTime
+  // is only there if btcc.net's count ever runs higher than the seasons. It
+  // then headlines the Wins and Title tiles, matching the Records screen.
   const official = isFormer ? driver.allTime : null;
-  const totalWins = Math.max(archiveWins, official?.wins || 0);
-  const championships = Math.max(archiveTitles, official?.championships || 0);
+  const totalWins = Math.max(seasonWins, official?.wins || 0);
+  const championships = Math.max(seasonTitles, official?.championships || 0);
   const bestPos = history.filter(h => h.pos > 0).reduce((best, h) => Math.min(best, h.pos), 999);
 
   const age = calcAge(driver.dateOfBirth);
@@ -198,19 +198,18 @@ export default function DriverDetailScreen({route, navigation}) {
     await shareContent('driver', driver.name, message);
   };
 
-  // Footnotes under a former driver's career numbers: what the archive covers.
-  // When the official count headlines Wins or Title, the note gives the
-  // archive's own figures so the season history below still adds up.
+  // Footnote under a former driver's career numbers, only when the official
+  // count headlines Wins or Title: it gives what the seasons below add up to,
+  // so the history still reconciles with the tiles.
   const careerNotes = [];
-  const sinceArchive = [];
-  if (totalWins > archiveWins) sinceArchive.push(countOf(archiveWins, 'win'));
-  if (championships > archiveTitles) sinceArchive.push(countOf(archiveTitles, 'title'));
-  const archiveStart = driver.archiveFirstYear || history.reduce((y, h) => Math.min(y, h.year), Infinity);
-  if (isFormer && sinceArchive.length) {
-    careerNotes.push(`Wins and titles are btcc.net's official all-time count. Other figures start in ${archiveStart}, the first season in the app's archive (${sinceArchive.join(' and ')} since then).`);
-  } else if (isFormer && driver.archiveFirstYear && driver.firstYear === driver.archiveFirstYear) {
-    // A career starting in the archive's first season may have earlier ones.
-    careerNotes.push(`Season figures start in ${driver.archiveFirstYear}, the first season in the app's archive.`);
+  const higherWins = totalWins > seasonWins;
+  const higherTitles = championships > seasonTitles;
+  if (isFormer && (higherWins || higherTitles)) {
+    const which = higherWins && higherTitles ? 'Wins and titles are' : higherWins ? 'Wins are' : 'Titles are';
+    const sums = [];
+    if (higherWins) sums.push(countOf(seasonWins, 'win'));
+    if (higherTitles) sums.push(countOf(seasonTitles, 'title'));
+    careerNotes.push(`${which} btcc.net's official all-time count. The seasons below add up to ${sums.join(' and ')}.`);
   }
   if (isFormer) {
     careerNotes.push('*Pole data for older seasons is incomplete, so poles are a minimum.');
@@ -431,7 +430,14 @@ export default function DriverDetailScreen({route, navigation}) {
                     <Text style={[styles.historyYear, h.isChampion && {color: Colors.yellow}]}>{h.year}</Text>
                     {h.isChampion && <Icon name="emoji-events" size={14} color={Colors.yellow} />}
                   </View>
-                  <Text style={[styles.historyPos, {color: posColor}]}>P{h.pos}</Text>
+                  {h.pos > 0 ? (
+                    <Text style={[styles.historyPos, {color: posColor}]}>P{h.pos}</Text>
+                  ) : h.classPos > 0 ? (
+                    // A class championship (Production, 2000-2003), not the
+                    // overall one, so labelled and never gold. Raw history
+                    // (a test or an unparsed path) has `class`, not className.
+                    <Text style={styles.historyPos}>P{h.classPos} <Text style={styles.historyClass}>{String(h.className || h.class || '').toUpperCase()}</Text></Text>
+                  ) : null}
                 </View>
                 <Text style={styles.historyTeam}>{h.team}</Text>
                 {h.car ? <Text style={styles.historyCar}>{h.car}</Text> : null}
@@ -631,6 +637,7 @@ const styles = StyleSheet.create({
   historyTeam: {color: '#fff', fontSize: 13, fontWeight: '600'},
   historyCar: {color: Colors.textSecondary, fontSize: 11, marginTop: 1},
   historyPos: {color: Colors.textSecondary, fontSize: 15, fontWeight: '900'},
+  historyClass: {fontSize: 10, fontWeight: '800', letterSpacing: 0.5},
   historyBadges: {flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6, alignItems: 'center'},
   badgePts: {backgroundColor: 'rgba(0,200,83,0.12)', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 3},
   badgePtsText: {color: '#00C853', fontSize: 11, fontWeight: '600'},

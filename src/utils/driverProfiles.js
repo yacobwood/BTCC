@@ -127,10 +127,73 @@ export function findProfileBySlug(slug, sources) {
   return resolveDriverProfile(decoded, sources);
 }
 
-// For list screens (Records, Results standings): resolves from the bundled
-// files straight away, then from the network copies once they arrive, so a
-// data fix pushed to main reaches profiles without an app release.
-export function useDriverProfileResolver() {
+// Everything after the first name, as formatDriverName splits it, so
+// "Daryl De Leon" files under D and "Derek Palmer Jr." under P.
+function surnameOf(name) {
+  const parts = String(name || '').trim().split(/\s+/);
+  return parts.length > 1 ? parts.slice(1).join(' ') : parts[0] || '';
+}
+
+// Every driver with a profile, for the All drivers screen: the current grid
+// (drivers.json, stand-ins included) then each former driver in
+// driver_careers.json, one entry per person. A current driver's career rows
+// are already in their drivers.json history, so the careers file only adds
+// people the grid doesn't have. Next-season rookies have no profile yet and
+// are left out. Sorted by surname, then first name.
+export function buildDriverDirectory({drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+  const entries = [];
+  const seen = new Set();
+  const season = drivers?.season || null;
+  for (const d of currentIndex(drivers).byKey.values()) {
+    const years = d.history.map(h => h.year).concat(season ? [season] : []);
+    entries.push({
+      key: driverKey(d.name),
+      name: d.name,
+      team: d.team,
+      firstYear: years.length ? Math.min(...years) : null,
+      lastYear: years.length ? Math.max(...years) : null,
+      isCurrent: true,
+      searchKeys: [driverKey(d.name)],
+      profile: d,
+    });
+    seen.add(driverKey(d.name));
+  }
+  const archiveFirstYear = careers?.years?.[0] ?? null;
+  for (const c of careers?.drivers || []) {
+    const keys = [c.name, ...(c.aliases || [])].map(driverKey).filter(Boolean);
+    if (!keys.length || keys.some(k => seen.has(k))) continue;
+    keys.forEach(k => seen.add(k));
+    const profile = shapeFormerDriver(c, archiveFirstYear);
+    entries.push({
+      key: keys[0],
+      name: c.name,
+      team: profile.lastTeam,
+      firstYear: profile.firstYear,
+      lastYear: profile.lastYear,
+      isCurrent: false,
+      searchKeys: keys,
+      profile,
+    });
+  }
+  const sortKey = e => `${driverKey(surnameOf(e.name))} ${driverKey(e.name)}`;
+  return entries
+    .map(e => ({...e, letter: (driverKey(surnameOf(e.name))[0] || '#').toUpperCase(), sortKey: sortKey(e)}))
+    .sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
+}
+
+// Search on the same spelling-insensitive key the profile lookup uses, so
+// accents and punctuation are ignored ("aron taylor smith", "oneill"). An
+// alias finds its driver too ("Rob Huff" finds Robert Huff).
+export function filterDriverDirectory(entries, query) {
+  const q = driverKey(query);
+  if (!q) return entries;
+  return entries.filter(e => e.searchKeys.some(k => k.includes(q)));
+}
+
+// The drivers.json and driver_careers.json payloads: the bundled files straight
+// away, then the network copies once they arrive, so a data fix pushed to main
+// reaches profiles without an app release.
+export function useDriverSources() {
   const [sources, setSources] = useState({drivers: BUNDLED_DRIVERS, careers: BUNDLED_CAREERS});
   useEffect(() => {
     let alive = true;
@@ -146,5 +209,12 @@ export function useDriverProfileResolver() {
     });
     return () => { alive = false; };
   }, []);
+  return sources;
+}
+
+// For list screens (Records, Results standings): name -> profile, from the
+// sources above.
+export function useDriverProfileResolver() {
+  const sources = useDriverSources();
   return useCallback(name => resolveDriverProfile(name, sources), [sources]);
 }

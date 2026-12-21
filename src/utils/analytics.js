@@ -77,6 +77,13 @@ export const Analytics = {
   driverProfileNotFound: (slug) => logEvent(fa(),'driver_profile_not_found', {item_id: (slug ?? '').toString().substring(0, 100), error_code: 'no_match'}),
   // Exit from a driver profile, with time spent on it.
   driverProfileClosed: (name, driverType, seconds) => logEvent(fa(),'driver_profile_closed', {driver_name: name, driver_type: driverType, engagement_seconds: seconds}),
+  // All drivers screen (Grid header). A search logs once typing pauses: GA4's
+  // standard search event with the result count. driver_search_no_results
+  // replaces it when nothing matches. The exit carries time on screen, whether the user
+  // searched and how many profiles they opened from the list.
+  driverSearched: (query, resultCount) => logEvent(fa(),'search', {search_term: query?.substring(0, 100), content_type: 'driver', result_count: resultCount}),
+  driverSearchNoResults: (query) => logEvent(fa(),'driver_search_no_results', {search_term: query?.substring(0, 100), error_code: 'no_match'}),
+  allDriversClosed: (seconds, searched, profilesOpened) => logEvent(fa(),'all_drivers_closed', {engagement_seconds: seconds, searched: searched ? 'true' : 'false', profiles_opened: profilesOpened}),
   teamClicked: (name) => logEvent(fa(),'team_clicked', {team_name: name}),
   favouriteToggled: (name, added) => logEvent(fa(),'favourite_toggled', {driver_name: name, action: added ? 'added' : 'removed'}),
   setFavouriteDriverProperty: (name) => setUserProperty(fa(),'favourite_driver', name?.substring(0, 36)),

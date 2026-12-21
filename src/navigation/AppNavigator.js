@@ -18,6 +18,7 @@ import CalendarScreen from '../screens/CalendarScreen';
 import TrackDetailScreen from '../screens/TrackDetailScreen';
 import LiveTimingScreen from '../screens/LiveTimingScreen';
 import DriversScreen from '../screens/DriversScreen';
+import AllDriversScreen from '../screens/AllDriversScreen';
 import DriverDetailScreen from '../screens/DriverDetailScreen';
 import TeamDetailScreen from '../screens/TeamDetailScreen';
 import ResultsScreen from '../screens/ResultsScreen';
@@ -73,6 +74,7 @@ function DriversStack() {
   return (
     <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen name="DriversList" component={DriversScreen} />
+      <Stack.Screen name="AllDrivers" component={AllDriversScreen} />
       <Stack.Screen name="DriverDetail" component={DriverDetailScreen} />
       <Stack.Screen name="TeamDetail" component={TeamDetailScreen} />
     </Stack.Navigator>
