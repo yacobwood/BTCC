@@ -107788,7 +107788,8 @@
       "races": 30,
       "wins": 8,
       "podiums": 16,
-      "poles": 4,
+      "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 1
     },
     {
@@ -107797,17 +107798,9 @@
       "races": 30,
       "wins": 6,
       "podiums": 15,
-      "poles": 7,
+      "poles": 4,
+      "fastestLaps": 10,
       "dnfs": 2
-    },
-    {
-      "driver": "Colin Turkington",
-      "team": "Team BMW",
-      "races": 30,
-      "wins": 5,
-      "podiums": 11,
-      "poles": 8,
-      "dnfs": 1
     },
     {
       "driver": "Ashley Sutton",
@@ -107816,7 +107809,28 @@
       "wins": 3,
       "podiums": 14,
       "poles": 0,
+      "fastestLaps": 6,
       "dnfs": 2
+    },
+    {
+      "driver": "Colin Turkington",
+      "team": "Team BMW",
+      "races": 30,
+      "wins": 5,
+      "podiums": 11,
+      "poles": 4,
+      "fastestLaps": 5,
+      "dnfs": 1
+    },
+    {
+      "driver": "Dan Cammish",
+      "team": "NAPA Racing UK",
+      "races": 30,
+      "wins": 1,
+      "podiums": 9,
+      "poles": 0,
+      "fastestLaps": 3,
+      "dnfs": 0
     },
     {
       "driver": "Josh Cook",
@@ -107824,7 +107838,28 @@
       "races": 30,
       "wins": 2,
       "podiums": 9,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 2,
+      "dnfs": 2
+    },
+    {
+      "driver": "Árón Taylor-Smith",
+      "team": "Evans Halshaw Power Maxed Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 0
+    },
+    {
+      "driver": "Adam Morgan",
+      "team": "Team BMW",
+      "races": 29,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -107834,16 +107869,8 @@
       "wins": 2,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
-    },
-    {
-      "driver": "Dan Cammish",
-      "team": "NAPA Racing UK",
-      "races": 30,
-      "wins": 1,
-      "podiums": 9,
-      "poles": 1,
-      "dnfs": 0
     },
     {
       "driver": "Tom Chilton",
@@ -107851,35 +107878,9 @@
       "races": 30,
       "wins": 1,
       "podiums": 3,
-      "poles": 1,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Aiden Moffat",
-      "team": "LKQ Euro Car Parts with SYNETIQ",
-      "races": 30,
-      "wins": 1,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Ronan Pearson",
-      "team": "Team Bristol Street Motors",
-      "races": 21,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Árón Taylor-Smith",
-      "team": "Evans Halshaw Power Maxed Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Daniel Rowbottom",
@@ -107888,6 +107889,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -107897,25 +107899,18 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Adam Morgan",
-      "team": "Team BMW",
-      "races": 29,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 1,
-      "dnfs": 2
-    },
-    {
-      "driver": "Bobby Thompson",
-      "team": "Zeus Cloud Racing with WSR",
-      "races": 3,
-      "wins": 0,
-      "podiums": 1,
+      "driver": "Aiden Moffat",
+      "team": "LKQ Euro Car Parts with SYNETIQ",
+      "races": 30,
+      "wins": 1,
+      "podiums": 2,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Andrew Watson",
@@ -107924,6 +107919,37 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Sam Osborne",
+      "team": "NAPA Racing UK",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Ronan Pearson",
+      "team": "Team Bristol Street Motors",
+      "races": 21,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 3
+    },
+    {
+      "driver": "Chris Smiley",
+      "team": "Restart Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -107933,43 +107959,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
-    },
-    {
-      "driver": "Chris Smiley",
-      "team": "Restart Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 1,
-      "dnfs": 4
-    },
-    {
-      "driver": "Nick Halstead",
-      "team": "Team Bristol Street Motors",
-      "races": 28,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Scott Sumpton",
-      "team": "Restart Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Sam Osborne",
-      "team": "NAPA Racing UK",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
     },
     {
       "driver": "Dan Zelos",
@@ -107978,7 +107969,38 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Bobby Thompson",
+      "team": "Zeus Cloud Racing with WSR",
+      "races": 3,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Scott Sumpton",
+      "team": "Restart Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Nick Halstead",
+      "team": "Team Bristol Street Motors",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
     }
   ],
   "progression": [

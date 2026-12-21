@@ -113292,10 +113292,10 @@
               "time": "21:49.891",
               "gap": "",
               "bestLap": "58.923",
-              "points": 22,
+              "points": 21,
               "fl": false,
               "l": true,
-              "p": true,
+              "p": false,
               "displayTime": "",
               "avgLapSpeed": "159.62"
             },
@@ -113688,10 +113688,10 @@
               "time": "",
               "gap": "",
               "bestLap": "",
-              "points": 0,
+              "points": 1,
               "fl": false,
               "l": false,
-              "p": false,
+              "p": true,
               "displayTime": "-"
             },
             {
@@ -148966,39 +148966,13 @@
   ],
   "driverStats": [
     {
-      "driver": "Colin Turkington",
-      "team": "Silverline Subaru BMR Racing",
-      "races": 27,
-      "wins": 5,
-      "podiums": 10,
-      "poles": 7,
-      "dnfs": 2
-    },
-    {
-      "driver": "Mat Jackson",
-      "team": "Motorbase Performance",
-      "races": 30,
-      "wins": 5,
-      "podiums": 9,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
       "driver": "Gordon Shedden",
       "team": "Halfords Yuasa Racing",
       "races": 30,
       "wins": 4,
       "podiums": 10,
-      "poles": 4,
-      "dnfs": 3
-    },
-    {
-      "driver": "Matt Neal",
-      "team": "Halfords Yuasa Racing",
-      "races": 29,
-      "wins": 3,
-      "podiums": 7,
-      "poles": 0,
+      "poles": 2,
+      "fastestLaps": 3,
       "dnfs": 3
     },
     {
@@ -149008,16 +148982,28 @@
       "wins": 2,
       "podiums": 9,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
-      "driver": "Tom Ingram",
-      "team": "Speedworks Motorsport",
+      "driver": "Mat Jackson",
+      "team": "Motorbase Performance",
       "races": 30,
-      "wins": 2,
-      "podiums": 6,
-      "poles": 4,
-      "dnfs": 6
+      "wins": 5,
+      "podiums": 9,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "Colin Turkington",
+      "team": "Silverline Subaru BMR Racing",
+      "races": 27,
+      "wins": 5,
+      "podiums": 10,
+      "poles": 3,
+      "fastestLaps": 3,
+      "dnfs": 2
     },
     {
       "driver": "Rob Collard",
@@ -149026,16 +149012,28 @@
       "wins": 2,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 4,
       "dnfs": 1
     },
     {
-      "driver": "Adam Morgan",
-      "team": "WIX Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 5,
-      "poles": 1,
+      "driver": "Matt Neal",
+      "team": "Halfords Yuasa Racing",
+      "races": 29,
+      "wins": 3,
+      "podiums": 7,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Jason Plato",
+      "team": "Silverline Subaru BMR Racing",
+      "races": 27,
+      "wins": 1,
+      "podiums": 10,
+      "poles": 1,
+      "fastestLaps": 1,
+      "dnfs": 1
     },
     {
       "driver": "Andrew Jordan",
@@ -149044,52 +149042,28 @@
       "wins": 2,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 1
     },
     {
-      "driver": "Jason Plato",
-      "team": "Silverline Subaru BMR Racing",
-      "races": 27,
-      "wins": 1,
-      "podiums": 10,
+      "driver": "Adam Morgan",
+      "team": "WIX Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 5,
       "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 4,
+      "dnfs": 3
     },
     {
-      "driver": "Árón Smith",
-      "team": "Team BKR",
+      "driver": "Tom Ingram",
+      "team": "Speedworks Motorsport",
       "races": 30,
-      "wins": 1,
-      "podiums": 3,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Ashley Sutton",
-      "team": "MG Racing RCIB Insurance",
-      "races": 30,
-      "wins": 1,
-      "podiums": 2,
+      "wins": 2,
+      "podiums": 6,
       "poles": 2,
-      "dnfs": 5
-    },
-    {
-      "driver": "Rob Austin",
-      "team": "Handy Motorsport",
-      "races": 30,
-      "wins": 0,
-      "podiums": 3,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
-    },
-    {
-      "driver": "Josh Cook",
-      "team": "MG Racing RCIB Insurance",
-      "races": 30,
-      "wins": 0,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 4
     },
     {
       "driver": "Jack Goff",
@@ -149098,7 +149072,28 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 4,
       "dnfs": 4
+    },
+    {
+      "driver": "Josh Cook",
+      "team": "MG Racing RCIB Insurance",
+      "races": 30,
+      "wins": 0,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Ashley Sutton",
+      "team": "MG Racing RCIB Insurance",
+      "races": 30,
+      "wins": 1,
+      "podiums": 2,
+      "poles": 2,
+      "fastestLaps": 2,
+      "dnfs": 5
     },
     {
       "driver": "Aiden Moffat",
@@ -149107,7 +149102,28 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
+    },
+    {
+      "driver": "Árón Smith",
+      "team": "Team BKR",
+      "races": 30,
+      "wins": 1,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 7
+    },
+    {
+      "driver": "Rob Austin",
+      "team": "Handy Motorsport",
+      "races": 30,
+      "wins": 0,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Jake Hill",
@@ -149116,6 +149132,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -149125,88 +149142,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Dan Welch",
-      "team": "Goodestone Racing",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 10
-    },
-    {
-      "driver": "Matt Simpson",
-      "team": "Speedworks Motorsport",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 8
-    },
-    {
-      "driver": "Andy Neate",
-      "team": "Halfords Yuasa Racing",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Martin Depper",
-      "team": "Eurotech Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "Michael Epps",
-      "team": "RCIB Insurance Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Stewart Lines",
-      "team": "Maximum Motorsport",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Mark Howard",
-      "team": "Team BKR",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 10
-    },
-    {
-      "driver": "Chris Smiley",
-      "team": "TLC/RCIB Insurance Racing",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "James Cole",
-      "team": "Silverline Subaru BMR Racing",
-      "races": 25,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
     },
     {
       "driver": "Hunter Abbott",
@@ -149215,6 +149152,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 11
     },
     {
@@ -149224,7 +149162,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
+    },
+    {
+      "driver": "Martin Depper",
+      "team": "Eurotech Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
     },
     {
       "driver": "Dave Newsham",
@@ -149233,7 +149182,38 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Dan Welch",
+      "team": "Goodestone Racing",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 10
+    },
+    {
+      "driver": "Michael Epps",
+      "team": "RCIB Insurance Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "James Cole",
+      "team": "Silverline Subaru BMR Racing",
+      "races": 25,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 7
     },
     {
       "driver": "Ollie Jackson",
@@ -149242,6 +149222,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -149251,6 +149232,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 11
     },
     {
@@ -149260,24 +149242,27 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
-      "driver": "Kelvin Fletcher",
-      "team": "Power Maxed Racing",
-      "races": 24,
+      "driver": "Matt Simpson",
+      "team": "Speedworks Motorsport",
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
-      "driver": "Michael Caine",
+      "driver": "Chris Smiley",
       "team": "TLC/RCIB Insurance Racing",
-      "races": 3,
+      "races": 15,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -149287,7 +149272,58 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Kelvin Fletcher",
+      "team": "Power Maxed Racing",
+      "races": 24,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 8
+    },
+    {
+      "driver": "Michael Caine",
+      "team": "TLC/RCIB Insurance Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Stewart Lines",
+      "team": "Maximum Motorsport",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Mark Howard",
+      "team": "Team BKR",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 10
+    },
+    {
+      "driver": "Andy Neate",
+      "team": "Halfords Yuasa Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     }
   ],
   "progression": [

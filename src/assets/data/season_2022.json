@@ -145394,17 +145394,19 @@
       "races": 30,
       "wins": 6,
       "podiums": 12,
-      "poles": 5,
+      "poles": 2,
+      "fastestLaps": 8,
       "dnfs": 0
     },
     {
-      "driver": "Josh Cook",
-      "team": "Rich Energy BTC Racing",
+      "driver": "Ashley Sutton",
+      "team": "NAPA Racing UK",
       "races": 30,
-      "wins": 5,
-      "podiums": 9,
-      "poles": 4,
-      "dnfs": 0
+      "wins": 3,
+      "podiums": 12,
+      "poles": 0,
+      "fastestLaps": 4,
+      "dnfs": 1
     },
     {
       "driver": "Jake Hill",
@@ -145412,7 +145414,8 @@
       "races": 30,
       "wins": 3,
       "podiums": 13,
-      "poles": 4,
+      "poles": 2,
+      "fastestLaps": 5,
       "dnfs": 0
     },
     {
@@ -145421,35 +145424,9 @@
       "races": 30,
       "wins": 3,
       "podiums": 12,
-      "poles": 4,
+      "poles": 3,
+      "fastestLaps": 4,
       "dnfs": 2
-    },
-    {
-      "driver": "Ashley Sutton",
-      "team": "NAPA Racing UK",
-      "races": 30,
-      "wins": 3,
-      "podiums": 12,
-      "poles": 1,
-      "dnfs": 1
-    },
-    {
-      "driver": "Daniel Lloyd",
-      "team": "Bristol Street Motors with Excelr8 TradePriceCars.com",
-      "races": 30,
-      "wins": 3,
-      "podiums": 3,
-      "poles": 2,
-      "dnfs": 1
-    },
-    {
-      "driver": "Gordon Shedden",
-      "team": "Halfords Racing with Cataclean",
-      "races": 30,
-      "wins": 2,
-      "podiums": 6,
-      "poles": 1,
-      "dnfs": 4
     },
     {
       "driver": "Rory Butcher",
@@ -145457,8 +145434,29 @@
       "races": 30,
       "wins": 1,
       "podiums": 9,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 1
+    },
+    {
+      "driver": "Josh Cook",
+      "team": "Rich Energy BTC Racing",
+      "races": 30,
+      "wins": 5,
+      "podiums": 9,
+      "poles": 1,
+      "fastestLaps": 3,
+      "dnfs": 0
+    },
+    {
+      "driver": "Gordon Shedden",
+      "team": "Halfords Racing with Cataclean",
+      "races": 30,
+      "wins": 2,
+      "podiums": 6,
+      "poles": 0,
+      "fastestLaps": 3,
+      "dnfs": 4
     },
     {
       "driver": "Dan Cammish",
@@ -145466,7 +145464,8 @@
       "races": 30,
       "wins": 1,
       "podiums": 4,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -145476,16 +145475,18 @@
       "wins": 1,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
-      "driver": "George Gamble",
-      "team": "Car Gods with Ciceley Motorsport",
+      "driver": "Daniel Lloyd",
+      "team": "Bristol Street Motors with Excelr8 TradePriceCars.com",
       "races": 30,
-      "wins": 1,
-      "podiums": 2,
+      "wins": 3,
+      "podiums": 3,
       "poles": 0,
-      "dnfs": 4
+      "fastestLaps": 1,
+      "dnfs": 1
     },
     {
       "driver": "Stephen Jelley",
@@ -145494,6 +145495,7 @@
       "wins": 1,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -145503,6 +145505,17 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 4
+    },
+    {
+      "driver": "George Gamble",
+      "team": "Car Gods with Ciceley Motorsport",
+      "races": 30,
+      "wins": 1,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -145512,25 +145525,8 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
-    },
-    {
-      "driver": "Aiden Moffat",
-      "team": "Laser Tools Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Jason Plato",
-      "team": "Rich Energy BTC Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 2
     },
     {
       "driver": "Tom Chilton",
@@ -145538,80 +145534,9 @@
       "races": 28,
       "wins": 0,
       "podiums": 0,
-      "poles": 1,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Árón Taylor-Smith",
-      "team": "Yazoo with Safuu.com Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Michael Crees",
-      "team": "CarStore Power Maxed Racing",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Dexter Patterson",
-      "team": "Laser Tools Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "Ash Hand",
-      "team": "CarStore Power Maxed Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Nicolas Hamilton",
-      "team": "Yazoo with Safuu.com Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "Rick Parfitt Jr.",
-      "team": "UptonSteel with Euro Car Parts Racing",
-      "races": 26,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Jade Edwards",
-      "team": "Rich Energy BTC Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Sam Osborne",
-      "team": "Apec Racing with Beavis Morgan",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
     },
     {
       "driver": "Ricky Collard",
@@ -145620,6 +145545,57 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Jason Plato",
+      "team": "Rich Energy BTC Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Aiden Moffat",
+      "team": "Laser Tools Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Ash Hand",
+      "team": "CarStore Power Maxed Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
+    },
+    {
+      "driver": "Michael Crees",
+      "team": "CarStore Power Maxed Racing",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Árón Taylor-Smith",
+      "team": "Yazoo with Safuu.com Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -145629,7 +145605,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "Dexter Patterson",
+      "team": "Laser Tools Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
     },
     {
       "driver": "James Gornall",
@@ -145638,7 +145625,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Sam Osborne",
+      "team": "Apec Racing with Beavis Morgan",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Jack Butel",
@@ -145647,7 +145645,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "Jade Edwards",
+      "team": "Rich Energy BTC Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Tom Oliphant",
@@ -145656,6 +145665,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -145665,7 +145675,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
+    },
+    {
+      "driver": "Nicolas Hamilton",
+      "team": "Yazoo with Safuu.com Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
     },
     {
       "driver": "Carl Boardley",
@@ -145674,7 +145695,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Rick Parfitt Jr.",
+      "team": "UptonSteel with Euro Car Parts Racing",
+      "races": 26,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
     }
   ],
   "progression": [

@@ -64266,6 +64266,7 @@
       "wins": 6,
       "podiums": 20,
       "poles": 1,
+      "fastestLaps": 10,
       "dnfs": 0
     },
     {
@@ -64275,6 +64276,7 @@
       "wins": 6,
       "podiums": 16,
       "poles": 1,
+      "fastestLaps": 5,
       "dnfs": 4
     },
     {
@@ -64284,6 +64286,7 @@
       "wins": 5,
       "podiums": 16,
       "poles": 1,
+      "fastestLaps": 5,
       "dnfs": 4
     },
     {
@@ -64293,6 +64296,7 @@
       "wins": 3,
       "podiums": 11,
       "poles": 1,
+      "fastestLaps": 3,
       "dnfs": 4
     },
     {
@@ -64301,7 +64305,8 @@
       "races": 24,
       "wins": 4,
       "podiums": 9,
-      "poles": 4,
+      "poles": 2,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
@@ -64310,7 +64315,8 @@
       "races": 30,
       "wins": 2,
       "podiums": 6,
-      "poles": 4,
+      "poles": 3,
+      "fastestLaps": 1,
       "dnfs": 5
     },
     {
@@ -64320,6 +64326,7 @@
       "wins": 2,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 3
     },
     {
@@ -64329,6 +64336,7 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -64338,6 +64346,7 @@
       "wins": 1,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -64347,6 +64356,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -64356,6 +64366,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
@@ -64365,6 +64376,7 @@
       "wins": 1,
       "podiums": 1,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 3
     },
     {
@@ -64374,6 +64386,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -64383,6 +64396,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
     },
     {
@@ -64392,6 +64406,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 11
     },
     {
@@ -64401,6 +64416,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -64410,6 +64426,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -64419,6 +64436,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     }
   ],

@@ -94249,25 +94249,18 @@
       "races": 30,
       "wins": 6,
       "podiums": 14,
-      "poles": 3,
+      "poles": 1,
+      "fastestLaps": 3,
       "dnfs": 1
     },
     {
       "driver": "Jason Plato",
       "team": "RML",
-      "races": 3,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Jason Plato",
-      "team": "Racing Silverline",
-      "races": 27,
-      "wins": 6,
-      "podiums": 15,
+      "races": 30,
+      "wins": 7,
+      "podiums": 16,
       "poles": 4,
+      "fastestLaps": 8,
       "dnfs": 2
     },
     {
@@ -94277,6 +94270,7 @@
       "wins": 5,
       "podiums": 15,
       "poles": 1,
+      "fastestLaps": 5,
       "dnfs": 1
     },
     {
@@ -94286,25 +94280,18 @@
       "wins": 1,
       "podiums": 9,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 5
     },
     {
       "driver": "Mat Jackson",
       "team": "RML",
-      "races": 3,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Mat Jackson",
-      "team": "Racing Silverline",
-      "races": 22,
-      "wins": 3,
-      "podiums": 9,
+      "races": 24,
+      "wins": 4,
+      "podiums": 10,
       "poles": 1,
-      "dnfs": 4
+      "fastestLaps": 4,
+      "dnfs": 3
     },
     {
       "driver": "Rob Collard",
@@ -94313,43 +94300,48 @@
       "wins": 2,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 8
     },
     {
       "driver": "Stephen Jelley",
       "team": "Team RAC",
-      "races": 29,
+      "races": 28,
       "wins": 2,
       "podiums": 5,
       "poles": 0,
-      "dnfs": 5
+      "fastestLaps": 1,
+      "dnfs": 4
     },
     {
       "driver": "Jonathan Adam",
       "team": "Airwaves BMW",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 2,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 1,
+      "dnfs": 3
     },
     {
       "driver": "James Thompson",
       "team": "Team Dynamics",
-      "races": 17,
+      "races": 18,
       "wins": 3,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
       "driver": "Andrew Jordan",
       "team": "VX Racing",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 4,
       "poles": 1,
-      "dnfs": 3
+      "fastestLaps": 1,
+      "dnfs": 4
     },
     {
       "driver": "Adam Jones",
@@ -94358,6 +94350,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -94367,6 +94360,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 6
     },
     {
@@ -94375,115 +94369,88 @@
       "races": 29,
       "wins": 0,
       "podiums": 3,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
       "driver": "Gordon Shedden",
       "team": "Team Dynamics",
-      "races": 2,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Gordon Shedden",
-      "team": "Cartridge World Carbon Zero Racing",
-      "races": 6,
+      "races": 15,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Gordon Shedden",
-      "team": "Club Seat",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 1,
+      "dnfs": 5
     },
     {
       "driver": "James Nash",
       "team": "RML",
-      "races": 8,
+      "races": 15,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 3
+      "fastestLaps": 1,
+      "dnfs": 6
     },
     {
       "driver": "Harry Vaulkhard",
       "team": "Tempus Sport",
-      "races": 13,
+      "races": 28,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Harry Vaulkhard",
-      "team": "bamboo engineering",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Dan Eaves",
       "team": "Cartridge World Carbon Zero Racing",
-      "races": 12,
+      "races": 10,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 6
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "David Pinkney",
       "team": "Team Dynamics",
-      "races": 25,
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 7
+      "fastestLaps": 0,
+      "dnfs": 8
     },
     {
       "driver": "Johnny Herbert",
       "team": "Team Dynamics",
-      "races": 8,
+      "races": 9,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
       "driver": "Anthony Reid",
       "team": "Team RAC",
-      "races": 3,
+      "races": 9,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Tom Onslow-Cole",
       "team": "Team Aon",
-      "races": 4,
+      "races": 12,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Martin Johnson",
-      "team": "Boulevard Team Racing",
-      "races": 13,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -94493,16 +94460,68 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
       "driver": "Alan Morrison",
       "team": "Team Aon",
-      "races": 2,
+      "races": 12,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Martin Johnson",
+      "team": "Boulevard Team Racing",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "John George",
+      "team": "TH Motorsport Racing with JAG",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Matt Hamilton",
+      "team": "TH Motorsport",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Nick Leason",
+      "team": "Team AFM",
+      "races": 9,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Liam McMillan",
+      "team": "Maxtreme",
+      "races": 9,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     }
   ],
   "progression": [

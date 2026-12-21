@@ -977,10 +977,10 @@
               "time": "",
               "gap": "",
               "bestLap": "",
-              "points": 0,
+              "points": 1,
               "fl": false,
               "l": false,
-              "p": false,
+              "p": true,
               "displayTime": "-"
             }
           ]
@@ -142339,7 +142339,8 @@
       "races": 30,
       "wins": 6,
       "podiums": 15,
-      "poles": 3,
+      "poles": 1,
+      "fastestLaps": 4,
       "dnfs": 2
     },
     {
@@ -142348,7 +142349,8 @@
       "races": 30,
       "wins": 4,
       "podiums": 13,
-      "poles": 1,
+      "poles": 0,
+      "fastestLaps": 8,
       "dnfs": 2
     },
     {
@@ -142357,7 +142359,8 @@
       "races": 30,
       "wins": 4,
       "podiums": 9,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 4
     },
     {
@@ -142367,42 +142370,7 @@
       "wins": 3,
       "podiums": 8,
       "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Andrew Jordan",
-      "team": "BMW Pirtek Racing",
-      "races": 30,
-      "wins": 3,
-      "podiums": 4,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Matt Neal",
-      "team": "Halfords Yuasa Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 8,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Aiden Moffat",
-      "team": "Laser Tools Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 2,
-      "poles": 2,
-      "dnfs": 5
-    },
-    {
-      "driver": "Jack Goff",
-      "team": "Eurotech Racing",
-      "races": 30,
-      "wins": 1,
-      "podiums": 7,
-      "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 1
     },
     {
@@ -142412,16 +142380,28 @@
       "wins": 1,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 1
     },
     {
-      "driver": "Jason Plato",
-      "team": "Adrian Flux Subaru Racing",
-      "races": 29,
+      "driver": "Jack Goff",
+      "team": "Eurotech Racing",
+      "races": 30,
       "wins": 1,
-      "podiums": 4,
-      "poles": 0,
-      "dnfs": 3
+      "podiums": 7,
+      "poles": 3,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Matt Neal",
+      "team": "Halfords Yuasa Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 8,
+      "poles": 2,
+      "fastestLaps": 3,
+      "dnfs": 6
     },
     {
       "driver": "Mat Jackson",
@@ -142430,25 +142410,18 @@
       "wins": 1,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 5
     },
     {
-      "driver": "Rob Austin",
-      "team": "Handy Motorsport",
+      "driver": "Andrew Jordan",
+      "team": "BMW Pirtek Racing",
       "races": 30,
-      "wins": 1,
-      "podiums": 2,
+      "wins": 3,
+      "podiums": 4,
       "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "James Cole",
-      "team": "Adrian Flux Subaru Racing",
-      "races": 30,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 8
+      "fastestLaps": 1,
+      "dnfs": 2
     },
     {
       "driver": "Adam Morgan",
@@ -142457,16 +142430,38 @@
       "wins": 0,
       "podiums": 4,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 6
     },
     {
-      "driver": "Tom Chilton",
-      "team": "Power Maxed Racing",
-      "races": 27,
-      "wins": 0,
-      "podiums": 1,
+      "driver": "Rob Austin",
+      "team": "Handy Motorsport",
+      "races": 30,
+      "wins": 1,
+      "podiums": 2,
       "poles": 1,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Jason Plato",
+      "team": "Adrian Flux Subaru Racing",
+      "races": 29,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 1,
+      "fastestLaps": 1,
+      "dnfs": 3
+    },
+    {
+      "driver": "Aiden Moffat",
+      "team": "Laser Tools Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     },
     {
       "driver": "Dave Newsham",
@@ -142475,16 +142470,28 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
-      "driver": "Robert Huff",
+      "driver": "Tom Chilton",
       "team": "Power Maxed Racing",
-      "races": 3,
+      "races": 27,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "James Cole",
+      "team": "Adrian Flux Subaru Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 1,
+      "fastestLaps": 0,
+      "dnfs": 8
     },
     {
       "driver": "Michael Epps",
@@ -142493,16 +142500,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Matt Simpson",
-      "team": "Simpson Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
     },
     {
       "driver": "Josh Cook",
@@ -142511,25 +142510,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
-    },
-    {
-      "driver": "Árón Taylor-Smith",
-      "team": "MG Racing RCIB Insurance",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Martin Depper",
-      "team": "Team Shredded Wheat Racing with DUO",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
     },
     {
       "driver": "Senna Proctor",
@@ -142538,24 +142520,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
-      "driver": "Luke Davenport",
-      "team": "Team Shredded Wheat Racing with DUO",
-      "races": 12,
+      "driver": "Jake Hill",
+      "team": "TAG Racing",
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Stephen Jelley",
-      "team": "Team Parker with Maximum Motorsport",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -142565,6 +142540,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -142574,25 +142550,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Daniel Lloyd",
-      "team": "MG Racing RCIB Insurance",
-      "races": 12,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Josh Price",
-      "team": "A-Plan Academy",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 9
     },
     {
       "driver": "Ant Whorton-Eales",
@@ -142601,25 +142560,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
-      "driver": "Will Burns",
-      "team": "Autoaid/RCIB Insurance Racing",
-      "races": 24,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Jake Hill",
-      "team": "TAG Racing",
+      "driver": "Matt Simpson",
+      "team": "Simpson Racing",
       "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "Robert Huff",
+      "team": "Power Maxed Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     },
     {
       "driver": "Jeff Smith",
@@ -142627,8 +142589,29 @@
       "races": 12,
       "wins": 0,
       "podiums": 0,
-      "poles": 0,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 2
+    },
+    {
+      "driver": "Árón Taylor-Smith",
+      "team": "MG Racing RCIB Insurance",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Martin Depper",
+      "team": "Team Shredded Wheat Racing with DUO",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 3
     },
     {
       "driver": "Rory Butcher",
@@ -142637,6 +142620,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -142646,16 +142630,58 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Dennis Strandberg",
-      "team": "Team Parker with Maximum Motorsport",
-      "races": 3,
+      "driver": "Josh Price",
+      "team": "A-Plan Academy",
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 1,
+      "dnfs": 9
+    },
+    {
+      "driver": "Luke Davenport",
+      "team": "Team Shredded Wheat Racing with DUO",
+      "races": 12,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Daniel Lloyd",
+      "team": "MG Racing RCIB Insurance",
+      "races": 12,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Stephen Jelley",
+      "team": "Team Parker with Maximum Motorsport",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Will Burns",
+      "team": "Autoaid/RCIB Insurance Racing",
+      "races": 24,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     },
     {
       "driver": "Stewart Lines",
@@ -142664,7 +142690,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Dennis Strandberg",
+      "team": "Team Parker with Maximum Motorsport",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     }
   ],
   "progression": [

@@ -140819,49 +140819,24 @@
   ],
   "driverStats": [
     {
-      "driver": "Jason Plato",
-      "team": "Team BMR RCIB Insurance",
-      "races": 30,
-      "wins": 6,
-      "podiums": 10,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
       "driver": "Gordon Shedden",
       "team": "Honda Yuasa Racing",
       "races": 30,
       "wins": 4,
       "podiums": 11,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 2
     },
     {
-      "driver": "Colin Turkington",
+      "driver": "Jason Plato",
       "team": "Team BMR RCIB Insurance",
       "races": 30,
-      "wins": 4,
-      "podiums": 8,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Mat Jackson",
-      "team": "Motorbase Performance",
-      "races": 30,
-      "wins": 4,
-      "podiums": 8,
-      "poles": 0,
-      "dnfs": 15
-    },
-    {
-      "driver": "Rob Collard",
-      "team": "JCT600 Racing with GardX",
-      "races": 30,
-      "wins": 3,
-      "podiums": 7,
-      "poles": 0,
-      "dnfs": 6
+      "wins": 6,
+      "podiums": 10,
+      "poles": 1,
+      "fastestLaps": 5,
+      "dnfs": 1
     },
     {
       "driver": "Matt Neal",
@@ -140870,52 +140845,18 @@
       "wins": 3,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
-      "driver": "Andy Priaulx",
-      "team": "Team IHG Rewards Club",
-      "races": 30,
-      "wins": 2,
-      "podiums": 8,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Sam Tordoff",
-      "team": "JCT600 Racing with GardX",
-      "races": 30,
-      "wins": 2,
-      "podiums": 5,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Adam Morgan",
-      "team": "WIX Racing",
-      "races": 30,
-      "wins": 1,
-      "podiums": 7,
-      "poles": 3,
-      "dnfs": 0
-    },
-    {
-      "driver": "Jack Goff",
-      "team": "MG 888 Racing",
-      "races": 30,
-      "wins": 1,
-      "podiums": 4,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Árón Smith",
+      "driver": "Colin Turkington",
       "team": "Team BMR RCIB Insurance",
-      "races": 28,
-      "wins": 0,
-      "podiums": 6,
-      "poles": 0,
-      "dnfs": 1
+      "races": 30,
+      "wins": 4,
+      "podiums": 8,
+      "poles": 2,
+      "fastestLaps": 2,
+      "dnfs": 2
     },
     {
       "driver": "Andrew Jordan",
@@ -140924,7 +140865,78 @@
       "wins": 0,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Sam Tordoff",
+      "team": "JCT600 Racing with GardX",
+      "races": 30,
+      "wins": 2,
+      "podiums": 5,
+      "poles": 1,
+      "fastestLaps": 3,
+      "dnfs": 3
+    },
+    {
+      "driver": "Adam Morgan",
+      "team": "WIX Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 7,
+      "poles": 0,
+      "fastestLaps": 3,
+      "dnfs": 0
+    },
+    {
+      "driver": "Andy Priaulx",
+      "team": "Team IHG Rewards Club",
+      "races": 30,
+      "wins": 2,
+      "podiums": 8,
+      "poles": 2,
+      "fastestLaps": 1,
+      "dnfs": 6
+    },
+    {
+      "driver": "Jack Goff",
+      "team": "MG 888 Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Rob Collard",
+      "team": "JCT600 Racing with GardX",
+      "races": 30,
+      "wins": 3,
+      "podiums": 7,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Árón Smith",
+      "team": "Team BMR RCIB Insurance",
+      "races": 28,
+      "wins": 0,
+      "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Mat Jackson",
+      "team": "Motorbase Performance",
+      "races": 30,
+      "wins": 4,
+      "podiums": 8,
+      "poles": 3,
+      "fastestLaps": 4,
+      "dnfs": 15
     },
     {
       "driver": "Tom Ingram",
@@ -140932,26 +140944,9 @@
       "races": 30,
       "wins": 0,
       "podiums": 2,
-      "poles": 1,
-      "dnfs": 4
-    },
-    {
-      "driver": "Aiden Moffat",
-      "team": "Laser Tools Racing",
-      "races": 27,
-      "wins": 0,
-      "podiums": 1,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Josh Cook",
-      "team": "Power Maxed Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 1,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Rob Austin",
@@ -140960,16 +140955,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
-      "driver": "Martin Depper",
-      "team": "Eurotech Racing",
+      "driver": "Josh Cook",
+      "team": "Power Maxed Racing",
       "races": 30,
       "wins": 0,
-      "podiums": 0,
+      "podiums": 1,
       "poles": 0,
-      "dnfs": 5
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "Dave Newsham",
@@ -140978,79 +140975,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
-      "driver": "Hunter Abbott",
-      "team": "Exocet AlcoSense",
+      "driver": "Aiden Moffat",
+      "team": "Laser Tools Racing",
       "races": 27,
       "wins": 0,
-      "podiums": 0,
+      "podiums": 1,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 1,
+      "dnfs": 3
     },
     {
-      "driver": "Jeff Smith",
+      "driver": "Martin Depper",
       "team": "Eurotech Racing",
       "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Simon Belcher",
-      "team": "Handy Motorsport",
-      "races": 18,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Mike Bushell",
-      "team": "AmD Tuning.com",
-      "races": 26,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Warren Scott",
-      "team": "Team BMR RCIB Insurance",
-      "races": 24,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "Alex Martin",
-      "team": "Dextra Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 10
-    },
-    {
-      "driver": "Kieran Gallagher",
-      "team": "RCIB Insurance Racing",
-      "races": 17,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
-    },
-    {
-      "driver": "Stewart Lines",
-      "team": "Houseman Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
     },
     {
       "driver": "James Cole",
@@ -141059,7 +141005,48 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 16
+    },
+    {
+      "driver": "Jeff Smith",
+      "team": "Eurotech Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Hunter Abbott",
+      "team": "Exocet AlcoSense",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Warren Scott",
+      "team": "Team BMR RCIB Insurance",
+      "races": 24,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
+    },
+    {
+      "driver": "Mike Bushell",
+      "team": "AmD Tuning.com",
+      "races": 26,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Nick Foster",
@@ -141068,6 +141055,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 27
     },
     {
@@ -141077,6 +141065,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 28
     },
     {
@@ -141086,25 +141075,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 23
-    },
-    {
-      "driver": "Daniel Welch",
-      "team": "Welch Motorsport",
-      "races": 19,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Tony Gilham",
-      "team": "RCIB Insurance Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 25
     },
     {
       "driver": "Alain Menu",
@@ -141113,25 +141085,58 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 28
     },
     {
-      "driver": "Jake Hill",
-      "team": "AmD Tuning.com",
-      "races": 3,
+      "driver": "Simon Belcher",
+      "team": "Handy Motorsport",
+      "races": 18,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Martin Donnelly",
-      "team": "Infiniti Support Our Paras Racing",
+      "driver": "Daniel Welch",
+      "team": "Welch Motorsport",
+      "races": 19,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Kieran Gallagher",
+      "team": "RCIB Insurance Racing",
+      "races": 17,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "Tony Gilham",
+      "team": "RCIB Insurance Racing",
       "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 28
+      "fastestLaps": 0,
+      "dnfs": 25
+    },
+    {
+      "driver": "Alex Martin",
+      "team": "Dextra Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 10
     },
     {
       "driver": "Andy Wilmot",
@@ -141140,6 +141145,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -141149,6 +141155,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 27
     },
     {
@@ -141158,7 +141165,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 27
+    },
+    {
+      "driver": "Martin Donnelly",
+      "team": "Infiniti Support Our Paras Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 28
+    },
+    {
+      "driver": "Stewart Lines",
+      "team": "Houseman Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Derek Palmer Jr.",
@@ -141167,7 +141195,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Nicolas Hamilton",
+      "team": "AmD Tuning.com",
+      "races": 12,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Jake Hill",
+      "team": "AmD Tuning.com",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     }
   ],
   "progression": [

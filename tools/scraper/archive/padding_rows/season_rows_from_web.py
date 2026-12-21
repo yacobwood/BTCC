@@ -28,7 +28,8 @@ the standings table has. Nick Leason's table team follows his rows' book
 entrant ("Team AFM", not Wikipedia's "Team AFM Racing").
 
 driverStats is left alone: in 2009-2012 it follows neither copy's rows (split
-entries, hand-set poles), as non_starters.py found.
+entries, hand-set poles), as non_starters.py found. driver_stats.py rebuilt it
+afterwards.
 
 Edits are made in the text so every other byte stays as it was. The result is
 re-parsed and checked before anything is written. Re-running changes nothing.

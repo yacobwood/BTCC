@@ -82537,6 +82537,7 @@
       "wins": 10,
       "podiums": 17,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
@@ -82546,6 +82547,7 @@
       "wins": 6,
       "podiums": 17,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 0
     },
     {
@@ -82554,7 +82556,8 @@
       "races": 30,
       "wins": 4,
       "podiums": 10,
-      "poles": 5,
+      "poles": 2,
+      "fastestLaps": 5,
       "dnfs": 10
     },
     {
@@ -82564,6 +82567,7 @@
       "wins": 1,
       "podiums": 10,
       "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 4
     },
     {
@@ -82572,7 +82576,8 @@
       "races": 30,
       "wins": 3,
       "podiums": 8,
-      "poles": 6,
+      "poles": 4,
+      "fastestLaps": 4,
       "dnfs": 5
     },
     {
@@ -82582,6 +82587,7 @@
       "wins": 3,
       "podiums": 7,
       "poles": 2,
+      "fastestLaps": 3,
       "dnfs": 5
     },
     {
@@ -82591,6 +82597,7 @@
       "wins": 2,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -82600,6 +82607,7 @@
       "wins": 0,
       "podiums": 4,
       "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 5
     },
     {
@@ -82609,6 +82617,7 @@
       "wins": 0,
       "podiums": 6,
       "poles": 1,
+      "fastestLaps": 3,
       "dnfs": 5
     },
     {
@@ -82618,6 +82627,7 @@
       "wins": 1,
       "podiums": 4,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -82627,6 +82637,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -82636,6 +82647,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -82645,6 +82657,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -82654,6 +82667,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -82663,6 +82677,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -82672,6 +82687,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -82681,6 +82697,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -82690,6 +82707,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 12
     },
     {
@@ -82699,6 +82717,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
     },
     {
@@ -82708,6 +82727,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 11
     },
     {
@@ -82717,6 +82737,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
@@ -82726,16 +82747,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
-    },
-    {
-      "driver": "Erkut Kizilirmak",
-      "team": "Arkas Racing",
-      "races": 26,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
     },
     {
       "driver": "Chris Stockton",
@@ -82744,7 +82757,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
+    },
+    {
+      "driver": "Erkut Kizilirmak",
+      "team": "Arkas Racing",
+      "races": 26,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Simon Blanckley",
@@ -82753,16 +82777,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
-    },
-    {
-      "driver": "Rob Collard",
-      "team": "GR Asia",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 1
     },
     {
       "driver": "Alan Taylor",
@@ -82771,16 +82787,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Nick Leason",
-      "team": "BTC Racing",
-      "races": 5,
+      "driver": "Rob Collard",
+      "team": "GR Asia",
+      "races": 3,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Fiona Leggate",
+      "team": "Boston Bowl/Kartworld",
+      "races": 25,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 11
     },
     {
       "driver": "Rick Kerry",
@@ -82789,7 +82817,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Nick Leason",
+      "team": "BTC Racing",
+      "races": 5,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "Jim Pocklington",
@@ -82798,6 +82837,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -82807,16 +82847,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
-    },
-    {
-      "driver": "Fiona Leggate",
-      "team": "Boston Bowl/Kartworld",
-      "races": 25,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 11
     },
     {
       "driver": "Paul O'Neill",
@@ -82825,6 +82857,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     }
   ],

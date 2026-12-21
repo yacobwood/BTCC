@@ -129968,7 +129968,8 @@
       "races": 30,
       "wins": 7,
       "podiums": 18,
-      "poles": 5,
+      "poles": 2,
+      "fastestLaps": 9,
       "dnfs": 1
     },
     {
@@ -129977,7 +129978,8 @@
       "races": 30,
       "wins": 5,
       "podiums": 17,
-      "poles": 3,
+      "poles": 1,
+      "fastestLaps": 6,
       "dnfs": 0
     },
     {
@@ -129986,17 +129988,9 @@
       "races": 30,
       "wins": 3,
       "podiums": 10,
-      "poles": 4,
+      "poles": 2,
+      "fastestLaps": 2,
       "dnfs": 4
-    },
-    {
-      "driver": "Daniel Rowbottom",
-      "team": "NAPA Racing UK",
-      "races": 30,
-      "wins": 3,
-      "podiums": 8,
-      "poles": 1,
-      "dnfs": 1
     },
     {
       "driver": "Jake Hill",
@@ -130004,79 +129998,18 @@
       "races": 27,
       "wins": 3,
       "podiums": 7,
-      "poles": 3,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Tom Chilton",
-      "team": "Team VERTU",
-      "races": 30,
-      "wins": 2,
-      "podiums": 6,
-      "poles": 3,
-      "dnfs": 5
-    },
-    {
-      "driver": "Josh Cook",
-      "team": "Toyota Gazoo Racing UK with IAA",
-      "races": 24,
-      "wins": 1,
-      "podiums": 4,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Charles Rainford",
-      "team": "LKQ Euro Car Parts Racing with WSR",
-      "races": 30,
-      "wins": 1,
-      "podiums": 3,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Gordon Shedden",
-      "team": "Toyota Gazoo Racing UK with IAA",
-      "races": 30,
-      "wins": 1,
-      "podiums": 3,
-      "poles": 1,
-      "dnfs": 1
-    },
-    {
-      "driver": "Daryl DeLeon",
-      "team": "WSR",
-      "races": 30,
-      "wins": 1,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Mikey Doble",
-      "team": "Motor Parts Direct with Power Maxed Racing",
-      "races": 30,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Daniel Lloyd",
-      "team": "Restart Racing",
-      "races": 29,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 1,
-      "dnfs": 3
-    },
-    {
-      "driver": "Sam Osborne",
+      "driver": "Daniel Rowbottom",
       "team": "NAPA Racing UK",
-      "races": 29,
-      "wins": 1,
-      "podiums": 1,
+      "races": 30,
+      "wins": 3,
+      "podiums": 8,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 1
     },
     {
@@ -130086,7 +130019,38 @@
       "wins": 0,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
+    },
+    {
+      "driver": "Tom Chilton",
+      "team": "Team VERTU",
+      "races": 30,
+      "wins": 2,
+      "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 3,
+      "dnfs": 5
+    },
+    {
+      "driver": "Charles Rainford",
+      "team": "LKQ Euro Car Parts Racing with WSR",
+      "races": 30,
+      "wins": 1,
+      "podiums": 3,
+      "poles": 1,
+      "fastestLaps": 3,
+      "dnfs": 3
+    },
+    {
+      "driver": "Gordon Shedden",
+      "team": "Toyota Gazoo Racing UK with IAA",
+      "races": 30,
+      "wins": 1,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Senna Proctor",
@@ -130095,7 +130059,38 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Aiden Moffat",
+      "team": "LKQ Euro Car Parts Racing with WSR",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Josh Cook",
+      "team": "Toyota Gazoo Racing UK with IAA",
+      "races": 24,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "Daryl DeLeon",
+      "team": "WSR",
+      "races": 30,
+      "wins": 1,
+      "podiums": 2,
+      "poles": 2,
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Chris Smiley",
@@ -130104,16 +130099,58 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
-      "driver": "Aiden Moffat",
-      "team": "LKQ Euro Car Parts Racing with WSR",
-      "races": 30,
+      "driver": "Daniel Lloyd",
+      "team": "Restart Racing",
+      "races": 29,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 3
+    },
+    {
+      "driver": "Sam Osborne",
+      "team": "NAPA Racing UK",
+      "races": 29,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Árón Taylor-Smith",
+      "team": "Toyota Gazoo Racing UK with IAA",
+      "races": 29,
       "wins": 0,
       "podiums": 0,
-      "poles": 2,
-      "dnfs": 0
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 6
+    },
+    {
+      "driver": "Mikey Doble",
+      "team": "Motor Parts Direct with Power Maxed Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "James Dorlin",
+      "team": "Toyota Gazoo Racing UK with IAA",
+      "races": 21,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Dexter Patterson",
@@ -130122,6 +130159,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -130131,6 +130169,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Max Buxton",
+      "team": "Toyota Gazoo Racing UK with IAA",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -130140,16 +130189,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
-    },
-    {
-      "driver": "Michael Crees",
-      "team": "Team VERTU",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Stephen Jelley",
@@ -130158,43 +130199,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
-      "driver": "Nicolas Hamilton",
-      "team": "Powder Monkey Brewing Co with Esidock",
-      "races": 28,
+      "driver": "Michael Crees",
+      "team": "Team VERTU",
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Árón Taylor-Smith",
-      "team": "Toyota Gazoo Racing UK with IAA",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "James Dorlin",
-      "team": "Toyota Gazoo Racing UK with IAA",
-      "races": 21,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Max Buxton",
-      "team": "Toyota Gazoo Racing UK with IAA",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 0,
+      "dnfs": 0
     },
     {
       "driver": "Finn Leslie",
@@ -130203,6 +130219,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -130212,7 +130229,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Nicolas Hamilton",
+      "team": "Powder Monkey Brewing Co with Esidock",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Ryan Bensley",
@@ -130221,6 +130249,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     }
   ],

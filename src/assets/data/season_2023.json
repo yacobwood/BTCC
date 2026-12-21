@@ -135751,34 +135751,8 @@
       "races": 30,
       "wins": 12,
       "podiums": 20,
-      "poles": 10,
-      "dnfs": 3
-    },
-    {
-      "driver": "Jake Hill",
-      "team": "Laser Tools Racing with MB Motorsport",
-      "races": 30,
-      "wins": 6,
-      "podiums": 12,
-      "poles": 3,
-      "dnfs": 0
-    },
-    {
-      "driver": "Colin Turkington",
-      "team": "Team BMW",
-      "races": 30,
-      "wins": 4,
-      "podiums": 7,
-      "poles": 2,
-      "dnfs": 3
-    },
-    {
-      "driver": "Dan Cammish",
-      "team": "NAPA Racing UK",
-      "races": 27,
-      "wins": 3,
-      "podiums": 6,
-      "poles": 5,
+      "poles": 6,
+      "fastestLaps": 12,
       "dnfs": 3
     },
     {
@@ -135788,33 +135762,27 @@
       "wins": 2,
       "podiums": 17,
       "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 0
     },
     {
-      "driver": "Daniel Rowbottom",
-      "team": "NAPA Racing UK",
+      "driver": "Jake Hill",
+      "team": "Laser Tools Racing with MB Motorsport",
       "races": 30,
-      "wins": 1,
-      "podiums": 5,
-      "poles": 1,
-      "dnfs": 4
+      "wins": 6,
+      "podiums": 12,
+      "poles": 0,
+      "fastestLaps": 5,
+      "dnfs": 0
     },
     {
-      "driver": "Rory Butcher",
-      "team": "TOYOTA GAZOO Racing UK",
+      "driver": "Colin Turkington",
+      "team": "Team BMW",
       "races": 30,
-      "wins": 1,
-      "podiums": 2,
+      "wins": 4,
+      "podiums": 7,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Tom Chilton",
-      "team": "Bristol Street Motors with Excelr8",
-      "races": 30,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 3
     },
     {
@@ -135824,6 +135792,37 @@
       "wins": 0,
       "podiums": 5,
       "poles": 0,
+      "fastestLaps": 3,
+      "dnfs": 2
+    },
+    {
+      "driver": "Dan Cammish",
+      "team": "NAPA Racing UK",
+      "races": 27,
+      "wins": 3,
+      "podiums": 6,
+      "poles": 2,
+      "fastestLaps": 1,
+      "dnfs": 3
+    },
+    {
+      "driver": "Daniel Rowbottom",
+      "team": "NAPA Racing UK",
+      "races": 30,
+      "wins": 1,
+      "podiums": 5,
+      "poles": 1,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Ricky Collard",
+      "team": "TOYOTA GAZOO Racing UK",
+      "races": 30,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -135832,17 +135831,19 @@
       "races": 30,
       "wins": 0,
       "podiums": 4,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Andrew Watson",
-      "team": "CarStore Power Maxed Racing",
+      "driver": "Rory Butcher",
+      "team": "TOYOTA GAZOO Racing UK",
       "races": 30,
-      "wins": 0,
+      "wins": 1,
       "podiums": 2,
       "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Árón Taylor-Smith",
@@ -135851,15 +135852,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Bobby Thompson",
-      "team": "Go-Fix with Autoaid Breakdown",
-      "races": 20,
-      "wins": 0,
-      "podiums": 2,
-      "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 5
     },
     {
@@ -135869,16 +135862,38 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Ricky Collard",
-      "team": "TOYOTA GAZOO Racing UK",
+      "driver": "Daniel Lloyd",
+      "team": "Autobrite Direct with Millers Oils",
       "races": 30,
       "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Tom Chilton",
+      "team": "Bristol Street Motors with Excelr8",
+      "races": 30,
+      "wins": 1,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Andrew Watson",
+      "team": "CarStore Power Maxed Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Aiden Moffat",
@@ -135887,6 +135902,27 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Bobby Thompson",
+      "team": "Go-Fix with Autoaid Breakdown",
+      "races": 20,
+      "wins": 0,
+      "podiums": 2,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "Ronan Pearson",
+      "team": "Bristol Street Motors with Excelr8",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
@@ -135896,7 +135932,18 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Mikey Doble",
+      "team": "CarStore Power Maxed Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 1,
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "George Gamble",
@@ -135905,6 +135952,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
@@ -135914,61 +135962,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "Will Powell",
-      "team": "One Motorsport with Starline Racing",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Daniel Lloyd",
-      "team": "Autobrite Direct with Millers Oils",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 1,
-      "dnfs": 3
-    },
-    {
-      "driver": "Mikey Doble",
-      "team": "CarStore Power Maxed Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Nicolas Hamilton",
-      "team": "Go-Fix with Autoaid Breakdown",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Jack Butel",
-      "team": "Go-Fix with Autoaid Breakdown",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Ronan Pearson",
-      "team": "Bristol Street Motors with Excelr8",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
     },
     {
       "driver": "Michael Crees",
@@ -135977,7 +135972,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Nicolas Hamilton",
+      "team": "Go-Fix with Autoaid Breakdown",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Daryl DeLeon",
@@ -135986,6 +135992,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -135995,6 +136002,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
@@ -136004,7 +136012,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Will Powell",
+      "team": "One Motorsport with Starline Racing",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Jack Butel",
+      "team": "Go-Fix with Autoaid Breakdown",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Nick Halstead",
@@ -136013,6 +136042,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -136022,6 +136052,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
     }
   ],

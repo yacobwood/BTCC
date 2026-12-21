@@ -96924,7 +96924,8 @@
       "wins": 8,
       "podiums": 16,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 8,
+      "dnfs": 4
     },
     {
       "driver": "Matt Neal",
@@ -96933,6 +96934,7 @@
       "wins": 5,
       "podiums": 15,
       "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
@@ -96942,6 +96944,7 @@
       "wins": 6,
       "podiums": 16,
       "poles": 5,
+      "fastestLaps": 7,
       "dnfs": 6
     },
     {
@@ -96951,6 +96954,7 @@
       "wins": 1,
       "podiums": 9,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 3
     },
     {
@@ -96960,6 +96964,7 @@
       "wins": 3,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -96969,6 +96974,7 @@
       "wins": 0,
       "podiums": 7,
       "poles": 1,
+      "fastestLaps": 7,
       "dnfs": 2
     },
     {
@@ -96978,6 +96984,7 @@
       "wins": 3,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 8
     },
     {
@@ -96987,6 +96994,7 @@
       "wins": 1,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -96996,16 +97004,18 @@
       "wins": 2,
       "podiums": 6,
       "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 9
     },
     {
       "driver": "Frank Wrathall",
       "team": "Dynojet",
-      "races": 28,
+      "races": 27,
       "wins": 1,
       "podiums": 3,
       "poles": 1,
-      "dnfs": 7
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Nick Foster",
@@ -97014,25 +97024,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
       "driver": "Jeff Smith",
       "team": "Pirtek Racing",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 5
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Rob Austin",
       "team": "www.wixracing.co.uk",
-      "races": 23,
+      "races": 22,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 6
+      "fastestLaps": 0,
+      "dnfs": 5
     },
     {
       "driver": "Lea Wood",
@@ -97041,6 +97054,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -97050,7 +97064,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 10
+      "fastestLaps": 0,
+      "dnfs": 9
     },
     {
       "driver": "Andy Neate",
@@ -97059,34 +97074,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
       "driver": "Tony Gilham",
       "team": "Team HARD.",
-      "races": 14,
+      "races": 24,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Tony Gilham",
-      "team": "Team HARD.",
-      "races": 9,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
+      "fastestLaps": 0,
+      "dnfs": 10
     },
     {
       "driver": "Ollie Jackson",
       "team": "AmD Tuning.com",
-      "races": 27,
+      "races": 25,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 9
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Adam Morgan",
@@ -97094,8 +97103,9 @@
       "races": 28,
       "wins": 0,
       "podiums": 0,
-      "poles": 1,
-      "dnfs": 12
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 14
     },
     {
       "driver": "Will Bratt",
@@ -97104,6 +97114,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -97113,16 +97124,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
       "driver": "Paul O'Neill",
       "team": "Speedworks Motorsport",
-      "races": 4,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Chris James",
@@ -97131,6 +97144,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -97140,43 +97154,48 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
       "driver": "Tony Hughes",
       "team": "Speedworks Motorsport",
-      "races": 22,
+      "races": 24,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
       "driver": "Robb Holland",
       "team": "Team HARD.",
-      "races": 5,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "Aaron Williamson",
       "team": "Team HARD.",
-      "races": 3,
+      "races": 2,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "John Thorne",
       "team": "Thorney Motorsport",
-      "races": 0,
+      "races": 3,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 1
     }
   ],
   "progression": [

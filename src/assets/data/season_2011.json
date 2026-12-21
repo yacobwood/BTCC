@@ -110177,6 +110177,7 @@
       "wins": 7,
       "podiums": 13,
       "poles": 3,
+      "fastestLaps": 6,
       "dnfs": 2
     },
     {
@@ -110185,8 +110186,9 @@
       "races": 30,
       "wins": 6,
       "podiums": 13,
-      "poles": 4,
-      "dnfs": 1
+      "poles": 2,
+      "fastestLaps": 2,
+      "dnfs": 2
     },
     {
       "driver": "Jason Plato",
@@ -110195,6 +110197,7 @@
       "wins": 8,
       "podiums": 12,
       "poles": 4,
+      "fastestLaps": 5,
       "dnfs": 5
     },
     {
@@ -110204,6 +110207,7 @@
       "wins": 4,
       "podiums": 10,
       "poles": 0,
+      "fastestLaps": 7,
       "dnfs": 5
     },
     {
@@ -110213,6 +110217,7 @@
       "wins": 1,
       "podiums": 9,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 0
     },
     {
@@ -110222,7 +110227,8 @@
       "wins": 1,
       "podiums": 7,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Tom Chilton",
@@ -110230,16 +110236,18 @@
       "races": 30,
       "wins": 2,
       "podiums": 3,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
       "driver": "Rob Collard",
       "team": "WSR",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -110249,6 +110257,7 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
@@ -110258,79 +110267,68 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
       "driver": "Tom Boardman",
       "team": "Special Tuning Racing",
-      "races": 26,
+      "races": 28,
       "wins": 1,
       "podiums": 3,
       "poles": 0,
-      "dnfs": 10
+      "fastestLaps": 1,
+      "dnfs": 12
     },
     {
       "driver": "Frank Wrathall",
       "team": "Dynojet",
-      "races": 14,
+      "races": 26,
       "wins": 0,
       "podiums": 4,
       "poles": 0,
-      "dnfs": 3
+      "fastestLaps": 2,
+      "dnfs": 12
     },
     {
       "driver": "Tom Onslow-Cole",
       "team": "Team Aon",
-      "races": 7,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Tom Onslow-Cole",
-      "team": "Team Aon",
-      "races": 18,
+      "races": 28,
       "wins": 0,
       "podiums": 2,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Nick Foster",
       "team": "WSR",
-      "races": 25,
+      "races": 30,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Dave Newsham",
-      "team": "Special Tuning Racing",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
       "driver": "Dave Newsham",
       "team": "Special Tuning Racing",
-      "races": 21,
+      "races": 27,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
+      "fastestLaps": 1,
+      "dnfs": 6
     },
     {
       "driver": "Rob Austin",
       "team": "Rob Austin Racing",
-      "races": 14,
+      "races": 25,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 5
+      "fastestLaps": 1,
+      "dnfs": 12
     },
     {
       "driver": "Jeff Smith",
@@ -110339,61 +110337,68 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
       "driver": "Andy Neate",
       "team": "Team Aon",
-      "races": 20,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 7
+      "fastestLaps": 0,
+      "dnfs": 8
     },
     {
       "driver": "Tony Gilham",
       "team": "Geoff Steel with Collins Contractors",
-      "races": 18,
+      "races": 27,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Tony Gilham",
-      "team": "Geoff Steel with Collins Contractors",
-      "races": 9,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Lea Wood",
       "team": "Central Group Racing",
-      "races": 16,
+      "races": 15,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Liam Griffin",
       "team": "Airwaves Racing",
-      "races": 25,
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 5
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Daniel Welch",
       "team": "Welch Motorsport",
-      "races": 2,
+      "races": 15,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Árón Taylor-Smith",
+      "team": "888 with Collins Contractors",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Michael Caine",
@@ -110402,25 +110407,98 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "Árón Taylor-Smith",
-      "team": "888 with Collins Contractors",
-      "races": 888,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "James Thompson",
       "team": "Airwaves Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "John George",
+      "team": "GoMobileUK.com tech-speed",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
+    },
+    {
+      "driver": "Chris Swanwick",
+      "team": "Rob Austin Racing",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Ollie Jackson",
+      "team": "888 with Collins Contractors",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Tony Hughes",
+      "team": "Speedworks Motorsport",
+      "races": 17,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "John Thorne",
+      "team": "Thorney Motorsport",
       "races": 1,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Chris James",
+      "team": "Team ES Racing.com",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Shaun Hollamby",
+      "team": "AmD Milltek Racing.com",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Martin Byford",
+      "team": "AmD Milltek Racing.com",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     }
   ],
   "progression": [

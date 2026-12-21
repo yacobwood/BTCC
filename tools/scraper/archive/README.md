@@ -405,7 +405,7 @@ Result: 23 bundled rows (22 in 2009) and 9 website rows removed. Career DNFs
 in `data/driver_careers.json` drop for nine 2009 drivers (Mat Jackson 6 to
 3, James Nash 9 to 6) and Martin Johnson in 2010. `data/drivers.json` Tom
 Chilton 2009 DNFs go from 7 to 6, the bundled season's own count.
-driverStats in 2009-2012 doesn't follow the rows and is left alone. Rows with
+driverStats in 2009-2012 doesn't follow the rows and is left alone (rebuilt later by `driver_stats.py`). Rows with
 a place or points the book doesn't print (class results in 2009-2011) are a
 different fault and stay (2009-2011's went with `season_rows_from_web.py`). Re-running changes nothing.
 Usage (dry run without `--write`):
@@ -475,7 +475,7 @@ Result: all 30 races rewritten, 7 rows dropped. 55 rows changed points and
 15 moved place. Every driver's race points add up to the official total. The
 fastest lap moves to Rob Collard in round 1 Race 1 and to Jonathan Adam in
 Race 3, as the book's fastest lap lines print. driverStats is left alone
-(see `non_starters.py`). The script checks the renderer reproduces every race
+(see `non_starters.py`) until `driver_stats.py` below. The script checks the renderer reproduces every race
 before it edits, then that the bundled races equal the website races and the
 points add up. Re-running changes nothing.
 
@@ -499,3 +499,39 @@ Aron Taylor-Smith's two round 1 retirements come in. Round 1 fastest laps
 follow the book (Onslow-Cole in Race 1, Plato in Races 2 and 3). 28 races
 rewritten, most only to list the non-finishers in the book's order.
 Usage (dry run without `--write`): `python3 -I season_rows_from_web.py [YEAR...] --write`.
+
+## padding_rows/driver_stats.py
+
+One-off, run 2026-12-21 after `season_rows_from_web.py`. Every bundled
+season's `driverStats` (the Results screen's Stats tab) is rebuilt:
+- One entry per driver who has a race row, in the standings table's order
+  with its team. Drivers the table lacks come last with the team of their
+  last row. Split entries are merged (2009 Jason Plato under "RML" and
+  "Racing Silverline", 2013 Will Bratt) and missing ones added (John George
+  in 2009-2011 and 2021 guest Andrew Jordan among them).
+- New field `fastestLaps` (the column read 0 for every past season) from
+  the rows' `fl` flags. The rows give wins and podiums too.
+- Poles count one a round, the first flagged row of the round's races, as
+  `career_stats.compute_year_standings` does. The stored totals ran from 6 to
+  26 for 10 rounds.
+- Races and DNFs come from the rows in 2009-2012 (equal to the book-checked
+  website copies). Other seasons keep their stored counts summed over a
+  driver's entries, since `padding_rows.py` and the scripts after it set them
+  to the book's own count where the rows agreed with the book. A driver with
+  no stored entry takes the rows' count.
+
+The pole flags were read against each book's qualifying classification
+(the combined classification when qualifying ran in parts). They agree in 215
+of 219 rounds. At 2017 Donington the book's fastest qualifier (Ashley Sutton)
+had times disallowed for track limits and the official championship table
+gives the bonus point to Rob Austin, who has the flag. `POLE_FIXES` moves the
+other three. The official table confirms each: the pole sitter's Race 1 cell
+carries the bonus point. 2014 Knockhill goes to Colin Turkington (fastest
+before an 8-place grid penalty) from Sam Tordoff. 2016 Silverstone goes to
+Ashley Sutton from Tom Ingram. Jeff Smith gets 2017 Brands Hatch Indy, which
+had no flag. Those rows' Race 1 points follow the official cells in both
+copies (the website copies carry no flags). Fastest lap flags are missing
+from 18 races (2015 has five) and 2005 Brands Hatch Race 3 has two, so the
+column is a floor there. Same text edit and checks as the scripts above.
+Re-running changes nothing.
+Usage (dry run without `--write`): `python3 -I driver_stats.py [YEAR...] --write`.

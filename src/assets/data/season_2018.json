@@ -154415,13 +154415,14 @@
   ],
   "driverStats": [
     {
-      "driver": "Ashley Sutton",
-      "team": "Adrian Flux Subaru Racing",
+      "driver": "Colin Turkington",
+      "team": "Team BMW",
       "races": 30,
-      "wins": 6,
-      "podiums": 8,
-      "poles": 3,
-      "dnfs": 1
+      "wins": 1,
+      "podiums": 10,
+      "poles": 0,
+      "fastestLaps": 4,
+      "dnfs": 2
     },
     {
       "driver": "Tom Ingram",
@@ -154430,61 +154431,28 @@
       "wins": 3,
       "podiums": 9,
       "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 3
     },
     {
-      "driver": "Adam Morgan",
-      "team": "Mac Tools with Ciceley Motorsport",
+      "driver": "Tom Chilton",
+      "team": "Team Shredded Wheat Racing with Gallagher",
       "races": 30,
-      "wins": 3,
+      "wins": 1,
       "podiums": 6,
-      "poles": 3,
-      "dnfs": 4
-    },
-    {
-      "driver": "Dan Cammish",
-      "team": "Halfords Yuasa Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 7,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 1
     },
     {
-      "driver": "Josh Cook",
-      "team": "Power Maxed TAG Racing",
+      "driver": "Ashley Sutton",
+      "team": "Adrian Flux Subaru Racing",
       "races": 30,
-      "wins": 2,
-      "podiums": 6,
-      "poles": 3,
-      "dnfs": 4
-    },
-    {
-      "driver": "Matt Neal",
-      "team": "Halfords Yuasa Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 6,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Jack Goff",
-      "team": "WIX Racing with Eurotech",
-      "races": 30,
-      "wins": 2,
-      "podiums": 5,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Colin Turkington",
-      "team": "Team BMW",
-      "races": 30,
-      "wins": 1,
-      "podiums": 10,
-      "poles": 0,
-      "dnfs": 2
+      "wins": 6,
+      "podiums": 8,
+      "poles": 1,
+      "fastestLaps": 3,
+      "dnfs": 1
     },
     {
       "driver": "Andrew Jordan",
@@ -154493,25 +154461,68 @@
       "wins": 1,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Tom Chilton",
-      "team": "Team Shredded Wheat Racing with Gallagher",
+      "driver": "Josh Cook",
+      "team": "Power Maxed TAG Racing",
       "races": 30,
-      "wins": 1,
+      "wins": 2,
       "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 2,
+      "dnfs": 4
+    },
+    {
+      "driver": "Adam Morgan",
+      "team": "Mac Tools with Ciceley Motorsport",
+      "races": 30,
+      "wins": 3,
+      "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 2,
+      "dnfs": 4
+    },
+    {
+      "driver": "Jack Goff",
+      "team": "WIX Racing with Eurotech",
+      "races": 30,
+      "wins": 2,
+      "podiums": 5,
       "poles": 2,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Matt Neal",
+      "team": "Halfords Yuasa Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 2,
+      "dnfs": 3
+    },
+    {
+      "driver": "Dan Cammish",
+      "team": "Halfords Yuasa Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 7,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Aiden Moffat",
-      "team": "Laser Tools Racing",
-      "races": 30,
+      "driver": "Sam Tordoff",
+      "team": "Team GardX Racing with Motorbase",
+      "races": 29,
       "wins": 1,
-      "podiums": 3,
+      "podiums": 2,
       "poles": 1,
-      "dnfs": 3
+      "fastestLaps": 1,
+      "dnfs": 5
     },
     {
       "driver": "Senna Proctor",
@@ -154520,6 +154531,7 @@
       "wins": 1,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -154529,43 +154541,8 @@
       "wins": 1,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
-    },
-    {
-      "driver": "Sam Tordoff",
-      "team": "Team GardX Racing with Motorbase",
-      "races": 29,
-      "wins": 1,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Matt Simpson",
-      "team": "Simpson Racing",
-      "races": 28,
-      "wins": 1,
-      "podiums": 2,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Rob Collard",
-      "team": "Team BMW",
-      "races": 17,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Daniel Lloyd",
-      "team": "BTC Norlin Racing",
-      "races": 21,
-      "wins": 1,
-      "podiums": 1,
-      "poles": 1,
-      "dnfs": 2
     },
     {
       "driver": "Rob Austin",
@@ -154574,7 +154551,58 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "Matt Simpson",
+      "team": "Simpson Racing",
+      "races": 28,
+      "wins": 1,
+      "podiums": 2,
+      "poles": 1,
+      "fastestLaps": 1,
+      "dnfs": 4
+    },
+    {
+      "driver": "Aiden Moffat",
+      "team": "Laser Tools Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Rory Butcher",
+      "team": "AmD with Autoaid/RCIB Insurance Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "Daniel Lloyd",
+      "team": "BTC Norlin Racing",
+      "races": 21,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "Rob Collard",
+      "team": "Team BMW",
+      "races": 17,
+      "wins": 1,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Brett Smith",
@@ -154582,44 +154610,9 @@
       "races": 30,
       "wins": 0,
       "podiums": 1,
-      "poles": 0,
+      "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 7
-    },
-    {
-      "driver": "Ollie Jackson",
-      "team": "AmD with Cobra Exhausts",
-      "races": 30,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Jason Plato",
-      "team": "Adrian Flux Subaru Racing",
-      "races": 29,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Jake Hill",
-      "team": "Trade Price Cars with Brisky Racing",
-      "races": 15,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Ricky Collard",
-      "team": "Team BMW",
-      "races": 12,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 1
     },
     {
       "driver": "James Cole",
@@ -154628,15 +154621,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Rory Butcher",
-      "team": "AmD with Autoaid/RCIB Insurance Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -154646,69 +154631,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
-      "driver": "James Nash",
-      "team": "BTC Norlin Racing",
-      "races": 9,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Tom Boardman",
-      "team": "AmD with Autoaid/RCIB Insurance Racing",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Bobby Thompson",
-      "team": "Team HARD. with Trade Price Cars",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 8
-    },
-    {
-      "driver": "Michael Caine",
-      "team": "Team HARD. with Trade Price Cars",
-      "races": 20,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Stephen Jelley",
-      "team": "Team Parker Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 11
-    },
-    {
-      "driver": "Josh Price",
-      "team": "Autoglym Academy Racing",
-      "races": 15,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Sam Smelt",
+      "driver": "Ollie Jackson",
       "team": "AmD with Cobra Exhausts",
       "races": 30,
       "wins": 0,
-      "podiums": 0,
+      "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -154718,7 +154651,58 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "Ricky Collard",
+      "team": "Team BMW",
+      "races": 12,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Jake Hill",
+      "team": "Trade Price Cars with Brisky Racing",
+      "races": 15,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Jason Plato",
+      "team": "Adrian Flux Subaru Racing",
+      "races": 29,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Bobby Thompson",
+      "team": "Team HARD. with Trade Price Cars",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 8
+    },
+    {
+      "driver": "Tom Boardman",
+      "team": "AmD with Autoaid/RCIB Insurance Racing",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Ant Whorton-Eales",
@@ -154727,7 +154711,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "James Nash",
+      "team": "BTC Norlin Racing",
+      "races": 9,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Stephen Jelley",
+      "team": "Team Parker Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 11
     },
     {
       "driver": "Glynn Geddie",
@@ -154736,7 +154741,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Michael Caine",
+      "team": "Team HARD. with Trade Price Cars",
+      "races": 20,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Daniel Welch",
@@ -154745,16 +154761,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Ollie Pidgley",
-      "team": "Trade Price Cars with Brisky Racing",
-      "races": 11,
+      "driver": "Sam Smelt",
+      "team": "AmD with Cobra Exhausts",
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 4
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Josh Price",
+      "team": "Autoglym Academy Racing",
+      "races": 15,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     },
     {
       "driver": "Ethan Hammerton",
@@ -154763,15 +154791,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Josh Caygill",
-      "team": "AmD with Autoaid/RCIB Insurance Racing",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -154781,6 +154801,27 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Ollie Pidgley",
+      "team": "Trade Price Cars with Brisky Racing",
+      "races": 11,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Josh Caygill",
+      "team": "AmD with Autoaid/RCIB Insurance Racing",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     }
   ],

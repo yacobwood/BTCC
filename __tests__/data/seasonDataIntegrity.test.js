@@ -944,29 +944,114 @@ describe('Season data integrity', () => {
       });
     });
 
-    // A season some drivers split into two driverStats entries (team change or
-    // class): no entry may claim the whole season, which would count it twice
-    // (2013 Will Bratt had 26 races in each entry until 2026-12-20).
-    it('no split driverStats entry claims the driver\'s whole season', () => {
-      const bad = [];
-      for (const year of SEASONS) {
-        const season = require(`../../src/assets/data/season_${year}.json`);
+    // driverStats feeds the Results screen's Stats tab. Rebuilt 2026-12-21 by
+    // tools/scraper/archive/padding_rows/driver_stats.py: before that no entry
+    // had fastestLaps (the column read 0 for every past season), poles followed
+    // no rule and some drivers had two entries or none.
+    describe('driverStats (the Stats tab)', () => {
+      const STATS_RACES = new Set(['Race 1', 'Race 2', 'Race 3']);
+      const season = y => require(`../../src/assets/data/season_${y}.json`);
+      function fromRows(y) {
         const rows = {};
-        for (const r of season.rounds) {
+        const get = d => (rows[d] = rows[d] || {races: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnfs: 0});
+        for (const r of season(y).rounds) {
+          let pole = null;
           for (const race of r.races) {
-            if (!RACE_LABELS.has(race.label) || race.label === 'Qualifying Race') continue;
-            for (const x of race.results) rows[x.driver] = (rows[x.driver] || 0) + 1;
+            if (!STATS_RACES.has(race.label)) continue;
+            for (const x of race.results) {
+              const s = get(x.driver);
+              s.races++;
+              if (x.pos === 1) s.wins++;
+              if (x.pos >= 1 && x.pos <= 3) s.podiums++;
+              if (x.fl) s.fastestLaps++;
+              if (!x.pos) s.dnfs++;
+              if (x.p && !pole) pole = x.driver;
+            }
+          }
+          if (pole) get(pole).poles++;
+        }
+        return rows;
+      }
+
+      it('one entry per driver with a race row: standings drivers first, in table order', () => {
+        const bad = [];
+        for (const y of SEASONS) {
+          const names = season(y).driverStats.map(e => e.driver);
+          const rows = Object.keys(fromRows(y));
+          const table = season(y).drivers.map(d => d.name).filter(n => rows.includes(n));
+          if (new Set(names).size !== names.length) bad.push(`${y}: a driver has two entries`);
+          if ([...names].sort().join() !== [...rows].sort().join()) bad.push(`${y}: entries differ from the race rows' drivers`);
+          if (names.slice(0, table.length).join() !== table.join()) bad.push(`${y}: not in standings order`);
+        }
+        expect(bad).toEqual([]);
+      });
+
+      it('every entry carries the fields the Stats tab draws, fastest laps included', () => {
+        for (const y of SEASONS) {
+          for (const e of season(y).driverStats) {
+            expect(Object.keys(e)).toEqual(['driver', 'team', 'races', 'wins', 'podiums', 'poles', 'fastestLaps', 'dnfs']);
           }
         }
-        const entries = {};
-        for (const e of season.driverStats || []) (entries[e.driver] = entries[e.driver] || []).push(e);
-        for (const [name, list] of Object.entries(entries)) {
-          if (list.length > 1 && list.some(e => e.races >= rows[name])) bad.push(`${year} ${name}`);
+      });
+
+      it('wins, podiums, fastest laps and poles (one a round) follow the race rows', () => {
+        const bad = [];
+        for (const y of SEASONS) {
+          const rows = fromRows(y);
+          for (const e of season(y).driverStats) {
+            for (const k of ['wins', 'podiums', 'poles', 'fastestLaps']) {
+              if (e[k] !== rows[e.driver][k]) bad.push(`${y} ${e.driver} ${k}: ${e[k]} vs rows ${rows[e.driver][k]}`);
+            }
+          }
+          const poles = season(y).driverStats.reduce((n, e) => n + e.poles, 0);
+          if (poles !== season(y).rounds.length) bad.push(`${y}: ${poles} poles for ${season(y).rounds.length} rounds`);
         }
-      }
-      expect(bad).toEqual([]);
-      const bratt = require('../../src/assets/data/season_2013.json').driverStats.filter(e => e.driver === 'Will Bratt');
-      expect(bratt.map(e => [e.races, e.dnfs])).toEqual([[9, 1], [17, 7]]);
+        expect(bad).toEqual([]);
+      });
+
+      it('2009-2012 races and DNFs follow the book-checked race rows', () => {
+        const bad = [];
+        for (const y of [2009, 2010, 2011, 2012]) {
+          const rows = fromRows(y);
+          for (const e of season(y).driverStats) {
+            if (e.races !== rows[e.driver].races || e.dnfs !== rows[e.driver].dnfs) bad.push(`${y} ${e.driver}`);
+          }
+        }
+        expect(bad).toEqual([]);
+        const stat = (y, name) => season(y).driverStats.find(e => e.driver === name);
+        expect(stat(2009, 'Jason Plato')).toMatchObject({races: 30, wins: 7, poles: 4, fastestLaps: 8});
+        expect(stat(2009, 'John George')).toMatchObject({races: 29, dnfs: 6});
+        expect(stat(2011, 'Árón Taylor-Smith')).toMatchObject({races: 3, dnfs: 1});
+      });
+
+      // 2013 Will Bratt (WIX Racing then Rob Austin Racing) had 26 races in
+      // each of his two entries until 2026-12-20, then 9 and 17: now one entry.
+      it('a driver who changed team keeps one entry for the whole season', () => {
+        expect(season(2013).driverStats.filter(e => e.driver === 'Will Bratt')
+          .map(e => [e.team, e.races, e.dnfs])).toEqual([['Rob Austin Racing', 26, 8]]);
+      });
+
+      // The pole flags agree with the books' qualifying classification in 215
+      // of 219 rounds. Three were wrong: the official championship table gives
+      // the pole sitter's bonus point in Race 1.
+      it('pole flags and Race 1 points follow the books where the archive had them wrong', () => {
+        const race1 = (file, round) => require(file).rounds.find(r => r.round === round)
+          .races.find(x => x.label === 'Race 1').results;
+        const CASES = [
+          [2014, 7, 'Colin Turkington', {'Colin Turkington': 1, 'Sam Tordoff': 2}],
+          [2016, 9, 'Ashley Sutton', {'Ashley Sutton': 1, 'Tom Ingram': 21}],
+          [2017, 1, 'Jeff Smith', {'Jeff Smith': 1}],
+        ];
+        for (const [y, round, pole, points] of CASES) {
+          const bundled = race1(`../../src/assets/data/season_${y}.json`, round);
+          expect(bundled.filter(x => x.p).map(x => x.driver)).toEqual([pole]);
+          for (const file of [`../../src/assets/data/season_${y}.json`, `../../data/results${y}.json`]) {
+            for (const [name, pts] of Object.entries(points)) {
+              expect([name, race1(file, round).find(x => x.driver === name).points]).toEqual([name, pts]);
+            }
+          }
+        }
+      });
     });
 
     // 2004-2009 fake DNF rows (pos 0 for a driver who did not take part) cut

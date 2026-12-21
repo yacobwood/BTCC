@@ -116241,22 +116241,24 @@
   ],
   "driverStats": [
     {
-      "driver": "Colin Turkington",
-      "team": "Team BMW",
-      "races": 27,
-      "wins": 5,
-      "podiums": 13,
-      "poles": 3,
-      "dnfs": 2
-    },
-    {
       "driver": "Ashley Sutton",
       "team": "Laser Tools Racing",
       "races": 27,
       "wins": 5,
       "podiums": 10,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 10,
       "dnfs": 0
+    },
+    {
+      "driver": "Colin Turkington",
+      "team": "Team BMW",
+      "races": 27,
+      "wins": 5,
+      "podiums": 13,
+      "poles": 2,
+      "fastestLaps": 3,
+      "dnfs": 2
     },
     {
       "driver": "Dan Cammish",
@@ -116264,7 +116266,8 @@
       "races": 27,
       "wins": 4,
       "podiums": 10,
-      "poles": 6,
+      "poles": 2,
+      "fastestLaps": 3,
       "dnfs": 1
     },
     {
@@ -116273,7 +116276,8 @@
       "races": 27,
       "wins": 3,
       "podiums": 11,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 4,
       "dnfs": 3
     },
     {
@@ -116282,25 +116286,8 @@
       "races": 27,
       "wins": 3,
       "podiums": 8,
-      "poles": 3,
-      "dnfs": 3
-    },
-    {
-      "driver": "Josh Cook",
-      "team": "BTC Racing",
-      "races": 27,
-      "wins": 3,
-      "podiums": 4,
-      "poles": 3,
-      "dnfs": 3
-    },
-    {
-      "driver": "Ollie Jackson",
-      "team": "Motorbase Performance",
-      "races": 27,
-      "wins": 2,
-      "podiums": 3,
-      "poles": 0,
+      "poles": 2,
+      "fastestLaps": 2,
       "dnfs": 3
     },
     {
@@ -116309,17 +116296,9 @@
       "races": 27,
       "wins": 1,
       "podiums": 4,
-      "poles": 1,
-      "dnfs": 1
-    },
-    {
-      "driver": "Adam Morgan",
-      "team": "Carlube TripleR Racing with Mac Tools",
-      "races": 27,
-      "wins": 1,
-      "podiums": 3,
       "poles": 0,
-      "dnfs": 3
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Jake Hill",
@@ -116328,7 +116307,38 @@
       "wins": 0,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Adam Morgan",
+      "team": "Carlube TripleR Racing with Mac Tools",
+      "races": 27,
+      "wins": 1,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Josh Cook",
+      "team": "BTC Racing",
+      "races": 27,
+      "wins": 3,
+      "podiums": 4,
+      "poles": 1,
+      "fastestLaps": 4,
+      "dnfs": 3
+    },
+    {
+      "driver": "Tom Chilton",
+      "team": "BTC Racing",
+      "races": 27,
+      "wins": 0,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Matt Neal",
@@ -116337,33 +116347,17 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
-      "driver": "Tom Chilton",
-      "team": "BTC Racing",
+      "driver": "Ollie Jackson",
+      "team": "Motorbase Performance",
       "races": 27,
-      "wins": 0,
+      "wins": 2,
       "podiums": 3,
-      "poles": 1,
-      "dnfs": 1
-    },
-    {
-      "driver": "Chris Smiley",
-      "team": "Excelr8 Motorsport",
-      "races": 27,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 2,
-      "dnfs": 1
-    },
-    {
-      "driver": "Stephen Jelley",
-      "team": "Team Parker Racing",
-      "races": 27,
-      "wins": 0,
-      "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -116373,25 +116367,18 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Sam Osborne",
-      "team": "MB Motorsport accelerated by Blue Square",
+      "driver": "Chris Smiley",
+      "team": "Excelr8 Motorsport",
       "races": 27,
       "wins": 0,
-      "podiums": 0,
+      "podiums": 1,
       "poles": 0,
-      "dnfs": 8
-    },
-    {
-      "driver": "Bobby Thompson",
-      "team": "GKR TradePriceCars.com",
-      "races": 21,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 1,
-      "dnfs": 4
+      "fastestLaps": 0,
+      "dnfs": 1
     },
     {
       "driver": "Aiden Moffat",
@@ -116399,8 +116386,19 @@
       "races": 27,
       "wins": 0,
       "podiums": 0,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Stephen Jelley",
+      "team": "Team Parker Racing",
+      "races": 27,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Michael Crees",
@@ -116409,16 +116407,38 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
-      "driver": "Jack Goff",
-      "team": "RCIB Insurance with Fox Transport",
+      "driver": "Bobby Thompson",
+      "team": "GKR TradePriceCars.com",
+      "races": 21,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Sam Osborne",
+      "team": "MB Motorsport accelerated by Blue Square",
       "races": 27,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 6
+      "fastestLaps": 0,
+      "dnfs": 8
+    },
+    {
+      "driver": "James Gornall",
+      "team": "GKR TradePriceCars.com",
+      "races": 16,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
     },
     {
       "driver": "Carl Boardley",
@@ -116427,7 +116447,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
+    },
+    {
+      "driver": "Rob Austin",
+      "team": "Power Maxed Car Care Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Jack Goff",
+      "team": "RCIB Insurance with Fox Transport",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Andy Neate",
@@ -116436,6 +116477,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     },
     {
@@ -116445,6 +116487,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -116454,25 +116497,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "James Gornall",
-      "team": "GKR TradePriceCars.com",
-      "races": 16,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Rob Austin",
-      "team": "Power Maxed Car Care Racing",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Mike Bushell",
@@ -116481,16 +116507,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "Paul Rivett",
-      "team": "GKR TradePriceCars.com",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Nicolas Hamilton",
@@ -116499,6 +116517,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -116508,7 +116527,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
+    },
+    {
+      "driver": "Paul Rivett",
+      "team": "GKR TradePriceCars.com",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     },
     {
       "driver": "Tom Onslow-Cole",
@@ -116517,33 +116547,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Ethan Hammerton",
-      "team": "GKR TradePriceCars.com",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Jessica Hawkins",
-      "team": "Power Maxed Car Care Racing",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
-    },
-    {
-      "driver": "Bradley Philpot",
-      "team": "Power Maxed Car Care Racing",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -116553,7 +116557,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Ethan Hammerton",
+      "team": "GKR TradePriceCars.com",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     },
     {
       "driver": "Jac Constable",
@@ -116562,7 +116577,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
+    },
+    {
+      "driver": "Jessica Hawkins",
+      "team": "Power Maxed Car Care Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Bradley Philpot",
+      "team": "Power Maxed Car Care Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
     }
   ],
   "progression": [

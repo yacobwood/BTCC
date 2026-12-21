@@ -140687,6 +140687,17 @@
       "wins": 5,
       "podiums": 9,
       "poles": 1,
+      "fastestLaps": 5,
+      "dnfs": 1
+    },
+    {
+      "driver": "Colin Turkington",
+      "team": "Team BMW",
+      "races": 30,
+      "wins": 4,
+      "podiums": 8,
+      "poles": 2,
+      "fastestLaps": 4,
       "dnfs": 1
     },
     {
@@ -140695,17 +140706,9 @@
       "races": 30,
       "wins": 5,
       "podiums": 8,
-      "poles": 3,
+      "poles": 0,
+      "fastestLaps": 7,
       "dnfs": 2
-    },
-    {
-      "driver": "Colin Turkington",
-      "team": "Team BMW",
-      "races": 30,
-      "wins": 4,
-      "podiums": 8,
-      "poles": 6,
-      "dnfs": 1
     },
     {
       "driver": "Tom Ingram",
@@ -140714,16 +140717,8 @@
       "wins": 3,
       "podiums": 9,
       "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 0
-    },
-    {
-      "driver": "Rory Butcher",
-      "team": "Toyota Gazoo Racing UK",
-      "races": 30,
-      "wins": 3,
-      "podiums": 6,
-      "poles": 2,
-      "dnfs": 5
     },
     {
       "driver": "Jake Hill",
@@ -140732,6 +140727,7 @@
       "wins": 2,
       "podiums": 9,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
@@ -140740,35 +140736,19 @@
       "races": 30,
       "wins": 2,
       "podiums": 9,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 4,
       "dnfs": 4
     },
     {
-      "driver": "Adam Morgan",
-      "team": "Car Gods with Ciceley Motorsport",
-      "races": 29,
-      "wins": 2,
-      "podiums": 4,
-      "poles": 2,
-      "dnfs": 3
-    },
-    {
-      "driver": "Senna Proctor",
-      "team": "BTC Racing",
-      "races": 27,
-      "wins": 1,
-      "podiums": 6,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Daniel Rowbottom",
-      "team": "Halfords Racing with Cataclean",
+      "driver": "Rory Butcher",
+      "team": "Toyota Gazoo Racing UK",
       "races": 30,
-      "wins": 1,
-      "podiums": 4,
-      "poles": 3,
-      "dnfs": 2
+      "wins": 3,
+      "podiums": 6,
+      "poles": 1,
+      "fastestLaps": 2,
+      "dnfs": 5
     },
     {
       "driver": "Aiden Moffat",
@@ -140776,17 +140756,29 @@
       "races": 30,
       "wins": 1,
       "podiums": 4,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Tom Oliphant",
-      "team": "Team BMW",
-      "races": 29,
+      "driver": "Daniel Rowbottom",
+      "team": "Halfords Racing with Cataclean",
+      "races": 30,
       "wins": 1,
       "podiums": 4,
-      "poles": 1,
-      "dnfs": 4
+      "poles": 2,
+      "fastestLaps": 1,
+      "dnfs": 2
+    },
+    {
+      "driver": "Senna Proctor",
+      "team": "BTC Racing",
+      "races": 27,
+      "wins": 1,
+      "podiums": 6,
+      "poles": 2,
+      "fastestLaps": 1,
+      "dnfs": 3
     },
     {
       "driver": "Daniel Lloyd",
@@ -140795,6 +140787,7 @@
       "wins": 0,
       "podiums": 4,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -140804,16 +140797,18 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Dan Cammish",
-      "team": "BTC Racing",
-      "races": 3,
-      "wins": 0,
-      "podiums": 1,
+      "driver": "Adam Morgan",
+      "team": "Car Gods with Ciceley Motorsport",
+      "races": 29,
+      "wins": 2,
+      "podiums": 4,
       "poles": 0,
-      "dnfs": 0
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Jason Plato",
@@ -140822,7 +140817,28 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Chris Smiley",
+      "team": "Ginsters Excelr8 with TradePriceCars.com",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "Tom Oliphant",
+      "team": "Team BMW",
+      "races": 29,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Jack Goff",
@@ -140831,6 +140847,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
@@ -140840,16 +140857,8 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
-    },
-    {
-      "driver": "Carl Boardley",
-      "team": "Laser Tools Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
     },
     {
       "driver": "Tom Chilton",
@@ -140858,15 +140867,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Sam Osborne",
-      "team": "Racing with Wera & Photon Group",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
@@ -140876,15 +140877,47 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
-      "driver": "Jade Edwards",
-      "team": "PHSC with BTC Racing",
+      "driver": "Dan Cammish",
+      "team": "BTC Racing",
+      "races": 3,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Carl Boardley",
+      "team": "Laser Tools Racing",
       "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Sam Osborne",
+      "team": "Racing with Wera & Photon Group",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Sam Smelt",
+      "team": "Toyota Gazoo Racing UK",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -140894,60 +140927,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Glynn Geddie",
-      "team": "Team HARD with Autobrite Direct",
-      "races": 8,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Sam Smelt",
-      "team": "Toyota Gazoo Racing UK",
+      "driver": "Jade Edwards",
+      "team": "PHSC with BTC Racing",
       "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Andy Neate",
-      "team": "Racing with Wera & Photon Group",
-      "races": 17,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Rick Parfitt Jr.",
-      "team": "Excelr8 with TradePriceCars.com",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Nicolas Hamilton",
-      "team": "ROKiT Racing with iQuoto Online Trading",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Chris Smiley",
-      "team": "Ginsters Excelr8 with TradePriceCars.com",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -140957,6 +140947,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -140966,16 +140957,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "Andy Wilmot",
-      "team": "Excelr8 with TradePriceCars.com",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Jessica Hawkins",
@@ -140984,7 +140967,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Nicolas Hamilton",
+      "team": "ROKiT Racing with iQuoto Online Trading",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
       "driver": "Nick Halstead",
@@ -140993,7 +140987,58 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Andy Neate",
+      "team": "Racing with Wera & Photon Group",
+      "races": 17,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
+    },
+    {
+      "driver": "Andy Wilmot",
+      "team": "Excelr8 with TradePriceCars.com",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Rick Parfitt Jr.",
+      "team": "Excelr8 with TradePriceCars.com",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Glynn Geddie",
+      "team": "Team HARD with Autobrite Direct",
+      "races": 8,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Andrew Jordan",
+      "team": "TOCA / Cosworth / M-Sport",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
     }
   ],
   "progression": [

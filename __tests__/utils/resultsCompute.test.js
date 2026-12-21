@@ -46,6 +46,24 @@ describe('computeSeasonStats', () => {
     expect(alice.poles).toBe(1);
   });
 
+  // The live data flags the pole sitter on both Qualifying and Race 1: the
+  // Stats tab showed 20 poles for the first 10 rounds of 2026.
+  it('counts a round\'s pole once when Qualifying and Race 1 both carry the flag', () => {
+    const rounds = [1, 2].map(n => makeRound(n, [
+      makeRace('Qualifying', [makeResult('Alice', 1, {pole: true}), makeResult('Bob', 2)]),
+      makeRace('Race 1', [makeResult('Alice', 1, {points: 21, pole: true}), makeResult('Bob', 2, {points: 17})]),
+    ]));
+    const stats = computeSeasonStats(rounds);
+    expect(stats.find(s => s.name === 'Alice').poles).toBe(2);
+    expect(stats.find(s => s.name === 'Bob').poles).toBe(0);
+  });
+
+  it('shows a pole once qualifying is in, before Race 1 has a result', () => {
+    const rounds = [makeRound(1, [makeRace('Qualifying', [makeResult('Alice', 1, {pole: true})]), makeRace('Race 1', [])])];
+    const [alice] = computeSeasonStats(rounds);
+    expect(alice.poles).toBe(1);
+  });
+
   it('counts fastest laps', () => {
     const rounds = [makeRound(1, [makeRace('Race 1', [makeResult('Alice', 3, {points: 16, fastestLap: true})])])];
     const [alice] = computeSeasonStats(rounds);

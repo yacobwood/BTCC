@@ -85910,6 +85910,7 @@
       "wins": 4,
       "podiums": 14,
       "poles": 3,
+      "fastestLaps": 6,
       "dnfs": 2
     },
     {
@@ -85919,6 +85920,7 @@
       "wins": 5,
       "podiums": 15,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
@@ -85928,6 +85930,7 @@
       "wins": 7,
       "podiums": 13,
       "poles": 2,
+      "fastestLaps": 4,
       "dnfs": 4
     },
     {
@@ -85937,6 +85940,7 @@
       "wins": 3,
       "podiums": 9,
       "poles": 2,
+      "fastestLaps": 7,
       "dnfs": 3
     },
     {
@@ -85946,6 +85950,7 @@
       "wins": 3,
       "podiums": 9,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 7
     },
     {
@@ -85954,7 +85959,8 @@
       "races": 30,
       "wins": 1,
       "podiums": 6,
-      "poles": 2,
+      "poles": 1,
+      "fastestLaps": 4,
       "dnfs": 1
     },
     {
@@ -85964,6 +85970,7 @@
       "wins": 2,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -85973,6 +85980,7 @@
       "wins": 1,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 4
     },
     {
@@ -85981,7 +85989,8 @@
       "races": 30,
       "wins": 2,
       "podiums": 5,
-      "poles": 2,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -85991,6 +86000,7 @@
       "wins": 2,
       "podiums": 4,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -86000,6 +86010,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -86009,6 +86020,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -86018,6 +86030,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -86027,6 +86040,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 8
     },
     {
@@ -86036,6 +86050,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
     },
     {
@@ -86045,6 +86060,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -86054,6 +86070,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -86063,16 +86080,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
-    },
-    {
-      "driver": "Justin Keen",
-      "team": "Edenbridge Racing",
-      "races": 9,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
     },
     {
       "driver": "Gavin Smith",
@@ -86081,15 +86090,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Charlie Butler-Henderson",
-      "team": "Team Sureterm",
-      "races": 5,
+      "driver": "Justin Keen",
+      "team": "Edenbridge Racing",
+      "races": 9,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -86099,52 +86110,68 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
-      "driver": "John George",
-      "team": "",
-      "races": 20,
+      "driver": "Charlie Butler-Henderson",
+      "team": "Team Sureterm",
+      "races": 5,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 8
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Farique Hairuman",
-      "team": "",
+      "team": "Team PSP",
       "races": 28,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 13
     },
     {
+      "driver": "John George",
+      "team": "Mardi Gras Motorsport",
+      "races": 20,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 8
+    },
+    {
       "driver": "Richard Marsh",
-      "team": "",
+      "team": "Team Quest/Varta",
       "races": 19,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
-      "driver": "Gavin Pyper",
-      "team": "",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
       "driver": "Jay Wheals",
-      "team": "",
+      "team": "Team Quest/Varta",
       "races": 2,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Gavin Pyper",
+      "team": "Team Sureterm",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
     }
   ],
   "progression": [

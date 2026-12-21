@@ -79043,7 +79043,7 @@
               "points": 2,
               "fl": false,
               "l": true,
-              "p": true,
+              "p": false,
               "displayTime": "+38.034",
               "avgLapSpeed": "125.942"
             },
@@ -79072,10 +79072,10 @@
               "time": "",
               "gap": "",
               "bestLap": "",
-              "points": 0,
+              "points": 1,
               "fl": false,
               "l": false,
-              "p": false,
+              "p": true,
               "displayTime": "-"
             },
             {
@@ -137495,7 +137495,8 @@
       "races": 30,
       "wins": 8,
       "podiums": 19,
-      "poles": 6,
+      "poles": 3,
+      "fastestLaps": 10,
       "dnfs": 3
     },
     {
@@ -137504,16 +137505,8 @@
       "races": 30,
       "wins": 6,
       "podiums": 14,
-      "poles": 0,
-      "dnfs": 1
-    },
-    {
-      "driver": "Andrew Jordan",
-      "team": "Pirtek Racing",
-      "races": 29,
-      "wins": 4,
-      "podiums": 7,
-      "poles": 0,
+      "poles": 4,
+      "fastestLaps": 2,
       "dnfs": 1
     },
     {
@@ -137523,6 +137516,7 @@
       "wins": 3,
       "podiums": 11,
       "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 2
     },
     {
@@ -137532,16 +137526,18 @@
       "wins": 2,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
-      "driver": "Árón Smith",
-      "team": "CHROME Edition Restart Racing",
-      "races": 30,
-      "wins": 2,
-      "podiums": 3,
-      "poles": 0,
-      "dnfs": 3
+      "driver": "Andrew Jordan",
+      "team": "Pirtek Racing",
+      "races": 29,
+      "wins": 4,
+      "podiums": 7,
+      "poles": 2,
+      "fastestLaps": 4,
+      "dnfs": 1
     },
     {
       "driver": "Rob Collard",
@@ -137550,15 +137546,7 @@
       "wins": 1,
       "podiums": 7,
       "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Matt Neal",
-      "team": "Honda Yuasa Racing",
-      "races": 27,
-      "wins": 1,
-      "podiums": 6,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
@@ -137567,17 +137555,29 @@
       "races": 30,
       "wins": 1,
       "podiums": 6,
-      "poles": 0,
+      "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
-      "driver": "Rob Austin",
-      "team": "Exocet Racing",
-      "races": 30,
+      "driver": "Matt Neal",
+      "team": "Honda Yuasa Racing",
+      "races": 27,
       "wins": 1,
-      "podiums": 4,
+      "podiums": 6,
       "poles": 0,
-      "dnfs": 8
+      "fastestLaps": 3,
+      "dnfs": 3
+    },
+    {
+      "driver": "Árón Smith",
+      "team": "CHROME Edition Restart Racing",
+      "races": 30,
+      "wins": 2,
+      "podiums": 3,
+      "poles": 0,
+      "fastestLaps": 2,
+      "dnfs": 3
     },
     {
       "driver": "Adam Morgan",
@@ -137586,6 +137586,7 @@
       "wins": 1,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 5
     },
     {
@@ -137595,7 +137596,18 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Rob Austin",
+      "team": "Exocet Racing",
+      "races": 30,
+      "wins": 1,
+      "podiums": 4,
+      "poles": 0,
+      "fastestLaps": 1,
+      "dnfs": 8
     },
     {
       "driver": "Fabrizio Giovanardi",
@@ -137604,25 +137616,8 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
-    },
-    {
-      "driver": "Dave Newsham",
-      "team": "AmD Tuning.com",
-      "races": 29,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 4
-    },
-    {
-      "driver": "Jack Clarke",
-      "team": "Crabbie's Racing",
-      "races": 30,
-      "wins": 0,
-      "podiums": 1,
-      "poles": 0,
-      "dnfs": 1
     },
     {
       "driver": "Tom Ingram",
@@ -137631,16 +137626,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
-    },
-    {
-      "driver": "Nick Foster",
-      "team": "eBay Motors",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
     },
     {
       "driver": "Jack Goff",
@@ -137649,88 +137636,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
-      "driver": "Warren Scott",
-      "team": "CHROME Edition Restart Racing",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 13
-    },
-    {
-      "driver": "Hunter Abbott",
-      "team": "AlcoSense Breathalysers Racing",
+      "driver": "Nick Foster",
+      "team": "eBay Motors",
       "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 9
+      "fastestLaps": 0,
+      "dnfs": 6
     },
     {
-      "driver": "Glynn Geddie",
-      "team": "United Autosports",
-      "races": 30,
+      "driver": "Dave Newsham",
+      "team": "AmD Tuning.com",
+      "races": 29,
       "wins": 0,
-      "podiums": 0,
+      "podiums": 1,
       "poles": 0,
-      "dnfs": 12
-    },
-    {
-      "driver": "Simon Belcher",
-      "team": "Handy Motorsport",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Lea Wood",
-      "team": "Houseman Racing",
-      "races": 28,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 5
-    },
-    {
-      "driver": "Robb Holland",
-      "team": "Rotek Racing",
-      "races": 23,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Aiden Moffat",
-      "team": "Laser Tools Racing",
-      "races": 28,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
-    },
-    {
-      "driver": "Ollie Jackson",
-      "team": "STP Racing with Sopp & Sopp",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 7
-    },
-    {
-      "driver": "Chris Stockton",
-      "team": "Power Maxed Racing",
-      "races": 27,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 13
     },
     {
       "driver": "Marc Hynes",
@@ -137739,7 +137666,48 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
+    },
+    {
+      "driver": "Jack Clarke",
+      "team": "Crabbie's Racing",
+      "races": 30,
+      "wins": 0,
+      "podiums": 1,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Hunter Abbott",
+      "team": "AlcoSense Breathalysers Racing",
+      "races": 29,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
+    },
+    {
+      "driver": "Warren Scott",
+      "team": "CHROME Edition Restart Racing",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 13
+    },
+    {
+      "driver": "Glynn Geddie",
+      "team": "United Autosports",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 12
     },
     {
       "driver": "Martin Depper",
@@ -137748,7 +137716,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 10
+    },
+    {
+      "driver": "Lea Wood",
+      "team": "Houseman Racing",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 5
+    },
+    {
+      "driver": "Aiden Moffat",
+      "team": "Laser Tools Racing",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "James Cole",
@@ -137757,7 +137746,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 10
+    },
+    {
+      "driver": "Robb Holland",
+      "team": "Rotek Racing",
+      "races": 23,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
+    },
+    {
+      "driver": "Simon Belcher",
+      "team": "Handy Motorsport",
+      "races": 30,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "Luke Hines",
@@ -137766,7 +137776,28 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 27
+    },
+    {
+      "driver": "Chris Stockton",
+      "team": "Power Maxed Racing",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 13
+    },
+    {
+      "driver": "Ollie Jackson",
+      "team": "STP Racing with Sopp & Sopp",
+      "races": 27,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Daniel Welch",
@@ -137775,6 +137806,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
     }
   ],

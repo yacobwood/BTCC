@@ -84002,6 +84002,7 @@
       "wins": 8,
       "podiums": 17,
       "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -84011,6 +84012,7 @@
       "wins": 8,
       "podiums": 14,
       "poles": 4,
+      "fastestLaps": 6,
       "dnfs": 7
     },
     {
@@ -84020,6 +84022,7 @@
       "wins": 2,
       "podiums": 14,
       "poles": 0,
+      "fastestLaps": 5,
       "dnfs": 2
     },
     {
@@ -84028,7 +84031,8 @@
       "races": 30,
       "wins": 4,
       "podiums": 10,
-      "poles": 5,
+      "poles": 2,
+      "fastestLaps": 8,
       "dnfs": 6
     },
     {
@@ -84038,6 +84042,7 @@
       "wins": 2,
       "podiums": 7,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -84047,6 +84052,7 @@
       "wins": 3,
       "podiums": 9,
       "poles": 1,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
@@ -84055,7 +84061,8 @@
       "races": 30,
       "wins": 0,
       "podiums": 5,
-      "poles": 4,
+      "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 7
     },
     {
@@ -84065,6 +84072,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {
@@ -84074,6 +84082,7 @@
       "wins": 0,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 7
     },
     {
@@ -84083,6 +84092,7 @@
       "wins": 1,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
     },
     {
@@ -84092,6 +84102,7 @@
       "wins": 2,
       "podiums": 4,
       "poles": 1,
+      "fastestLaps": 2,
       "dnfs": 2
     },
     {
@@ -84101,6 +84112,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -84110,6 +84122,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 8
     },
     {
@@ -84119,6 +84132,7 @@
       "wins": 0,
       "podiums": 1,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -84128,6 +84142,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 7
     },
     {
@@ -84137,6 +84152,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 5
     },
     {
@@ -84146,6 +84162,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -84155,16 +84172,8 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 8
-    },
-    {
-      "driver": "Tom Ferrier",
-      "team": "Motorbase Performance",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Paul O'Neill",
@@ -84173,6 +84182,17 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Tom Ferrier",
+      "team": "Motorbase Performance",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -84182,6 +84202,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
@@ -84191,70 +84212,78 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 4
     },
     {
-      "driver": "Mark Smith",
-      "team": "",
-      "races": 22,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 6
-    },
-    {
-      "driver": "Erkut Kizilirmak",
-      "team": "",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
-      "driver": "Richard Marsh",
-      "team": "",
-      "races": 6,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 3
-    },
-    {
-      "driver": "Chris Stockton",
-      "team": "",
-      "races": 5,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 2
-    },
-    {
       "driver": "Nick Leason",
-      "team": "",
+      "team": "Team NJL Racing",
       "races": 2,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
     },
     {
       "driver": "Darren Dowling",
-      "team": "",
+      "team": "BTC Racing",
       "races": 5,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 2
     },
     {
-      "driver": "Mark Jones",
-      "team": "",
+      "driver": "Chris Stockton",
+      "team": "BTC Racing",
       "races": 5,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Richard Marsh",
+      "team": "Team Farécla",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
+    },
+    {
+      "driver": "Mark Jones",
+      "team": "Team Forward Racing",
+      "races": 5,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 3
+    },
+    {
+      "driver": "Erkut Kizilirmak",
+      "team": "VX Racing",
+      "races": 6,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 2
+    },
+    {
+      "driver": "Mark Smith",
+      "team": "InFront Motorsport",
+      "races": 22,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
     }
   ],
   "progression": [

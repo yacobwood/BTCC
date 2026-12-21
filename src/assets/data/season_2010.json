@@ -96125,15 +96125,17 @@
       "wins": 7,
       "podiums": 16,
       "poles": 1,
+      "fastestLaps": 9,
       "dnfs": 3
     },
     {
       "driver": "Matt Neal",
       "team": "Honda Racing Team",
-      "races": 29,
+      "races": 30,
       "wins": 5,
       "podiums": 13,
       "poles": 0,
+      "fastestLaps": 3,
       "dnfs": 5
     },
     {
@@ -96142,16 +96144,18 @@
       "races": 30,
       "wins": 5,
       "podiums": 12,
-      "poles": 4,
-      "dnfs": 3
+      "poles": 1,
+      "fastestLaps": 4,
+      "dnfs": 4
     },
     {
       "driver": "Tom Onslow-Cole",
       "team": "Team Aon",
-      "races": 28,
+      "races": 30,
       "wins": 4,
       "podiums": 11,
       "poles": 2,
+      "fastestLaps": 4,
       "dnfs": 3
     },
     {
@@ -96160,17 +96164,19 @@
       "races": 30,
       "wins": 3,
       "podiums": 7,
-      "poles": 6,
-      "dnfs": 3
+      "poles": 4,
+      "fastestLaps": 3,
+      "dnfs": 4
     },
     {
       "driver": "Steven Kane",
       "team": "Airwaves BMW",
-      "races": 29,
+      "races": 30,
       "wins": 1,
       "podiums": 8,
       "poles": 0,
-      "dnfs": 2
+      "fastestLaps": 0,
+      "dnfs": 3
     },
     {
       "driver": "Mat Jackson",
@@ -96179,16 +96185,18 @@
       "wins": 1,
       "podiums": 6,
       "poles": 0,
+      "fastestLaps": 1,
       "dnfs": 2
     },
     {
       "driver": "Rob Collard",
       "team": "WSR",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 7,
       "poles": 0,
-      "dnfs": 3
+      "fastestLaps": 3,
+      "dnfs": 4
     },
     {
       "driver": "Paul O'Neill",
@@ -96197,15 +96205,17 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
+      "fastestLaps": 2,
       "dnfs": 6
     },
     {
       "driver": "Andrew Jordan",
       "team": "Pirtek Racing",
-      "races": 27,
+      "races": 30,
       "wins": 2,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
     },
     {
@@ -96215,16 +96225,18 @@
       "wins": 0,
       "podiums": 2,
       "poles": 2,
+      "fastestLaps": 1,
       "dnfs": 7
     },
     {
       "driver": "James Nash",
       "team": "Uniq Racing with Triple Eight",
-      "races": 26,
+      "races": 27,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
-      "dnfs": 3
+      "fastestLaps": 0,
+      "dnfs": 4
     },
     {
       "driver": "Tom Boardman",
@@ -96233,6 +96245,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 9
     },
     {
@@ -96242,34 +96255,28 @@
       "wins": 2,
       "podiums": 2,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
       "driver": "David Pinkney",
       "team": "Pinkney Motorsport",
-      "races": 27,
+      "races": 26,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 12
+      "fastestLaps": 0,
+      "dnfs": 11
     },
     {
       "driver": "Philip Glew",
       "team": "Special Tuning UK",
-      "races": 3,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 1
-    },
-    {
-      "driver": "Philip Glew",
-      "team": "Special Tuning UK",
-      "races": 3,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 0
     },
     {
       "driver": "Daniel Lloyd",
@@ -96278,6 +96285,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
     },
     {
@@ -96287,7 +96295,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 6
+    },
+    {
+      "driver": "John George",
+      "team": "Sunshine.co.uk with Tech-Speed Motorsport",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 9
     },
     {
       "driver": "Martin Johnson",
@@ -96296,25 +96315,18 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "John George",
-      "team": "Sunshine.co.uk with Tech-Speed Motorsport",
-      "races": 30,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "dnfs": 11
+      "fastestLaps": 0,
+      "dnfs": 7
     },
     {
       "driver": "Matthew Hamilton",
       "team": "TH Motorsport",
-      "races": 5,
+      "races": 12,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "dnfs": 1
+      "fastestLaps": 0,
+      "dnfs": 2
     },
     {
       "driver": "James Kaye",
@@ -96323,16 +96335,78 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 3
     },
     {
       "driver": "Sam Tordoff",
       "team": "Uniq Racing with Triple Eight",
-      "races": 1,
+      "races": 3,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
+      "fastestLaps": 0,
       "dnfs": 0
+    },
+    {
+      "driver": "Ben Collins",
+      "team": "Airwaves BMW",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 1
+    },
+    {
+      "driver": "Jeff Smith",
+      "team": "Uniq Racing with Triple Eight",
+      "races": 3,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 0
+    },
+    {
+      "driver": "Martin Depper",
+      "team": "Forster Motorsport",
+      "races": 18,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
+    },
+    {
+      "driver": "Arthur Forster",
+      "team": "Forster Motorsport",
+      "races": 24,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
+    },
+    {
+      "driver": "Lea Wood",
+      "team": "Central Group Racing",
+      "races": 21,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 6
+    },
+    {
+      "driver": "Shaun Hollamby",
+      "team": "AmD Milltek Racing.com",
+      "races": 26,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 11
     }
   ],
   "progression": [

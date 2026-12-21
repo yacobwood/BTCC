@@ -37,6 +37,10 @@ const CURRENT_SEASON = BUNDLED_CALENDAR.season;
 export function computeSeasonStats(rounds) {
   const map = {};
   for (const round of rounds) {
+    // One pole per round: the live data flags the pole sitter on both the
+    // Qualifying session and Race 1. The first flagged row counts, so a pole
+    // shows once qualifying is in (career_stats.py counts it the same way).
+    let poleDriver = null;
     for (const race of round.races) {
       for (const r of race.results) {
         if (!r.driver) continue;
@@ -48,11 +52,12 @@ export function computeSeasonStats(rounds) {
         s.points += r.points;
         if (r.position === 1 && isRace) s.wins++;
         if (r.position >= 1 && r.position <= 3 && isRace) s.podiums++;
-        if (r.pole) s.poles++;
+        if (r.pole && !poleDriver) poleDriver = r.driver;
         if (r.fastestLap && isRace) s.fastestLaps++;
         if (r.position === 0 && isRace) s.dnfs++;
       }
     }
+    if (poleDriver) map[poleDriver].poles++;
   }
   return Object.values(map).sort((a, b) => b.points - a.points);
 }
