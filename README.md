@@ -1343,6 +1343,8 @@ The test suite covers all major stores, utilities, components and screens. Key f
 - When mocking a module that exports both a provider and a hook, always spread `jest.requireActual()` so `AllProviders` still has the real provider
 - `useAuth` is not in `AllProviders` - mock it directly in screen tests with `jest.mock('../../src/store/auth', ...)`
 - Auth modal uses magic link (passwordless) - the submit button has `accessibilityLabel="Send magic link"`; after sending it shows a "Check your inbox" confirmation state
+- To test a failed tapped link in SettingsScreen, return `magicLinkError` plus a `clearMagicLinkError` mock from the mocked `useAuth`; the modal opens on the email step with the message from `magicLinkErrorMessage()`
+- The `@react-native-firebase/auth` mock in `jest.setup.js` exposes the providers as named exports as well as `auth.X` statics; app code must use the named exports (see section 24)
 
 ### Untested Areas
 
@@ -1421,6 +1423,10 @@ Notification deep links use the `data` payload fields (`type`, `slug`, `round`) 
 Magic link auth links are intercepted in `AuthProvider` via `Linking.getInitialURL()` (cold start) and `Linking.addEventListener('url', ...)` (warm start). The pending email is stored in `AsyncStorage` under `magic_link_pending_email` between the user requesting the link and tapping it. If the current user is anonymous, `linkWithCredential` upgrades the existing account rather than creating a new one. The auth modal in `SettingsScreen` auto-closes when `isAnonymous` changes to `false` via a `useEffect` dependency on the context value.
 
 **Email flow:** The `sendMagicLinkEmail` Cloud Function generates a plain Firebase action URL (`/__/auth/action?mode=signIn&oobCode=...`) with no `handleCodeInApp`/Dynamic Links wrapper (Firebase Dynamic Links were shut down August 2025). The button in the email links directly to `btcchub-af77a.firebaseapp.com` - Firebase automatically serves `assetlinks.json` for that domain, so the verified App Link intercepts the tap in Gmail's Chrome Custom Tab and opens the app. `isSignInWithEmailLink` is `await`ed (it is async in the native bridge); without `await` the Promise is always truthy and sign-in is attempted for every URL.
+
+**Failures are shown, not swallowed:** everything in `handleUrl` after the null check sits inside one `try`/`catch`. A failed link logs `sign_in_failed` (method `email_link`) with `error_code` set to the auth code, falling back to the exception name when there is none. A real sign-in link with no stored email logs `no_pending_email`. Either way `AuthProvider` sets `magicLinkError` and `SettingsScreen` reopens the sign-in modal on the email step with a plain message. It then logs `magic_link_error_shown` and calls `clearMagicLinkError()`. A URL that is not a sign-in link (for example a `/news/` App Link) stays silent.
+
+**Provider classes must be named imports:** `import auth, {EmailAuthProvider, GoogleAuthProvider, AppleAuthProvider} from '@react-native-firebase/auth'`. Never use `auth.EmailAuthProvider` or the other namespaced statics. RNFirebase v22+ wraps the default export in a deprecation Proxy that returns statics only while the wrapped function is still named `firebaseModuleWithApp`. In a minified bundle that name is mangled and the Proxy returns a bare wrapper function, so `.credentialWithLink` is undefined and sign-in throws `TypeError: undefined is not a function` (seen 2026-12-22). Hermes release builds are not Metro-minified so Play builds were unaffected. A hand-built `npx react-native bundle --dev false` does minify by default, so always add `--minify false` when bundling for a device build. Regression tests in `__tests__/store/auth.test.js` replace the namespaced statics with bare functions to reproduce this.
 
 ---
 

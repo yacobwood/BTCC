@@ -381,6 +381,55 @@ describe('SettingsScreen', () => {
 
         expect(utils.queryByPlaceholderText('Email')).toBeNull();
       });
+
+      // 12-22: a tapped magic link that fails must say so, not leave the user
+      // on "Check your inbox" with nothing happening.
+      describe('failed magic link (magicLinkError from AuthProvider)', () => {
+        const mockClearMagicLinkError = jest.fn();
+
+        function renderWithLinkError(code) {
+          mockUseAuth.mockReturnValue({
+            user: null,
+            isAnonymous: true,
+            providerIds: [],
+            sendMagicLink: mockSendMagicLink,
+            signOut: mockSignOut,
+            magicLinkError: code,
+            clearMagicLinkError: mockClearMagicLinkError,
+          });
+          return renderSettings();
+        }
+
+        it('opens the modal on the email step with the expired-link message', async () => {
+          const utils = await renderWithLinkError('auth/invalid-action-code');
+          expect(utils.getByText('That sign-in link has expired or was already used. Send a new one below.')).toBeTruthy();
+          expect(utils.getByLabelText('Send magic link')).toBeTruthy();
+          expect(utils.queryByText('Check your inbox')).toBeNull();
+        });
+
+        it('explains a link opened without a pending email', async () => {
+          const utils = await renderWithLinkError('no_pending_email');
+          expect(utils.getByText('Open the sign-in link on the device you requested it from. You can also send a new one below.')).toBeTruthy();
+        });
+
+        it('falls back to a generic message for an unexpected error such as TypeError', async () => {
+          const utils = await renderWithLinkError('TypeError');
+          expect(utils.getByText("Sign-in didn't complete. Send a new link below and try again.")).toBeTruthy();
+        });
+
+        it('clears the error in AuthProvider and logs magic_link_error_shown', async () => {
+          const {logEvent} = require('@react-native-firebase/analytics');
+          await renderWithLinkError('auth/expired-action-code');
+          expect(mockClearMagicLinkError).toHaveBeenCalled();
+          expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'magic_link_error_shown', {error_code: 'auth/expired-action-code'});
+        });
+
+        it('does not open the modal when there is no error', async () => {
+          const utils = await renderWithLinkError(null);
+          expect(utils.queryByPlaceholderText('Email')).toBeNull();
+          expect(mockClearMagicLinkError).not.toHaveBeenCalled();
+        });
+      });
     });
   });
 

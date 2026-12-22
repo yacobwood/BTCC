@@ -364,6 +364,23 @@ describe('Analytics', () => {
     });
   });
 
+  describe('magic link failure events (2026-12-22)', () => {
+    it('magicLinkErrorShown logs the error code', () => {
+      Analytics.magicLinkErrorShown('auth/invalid-action-code');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'magic_link_error_shown', {error_code: 'auth/invalid-action-code'});
+    });
+
+    it('magicLinkErrorShown falls back to unknown when there is no code', () => {
+      Analytics.magicLinkErrorShown(undefined);
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'magic_link_error_shown', {error_code: 'unknown'});
+    });
+
+    it('signInFailed logs method and error code', () => {
+      Analytics.signInFailed('email_link', 'TypeError');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'sign_in_failed', {method: 'email_link', error_code: 'TypeError'});
+    });
+  });
+
   describe('growth/re-engagement events (2026-08-25)', () => {
     it('onboardingChoiceMade logs the choice', () => {
       Analytics.onboardingChoiceMade('learn_basics');

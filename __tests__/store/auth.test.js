@@ -1,7 +1,8 @@
 import React from 'react';
 import {act, create} from 'react-test-renderer';
 import {Linking} from 'react-native';
-import auth from '@react-native-firebase/auth';
+import auth, {EmailAuthProvider} from '@react-native-firebase/auth';
+import {logEvent} from '@react-native-firebase/analytics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import {AuthProvider, useAuth} from '../../src/store/auth';
@@ -354,7 +355,7 @@ describe('AuthProvider', () => {
       await act(async () => { renderProvider(); });
       await act(async () => {});
 
-      expect(auth.EmailAuthProvider.credentialWithLink).toHaveBeenCalledWith('user@example.com', MAGIC_URL);
+      expect(EmailAuthProvider.credentialWithLink).toHaveBeenCalledWith('user@example.com', MAGIC_URL);
       expect(linkFn).toHaveBeenCalled();
     });
 
@@ -400,7 +401,7 @@ describe('AuthProvider', () => {
       await act(async () => {});
 
       expect(mockAuthInstance.signInWithEmailLink).not.toHaveBeenCalled();
-      expect(auth.EmailAuthProvider.credentialWithLink).not.toHaveBeenCalled();
+      expect(EmailAuthProvider.credentialWithLink).not.toHaveBeenCalled();
     });
 
     it('is a no-op when getInitialURL resolves to null', async () => {
@@ -423,7 +424,7 @@ describe('AuthProvider', () => {
       await act(async () => {});
 
       expect(mockAuthInstance.signInWithEmailLink).not.toHaveBeenCalled();
-      expect(auth.EmailAuthProvider.credentialWithLink).not.toHaveBeenCalled();
+      expect(EmailAuthProvider.credentialWithLink).not.toHaveBeenCalled();
     });
 
     it('falls back to signInWithEmailLink when linkWithCredential throws auth/email-already-in-use', async () => {
@@ -465,7 +466,7 @@ describe('AuthProvider', () => {
       await act(async () => {});
 
       // Must pass the inner Firebase URL to the SDK, not the custom scheme wrapper
-      expect(auth.EmailAuthProvider.credentialWithLink).toHaveBeenCalledWith('user@example.com', MAGIC_URL);
+      expect(EmailAuthProvider.credentialWithLink).toHaveBeenCalledWith('user@example.com', MAGIC_URL);
       expect(linkFn).toHaveBeenCalled();
     });
 
@@ -478,6 +479,168 @@ describe('AuthProvider', () => {
       await act(async () => {});
 
       expect(mockAuthInstance.isSignInWithEmailLink).not.toHaveBeenCalled();
+    });
+  });
+
+  // 12-22: a minified bundle mangles RNFirebase's `firebaseModuleWithApp`, so
+  // its deprecation Proxy returns a bare wrapper function for auth.X statics.
+  // Magic link sign-in threw "TypeError: undefined is not a function" and
+  // failed silently. These tests reproduce that and the error surfacing.
+  describe('minified bundle and magic link failures (2026-12-22)', () => {
+    const MAGIC_URL = 'https://btcchub-af77a.firebaseapp.com/__/auth/action?mode=signIn&oobCode=abc123';
+    let consoleErrorSpy;
+
+    beforeEach(() => {
+      consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    });
+    afterEach(() => {
+      consoleErrorSpy.mockRestore();
+    });
+
+    // What a mangled Proxy hands back: callable, but with no static methods.
+    function withMinifiedStatics(run) {
+      const saved = {
+        EmailAuthProvider: auth.EmailAuthProvider,
+        GoogleAuthProvider: auth.GoogleAuthProvider,
+        AppleAuthProvider: auth.AppleAuthProvider,
+      };
+      auth.EmailAuthProvider = function c() {};
+      auth.GoogleAuthProvider = function c() {};
+      auth.AppleAuthProvider = function c() {};
+      return Promise.resolve(run()).finally(() => Object.assign(auth, saved));
+    }
+
+    function setUpAnonymousLink(linkFn, url = MAGIC_URL) {
+      const mockAuthInstance = auth();
+      const anonUser = {uid: 'test-uid-123', isAnonymous: true, providerData: [], linkWithCredential: linkFn};
+      mockAuthInstance.onAuthStateChanged.mockImplementationOnce(cb => { cb(anonUser); return jest.fn(); });
+      mockAuthInstance.currentUser = anonUser;
+      mockAuthInstance.isSignInWithEmailLink.mockReturnValueOnce(true);
+      AsyncStorage.getItem.mockResolvedValueOnce('user@example.com');
+      Linking.getInitialURL.mockResolvedValueOnce(url);
+      return mockAuthInstance;
+    }
+
+    it('completes magic link sign-in when the namespaced statics are mangled', async () => {
+      await withMinifiedStatics(async () => {
+        const linkFn = jest.fn(() => Promise.resolve({user: {uid: 'test-uid-123', isAnonymous: false, providerData: []}}));
+        setUpAnonymousLink(linkFn);
+
+        let getHook;
+        await act(async () => { getHook = renderProvider(); });
+        await act(async () => {});
+
+        expect(EmailAuthProvider.credentialWithLink).toHaveBeenCalledWith('user@example.com', MAGIC_URL);
+        expect(linkFn).toHaveBeenCalledWith({providerId: 'emailLink'});
+        expect(AsyncStorage.removeItem).toHaveBeenCalledWith('magic_link_pending_email');
+        expect(getHook().magicLinkError).toBeNull();
+      });
+    });
+
+    it('completes Google sign-in when the namespaced statics are mangled', async () => {
+      await withMinifiedStatics(async () => {
+        const linkFn = jest.fn(() => Promise.resolve());
+        const mockAuthInstance = auth();
+        const anonUser = {uid: 'anon-uid', isAnonymous: true, linkWithCredential: linkFn, providerData: []};
+        mockAuthInstance.onAuthStateChanged.mockImplementationOnce(cb => { cb(anonUser); return jest.fn(); });
+        mockAuthInstance.currentUser = anonUser;
+
+        let getHook;
+        await act(async () => { getHook = renderProvider(); });
+        await act(async () => { await getHook().signInWithGoogle(); });
+
+        expect(linkFn).toHaveBeenCalledWith({providerId: 'google.com'});
+      });
+    });
+
+    it('exposes the exception name and logs it when completion throws without a code', async () => {
+      EmailAuthProvider.credentialWithLink.mockImplementationOnce(() => {
+        throw new TypeError('undefined is not a function');
+      });
+      setUpAnonymousLink(jest.fn());
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+
+      expect(getHook().magicLinkError).toBe('TypeError');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'sign_in_failed', {method: 'email_link', error_code: 'TypeError'});
+      expect(AsyncStorage.removeItem).not.toHaveBeenCalledWith('magic_link_pending_email');
+    });
+
+    it('catches a rejection from isSignInWithEmailLink instead of leaving it unhandled', async () => {
+      const mockAuthInstance = auth();
+      const err = Object.assign(new Error('bad link'), {code: 'auth/argument-error'});
+      mockAuthInstance.isSignInWithEmailLink.mockImplementationOnce(() => Promise.reject(err));
+      Linking.getInitialURL.mockResolvedValueOnce(MAGIC_URL);
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+
+      expect(getHook().magicLinkError).toBe('auth/argument-error');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'sign_in_failed', {method: 'email_link', error_code: 'auth/argument-error'});
+    });
+
+    it('reports no_pending_email when a real link arrives but no email is stored', async () => {
+      const mockAuthInstance = auth();
+      mockAuthInstance.isSignInWithEmailLink.mockReturnValueOnce(true);
+      AsyncStorage.getItem.mockResolvedValueOnce(null);
+      Linking.getInitialURL.mockResolvedValueOnce(MAGIC_URL);
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+
+      expect(getHook().magicLinkError).toBe('no_pending_email');
+      expect(logEvent).toHaveBeenCalledWith(expect.anything(), 'sign_in_failed', {method: 'email_link', error_code: 'no_pending_email'});
+    });
+
+    it('exposes auth/invalid-action-code from a spent link and keeps the pending email', async () => {
+      const mockAuthInstance = auth();
+      const nonAnonUser = {uid: 'real-uid', isAnonymous: false, providerData: [{providerId: 'google.com'}]};
+      mockAuthInstance.onAuthStateChanged.mockImplementationOnce(cb => { cb(nonAnonUser); return jest.fn(); });
+      mockAuthInstance.currentUser = nonAnonUser;
+      mockAuthInstance.isSignInWithEmailLink.mockReturnValueOnce(true);
+      AsyncStorage.getItem.mockResolvedValueOnce('user@example.com');
+      mockAuthInstance.signInWithEmailLink.mockImplementationOnce(() =>
+        Promise.reject(Object.assign(new Error('spent'), {code: 'auth/invalid-action-code'})));
+      Linking.getInitialURL.mockResolvedValueOnce(MAGIC_URL);
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+
+      expect(getHook().magicLinkError).toBe('auth/invalid-action-code');
+      expect(AsyncStorage.removeItem).not.toHaveBeenCalledWith('magic_link_pending_email');
+    });
+
+    it('clearMagicLinkError resets the error to null', async () => {
+      EmailAuthProvider.credentialWithLink.mockImplementationOnce(() => {
+        throw new TypeError('undefined is not a function');
+      });
+      setUpAnonymousLink(jest.fn());
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+      expect(getHook().magicLinkError).toBe('TypeError');
+
+      await act(async () => { getHook().clearMagicLinkError(); });
+      expect(getHook().magicLinkError).toBeNull();
+    });
+
+    it('stays silent for a URL that is not a sign-in link', async () => {
+      const mockAuthInstance = auth();
+      mockAuthInstance.isSignInWithEmailLink.mockReturnValueOnce(false);
+      Linking.getInitialURL.mockResolvedValueOnce('https://btcchub.vercel.app/news/some-story');
+
+      let getHook;
+      await act(async () => { getHook = renderProvider(); });
+      await act(async () => {});
+
+      expect(getHook().magicLinkError).toBeNull();
+      expect(logEvent).not.toHaveBeenCalledWith(expect.anything(), 'sign_in_failed', expect.anything());
     });
   });
 });

@@ -41,12 +41,26 @@ import {navigationRef} from '../../App';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useAuth} from '../store/auth';
 
+// Shown in the sign-in modal when a tapped magic link could not complete.
+// Every case ends by pointing at "send a new one": the link's one-time code
+// is usually spent or unusable by then.
+const LINK_EXPIRED_MESSAGE = 'That sign-in link has expired or was already used. Send a new one below.';
+const MAGIC_LINK_ERROR_MESSAGES = {
+  'auth/invalid-action-code': LINK_EXPIRED_MESSAGE,
+  'auth/expired-action-code': LINK_EXPIRED_MESSAGE,
+  no_pending_email: 'Open the sign-in link on the device you requested it from. You can also send a new one below.',
+  'auth/network-request-failed': 'Check your internet connection and try again.',
+};
+export function magicLinkErrorMessage(code) {
+  return MAGIC_LINK_ERROR_MESSAGES[code] || "Sign-in didn't complete. Send a new link below and try again.";
+}
+
 export default function SettingsScreen({navigation}) {
   const {settings, setSetting} = useSettings();
   const {useKm, toggleUnits} = useUnits();
   const {podcasts_enabled, debug_mode, live_chat, broadcaster_override} = useFeatureFlags();
   const detectedBroadcaster = useBroadcaster();
-  const {user, isAnonymous, providerIds, sendMagicLink, signOut} = useAuth();
+  const {user, isAnonymous, providerIds, sendMagicLink, signOut, magicLinkError, clearMagicLinkError} = useAuth();
   const [fcmToken, setFcmToken] = useState('');
   const [copiedFcm, setCopiedFcm] = useState(false);
   const [copiedStableId, setCopiedStableId] = useState(false);
@@ -66,6 +80,18 @@ export default function SettingsScreen({navigation}) {
       setAuthSent(false);
     }
   }, [isAnonymous]);
+
+  // A tapped magic link failed (see handleUrl in store/auth.js). Reopen the
+  // modal on the email step with the reason so the user can send a new link
+  // straight away instead of waiting on "Check your inbox" forever.
+  useEffect(() => {
+    if (!magicLinkError) return;
+    setAuthSent(false);
+    setAuthError(magicLinkErrorMessage(magicLinkError));
+    setAuthModalVisible(true);
+    Analytics.magicLinkErrorShown(magicLinkError);
+    clearMagicLinkError?.();
+  }, [magicLinkError]);
 
   const copyStableId = () => {
     if (!user?.uid) return;

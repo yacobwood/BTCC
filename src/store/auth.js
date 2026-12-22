@@ -1,5 +1,12 @@
 import React, {createContext, useContext, useState, useEffect} from 'react';
-import auth from '@react-native-firebase/auth';
+// The providers MUST be named imports, never `auth.EmailAuthProvider` etc.
+// RNFirebase v22+ wraps the default export in a deprecation Proxy that only
+// returns statics when the wrapped function is still named
+// `firebaseModuleWithApp`. In a minified bundle that name is mangled, so the
+// Proxy hands back a plain wrapper function in place of the provider class
+// and `.credentialWithLink` is undefined (12-22 bug: magic link sign-in threw
+// "TypeError: undefined is not a function"). Named exports skip the Proxy.
+import auth, {EmailAuthProvider, GoogleAuthProvider, AppleAuthProvider} from '@react-native-firebase/auth';
 import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import appleAuth from '@invertase/react-native-apple-authentication';
 import {Platform, Linking} from 'react-native';
@@ -18,6 +25,8 @@ const AuthContext = createContext({
   user: null,
   isAnonymous: true,
   sendMagicLink: async () => {},
+  magicLinkError: null,
+  clearMagicLinkError: () => {},
   signInWithGoogle: async () => {},
   signInWithApple: async () => {},
   signOut: async () => {},
@@ -25,6 +34,11 @@ const AuthContext = createContext({
 
 export function AuthProvider({children}) {
   const [user, setUser] = useState(null);
+  // Why the last magic link could not be completed (an auth/* code or our own
+  // reason such as 'no_pending_email'). Held here rather than in
+  // SettingsScreen because the link can open the app while Settings is not
+  // mounted. Settings shows it in the sign-in modal and then clears it.
+  const [magicLinkError, setMagicLinkError] = useState(null);
 
   useEffect(() => {
     const unsubscribe = auth().onAuthStateChanged(async u => {
@@ -64,15 +78,24 @@ export function AuthProvider({children}) {
 
     async function handleUrl(raw) {
       if (!raw) {return;}
-      const url = unwrapAuthUrl(raw);
-      const isLink = url ? await auth().isSignInWithEmailLink(url) : false;
-      if (!url || !isLink) {return;}
-      const email = await AsyncStorage.getItem(MAGIC_LINK_EMAIL_KEY);
-      if (!email) {return;}
+      // Everything past the null check sits inside the try. A throw from
+      // isSignInWithEmailLink or getItem used to escape as an unhandled
+      // rejection: no analytics and nothing on screen.
       try {
+        const url = unwrapAuthUrl(raw);
+        // Not a sign-in link (e.g. a /news/ App Link): stay silent.
+        if (!url || !(await auth().isSignInWithEmailLink(url))) {return;}
+        const email = await AsyncStorage.getItem(MAGIC_LINK_EMAIL_KEY);
+        if (!email) {
+          // A real sign-in link but no email saved on this install (opened on
+          // another device or after a reinstall). It cannot be completed here.
+          Analytics.signInFailed('email_link', 'no_pending_email');
+          setMagicLinkError('no_pending_email');
+          return;
+        }
         const currentUser = auth().currentUser;
         if (currentUser?.isAnonymous) {
-          const credential = auth.EmailAuthProvider.credentialWithLink(email, url);
+          const credential = EmailAuthProvider.credentialWithLink(email, url);
           try {
             const result = await currentUser.linkWithCredential(credential);
             setUser(result.user);
@@ -90,9 +113,14 @@ export function AuthProvider({children}) {
           Analytics.signInCompleted('email_link');
         }
         await AsyncStorage.removeItem(MAGIC_LINK_EMAIL_KEY);
+        setMagicLinkError(null);
       } catch (e) {
-        Analytics.signInFailed('email_link', e?.code);
+        // Fall back to the exception name: the 12-22 TypeError had no .code
+        // and was logged as 'unknown', which hid what went wrong.
+        const code = e?.code || e?.name || 'unknown';
+        Analytics.signInFailed('email_link', code);
         console.error('Magic link completion error:', e);
+        setMagicLinkError(code);
       }
     }
     Linking.getInitialURL().then(handleUrl);
@@ -119,7 +147,7 @@ export function AuthProvider({children}) {
     try {
       await GoogleSignin.hasPlayServices();
       const {data} = await GoogleSignin.signIn();
-      const credential = auth.GoogleAuthProvider.credential(data.idToken);
+      const credential = GoogleAuthProvider.credential(data.idToken);
       const currentUser = auth().currentUser;
       if (currentUser?.isAnonymous) {
         await currentUser.linkWithCredential(credential);
@@ -139,7 +167,7 @@ export function AuthProvider({children}) {
         requestedOperation: appleAuth.Operation.LOGIN,
         requestedScopes: [appleAuth.Scope.EMAIL, appleAuth.Scope.FULL_NAME],
       });
-      const credential = auth.AppleAuthProvider.credential(
+      const credential = AppleAuthProvider.credential(
         appleReq.identityToken,
         appleReq.nonce,
       );
@@ -172,6 +200,8 @@ export function AuthProvider({children}) {
       isAnonymous,
       providerIds,
       sendMagicLink,
+      magicLinkError,
+      clearMagicLinkError: () => setMagicLinkError(null),
       signInWithGoogle,
       signInWithApple: Platform.OS === 'ios' ? signInWithApple : null,
       signOut,

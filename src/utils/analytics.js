@@ -140,6 +140,8 @@ export const Analytics = {
   magicLinkRequested: () => logEvent(fa(), 'magic_link_requested'),
   magicLinkSent: () => logEvent(fa(), 'magic_link_sent'),
   magicLinkFailed: (errorCode) => logEvent(fa(), 'magic_link_failed', {error_code: errorCode || 'unknown'}),
+  // A tapped link failed to complete and Settings showed the reason (sign_in_failed has the raw failure).
+  magicLinkErrorShown: (errorCode) => logEvent(fa(), 'magic_link_error_shown', {error_code: errorCode || 'unknown'}),
   signInCompleted: (method) => logEvent(fa(), 'login', {method}),
   signInFailed: (method, errorCode) => logEvent(fa(), 'sign_in_failed', {method, error_code: errorCode || 'unknown'}),
   signedOut: () => logEvent(fa(), 'sign_out'),

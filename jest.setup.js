@@ -63,13 +63,24 @@ const mockAuth = {
 };
 jest.mock('@react-native-firebase/auth', () => {
   const fn = jest.fn(() => mockAuth);
-  fn.GoogleAuthProvider = mockAuth.GoogleAuthProvider;
-  fn.AppleAuthProvider = mockAuth.AppleAuthProvider;
-  fn.EmailAuthProvider = {
+  const EmailAuthProvider = {
     credential: jest.fn(() => ({providerId: 'password'})),
     credentialWithLink: jest.fn(() => ({providerId: 'emailLink'})),
   };
-  return {__esModule: true, default: fn};
+  // Namespaced statics (auth.X). The real ones go through RNFirebase's
+  // deprecation Proxy and break in a minified bundle, so app code must not
+  // use them; see the named-import note at the top of src/store/auth.js.
+  fn.GoogleAuthProvider = mockAuth.GoogleAuthProvider;
+  fn.AppleAuthProvider = mockAuth.AppleAuthProvider;
+  fn.EmailAuthProvider = EmailAuthProvider;
+  return {
+    __esModule: true,
+    default: fn,
+    // Named exports, as the real package has. src/store/auth.js uses these.
+    EmailAuthProvider,
+    GoogleAuthProvider: mockAuth.GoogleAuthProvider,
+    AppleAuthProvider: mockAuth.AppleAuthProvider,
+  };
 });
 
 // ── Google Sign-In ─────────────────────────────────────────────────────────────
