@@ -1,0 +1,384 @@
+{
+  "about": "Hand-curated inputs for tools/scraper/build_driver_stats.py, the one generator of the driver stats files. Every entry cites its source. Edit this file, never the generated files. official is the btcc.net snapshot (scrape_btcc_stats.py keeps it current): Totals on the Records screen use it.",
+  "aliases": [
+    {
+      "name": "Árón Taylor-Smith",
+      "variants": [
+        "Árón Smith",
+        "Aron Smith",
+        "Aron Taylor-Smith"
+      ],
+      "source": "Raced as Aron Smith before 2014 (TSL books, season_2014-2016 standings). btcc.net drops the accents."
+    },
+    {
+      "name": "Daryl De Leon",
+      "variants": [
+        "Daryl DeLeon"
+      ],
+      "source": "season_2025.json standings"
+    },
+    {
+      "name": "Robert Huff",
+      "variants": [
+        "Rob Huff"
+      ],
+      "source": "season_2024.json standings; 2004, 2017 and 2023 print Robert"
+    },
+    {
+      "name": "Daniel Welch",
+      "variants": [
+        "Dan Welch"
+      ],
+      "source": "season_2016.json standings and the 2014 website copy; 2011-2015 and 2018 print Daniel"
+    },
+    {
+      "name": "Matthew Hamilton",
+      "variants": [
+        "Matt Hamilton"
+      ],
+      "source": "season_2009.json (car 98, TH Motorsport); 2010 prints Matthew"
+    },
+    {
+      "name": "Rob Collard",
+      "variants": [
+        "Robert Collard"
+      ],
+      "source": "Race results 2014-2019 (checked by year and team: Ricky Collard only raced in 2018 then)"
+    },
+    {
+      "name": "Nicolas Hamilton",
+      "variants": [
+        "Nic Hamilton"
+      ],
+      "source": "TSL books and website copies"
+    },
+    {
+      "name": "Rick Parfitt Jr.",
+      "variants": [
+        "Rick Parfitt"
+      ],
+      "source": "Race results"
+    },
+    {
+      "name": "Derek Palmer Jr.",
+      "variants": [
+        "Derek Palmer"
+      ],
+      "source": "Race results"
+    },
+    {
+      "name": "Bradley Philpot",
+      "variants": [
+        "Brad Philpot"
+      ],
+      "source": "Race results"
+    },
+    {
+      "name": "Ollie Jackson",
+      "variants": [
+        "Oliver Jackson"
+      ],
+      "source": "TSL books 2011 print Oliver JACKSON"
+    },
+    {
+      "name": "Paul O'Neill",
+      "variants": [
+        "Paul O'Neil"
+      ],
+      "source": "TSL 2013 standings print Paul O'NEIL"
+    },
+    {
+      "name": "Daniel Rowbottom",
+      "variants": [
+        "Dan Rowbottom"
+      ],
+      "source": "btcc.net statistics page"
+    },
+    {
+      "name": "Daniel Lloyd",
+      "variants": [
+        "Dan Lloyd"
+      ],
+      "source": "btcc.net statistics page"
+    },
+    {
+      "name": "Sir John Whitmore",
+      "variants": [
+        "John Whitmore"
+      ],
+      "source": "btcc.net statistics page"
+    },
+    {
+      "name": "Fabrizio Giovanardi",
+      "variants": [
+        "Fabrizio Giovianardi"
+      ],
+      "source": "btcc.net titles page typo (seen 2026)"
+    },
+    {
+      "name": "Laurent Aïello",
+      "variants": [
+        "Laurent Aiello",
+        "Laurent AÃ¯ello"
+      ],
+      "source": "btcc.net spells Aiello on the statistics page and Aïello on the titles page (once double-encoded). Wikipedia: Laurent Aïello"
+    },
+    {
+      "name": "Mike O'Brien",
+      "variants": [
+        "Mike O’Brien"
+      ],
+      "source": "btcc.net statistics page uses a straight apostrophe"
+    },
+    {
+      "name": "Kieth O'dor",
+      "variants": [
+        "Kieth Odor"
+      ],
+      "source": "Wikipedia article title and btcc.net statistics page"
+    }
+  ],
+  "official": {
+    "source": {
+      "wins": "https://btcc.net/history/statistics/drivers/",
+      "titles": "https://btcc.net/history/champions/btcc-titles/"
+    },
+    "retrieved": "2026-12-23",
+    "wins": {
+      "Jason Plato": 97,
+      "Colin Turkington": 72,
+      "Matt Neal": 63,
+      "Andy Rouse": 60,
+      "Ashley Sutton": 56,
+      "Gordon Shedden": 54,
+      "Tom Ingram": 45,
+      "Alain Menu": 36,
+      "James Thompson": 36,
+      "Yvan Muller": 36,
+      "Frank Gardner": 35,
+      "Mat Jackson": 31,
+      "Gordon Spice": 27,
+      "Andrew Jordan": 26,
+      "Fabrizio Giovanardi": 24,
+      "Jake Hill": 23,
+      "Josh Cook": 23,
+      "Brian Muir": 22,
+      "Rickard Rydell": 21,
+      "Stuart Graham": 19,
+      "Tom Chilton": 19,
+      "Dan Cammish": 18,
+      "John Cleland": 18,
+      "Jeff Allam": 16,
+      "Tim Harvey": 16,
+      "Anthony Reid": 15,
+      "Rob Collard": 15,
+      "Adam Morgan": 14,
+      "Richard Lloyd": 14,
+      "Roy Pierpoint": 14,
+      "Frank Biela": 13,
+      "Joachim Winkelhock": 13,
+      "Robb Gravett": 13,
+      "Gabriele Tarquini": 12,
+      "Jack Sears": 12,
+      "Vince Woodman": 12,
+      "Rory Butcher": 11,
+      "Steve Soper": 11,
+      "Win Percy": 11,
+      "Laurent Aïello": 10,
+      "David Leslie": 9,
+      "Tom Walkinshaw": 9,
+      "Will Hoy": 9,
+      "Graham Hill": 8,
+      "Jim Clark": 8,
+      "Sam Tordoff": 8,
+      "Tommy Sopwith": 8,
+      "Tom Onslow-Cole": 7,
+      "Aiden Moffat": 6,
+      "Dan Eaves": 6,
+      "Gawaine Baillie": 6,
+      "Michael Parkes": 6,
+      "Paul Radisich": 6,
+      "Roy Salvadori": 6,
+      "Tony Dron": 6,
+      "Daniel Lloyd": 5,
+      "Daniel Rowbottom": 5,
+      "Darren Turner": 5,
+      "Jack Goff": 5,
+      "John Fitzpatrick": 5,
+      "Peter Lovett": 5,
+      "Árón Taylor-Smith": 5,
+      "Chris Craft": 4,
+      "Frank Sytner": 4,
+      "Jack Brabham": 4,
+      "Jackie Oliver": 4,
+      "John Rhodes": 4,
+      "John Sprinzel": 4,
+      "Robert Huff": 4,
+      "Stephen Jelley": 4,
+      "Andy Priaulx": 3,
+      "Charles Rainford": 3,
+      "Chris Hodgetts": 3,
+      "Colin Vandervell": 3,
+      "Dave Brodie": 3,
+      "Dennis Leech": 3,
+      "Gareth Howell": 3,
+      "Geoff Williamson": 3,
+      "Hans-Joachim Stuck": 3,
+      "Ivor Bueb": 3,
+      "John Morris": 3,
+      "Luke Hines": 3,
+      "Mikey Doble": 3,
+      "Phil Bennett": 3,
+      "Rob Austin": 3,
+      "Tom Kristensen": 3,
+      "Warren Hughes": 3,
+      "Barrie Williams": 2,
+      "Bernard Unett": 2,
+      "Dave Newsham": 2,
+      "David Sears": 2,
+      "Doc Shepherd": 2,
+      "Gerry Birrell": 2,
+      "John Bintcliffe": 2,
+      "Jonathan Buncombe": 2,
+      "Kelvin Burt": 2,
+      "Mike Newman": 2,
+      "Ollie Jackson": 2,
+      "Paul O'Neill": 2,
+      "Pete Hall": 2,
+      "Senna Proctor": 2,
+      "Sir John Whitmore": 2,
+      "Tom Oliphant": 2,
+      "Alan Morrison": 1,
+      "Albert Powell": 1,
+      "Bill McGovern": 1,
+      "Bob Olthoff": 1,
+      "Brian Pepper": 1,
+      "Charles Sawyer-Hoare": 1,
+      "Chris Smiley": 1,
+      "Dan Gurney": 1,
+      "Daryl De Leon": 1,
+      "Dave Matthews": 1,
+      "David Hobbs": 1,
+      "Derek Bell": 1,
+      "Derek Warwick": 1,
+      "Dieter Glemser": 1,
+      "Don Parker": 1,
+      "Frank Wrathall": 1,
+      "George Gamble": 1,
+      "Giampiero Simoni": 1,
+      "Gianfranco Brancatelli": 1,
+      "Harald Ertl": 1,
+      "James Cole": 1,
+      "James Nash": 1,
+      "James Weaver": 1,
+      "Jerry Mahony": 1,
+      "Jochen Mass": 1,
+      "John Handley": 1,
+      "John Hine": 1,
+      "Jon Mowatt": 1,
+      "Julian Bailey": 1,
+      "Kieth O'dor": 1,
+      "Laurence Bristow": 1,
+      "Matt Simpson": 1,
+      "Mike Jordan": 1,
+      "Mike O'Brien": 1,
+      "Mike Salmon": 1,
+      "Mike Smith": 1,
+      "Nick Whiting": 1,
+      "Peter Kox": 1,
+      "Richard Longman": 1,
+      "Ricky Collard": 1,
+      "Rob Speak": 1,
+      "Roberto Ravaglia": 1,
+      "Rod Mansfield": 1,
+      "Ronan Pearson": 1,
+      "Sam Osborne": 1,
+      "Steve Neal": 1,
+      "Steven Kane": 1,
+      "Tiff Needell": 1,
+      "Tim Sugden": 1,
+      "Tom Boardman": 1,
+      "Tommy Bridger": 1,
+      "Tony Lanfranchi": 1,
+      "Tony Pond": 1
+    },
+    "titles": {
+      "Ashley Sutton": 5,
+      "Andy Rouse": 4,
+      "Colin Turkington": 4,
+      "Bernard Unett": 3,
+      "Bill McGovern": 3,
+      "Frank Gardner": 3,
+      "Gordon Shedden": 3,
+      "Matt Neal": 3,
+      "Win Percy": 3,
+      "Alain Menu": 2,
+      "Chris Hodgetts": 2,
+      "Fabrizio Giovanardi": 2,
+      "Jack Sears": 2,
+      "James Thompson": 2,
+      "Jason Plato": 2,
+      "John Cleland": 2,
+      "Richard Longman": 2,
+      "Tom Ingram": 2,
+      "Alec Poole": 1,
+      "Andrew Jordan": 1,
+      "Doc Shepherd": 1,
+      "Frank Biela": 1,
+      "Frank Sytner": 1,
+      "Gabriele Tarquini": 1,
+      "Jake Hill": 1,
+      "Jeff Uren": 1,
+      "Jim Clark": 1,
+      "Joachim Winkelhock": 1,
+      "John Fitzpatrick": 1,
+      "John Love": 1,
+      "Laurent Aïello": 1,
+      "Rickard Rydell": 1,
+      "Robb Gravett": 1,
+      "Roy Pierpoint": 1,
+      "Sir John Whitmore": 1,
+      "Tim Harvey": 1,
+      "Will Hoy": 1,
+      "Yvan Muller": 1
+    },
+    "staleWins": [
+      {
+        "driver": "Dan Cammish",
+        "shown": 18,
+        "corrected": 19,
+        "source": "TSL 2026 Brands Hatch GP ROUND 30 - CLASSIFICATION - AMENDED: Ricky Collard 5s penalty (safety car restart), P1 to P8, Cammish inherits the win"
+      },
+      {
+        "driver": "Ricky Collard",
+        "shown": 1,
+        "corrected": 0,
+        "source": "Same amended classification: btcc.net still credits the provisional result"
+      }
+    ]
+  },
+  "guestEntries": [
+    {
+      "driver": "Nicolas Hamilton",
+      "year": 2015,
+      "source": "Guest entry with AmD Tuning (Audi S3) from Croft, not eligible for points: 12 starts in the TSL books, absent from the official 2015 standings (Post Race Docs/Chapionship points/2015.pdf). Autosport: https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/"
+    },
+    {
+      "driver": "Andrew Jordan",
+      "year": 2021,
+      "source": "TSL book class G at Silverstone (car 2022); career_stats.GUEST_ENTRIES"
+    }
+  ],
+  "extraSeasons": [
+    {
+      "driver": "Danny Buxton",
+      "year": 2003,
+      "pos": 18,
+      "points": 1,
+      "number": 30,
+      "class": "I",
+      "source": "Post Race Docs/Chapionship points/2003.pdf (1 point at round 16; 38 in the independents' table)",
+      "note": "Race-level figures come from the 2003 books in phase 5a"
+    }
+  ]
+}

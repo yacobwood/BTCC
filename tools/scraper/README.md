@@ -270,6 +270,24 @@ and the website copies (`data/results{year}.json`). Run `build_driver_careers.py
   parses to the intended data, so a diff shows only the changed rows. Re-indenting with
   `json.dump` would add 17 MB to the season files.
 
+## Stats overrides (`data/stats_overrides.json`)
+
+The hand-curated input of the driver stats generator (phase 2 of the single stats table).
+Every entry cites its source.
+
+- `aliases`: one canonical spelling a person with every variant seen in the books, the
+  standings, the race results and on btcc.net. It replaces the four maps in
+  `career_stats.py`, `build_driver_careers.py`, `scrape_btcc_stats.py` and `audit/resolve.py`
+  once the generator lands.
+- `official`: btcc.net's all-time wins and titles as shown, plus `staleWins` (an amended
+  result btcc.net hasn't caught up with, applied only while it still shows the stale figure).
+- `guestEntries`: seasons raced as a guest, with no championship place.
+- `extraSeasons`: official seasons with no race rows held yet (Danny Buxton 2003).
+
+`test_stats_overrides.py` holds its rules: every entry cites a source, a variant belongs to
+one person only, official names use the canonical spelling and each guest season has race
+rows but no standings row.
+
 ## Testing
 
 ```bash
