@@ -373,7 +373,8 @@
       "class": "M",
       "cardBgUrl": "",
       "carImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/carImages/kawashima.webp",
-      "numberImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/numberImages/81.png"
+      "numberImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/numberImages/81.png",
+      "livesIn": "Tokyo, Japan"
     },
     {
       "number": 15,
@@ -793,7 +794,7 @@
         }
       ],
       "dateOfBirth": "1992-04-06",
-      "birthplace": "Larne, Northern Ireland",
+      "birthplace": "Carrickfergus, Northern Ireland",
       "class": "I",
       "livesIn": "Carrickfergus",
       "cardBgUrl": "",
@@ -908,7 +909,7 @@
         }
       ],
       "dateOfBirth": "1989-04-10",
-      "birthplace": "Harrogate, Yorkshire",
+      "birthplace": "Leeds, West Yorkshire",
       "class": "M",
       "livesIn": "Bracknell",
       "cardBgUrl": "",
@@ -1303,7 +1304,7 @@
       "team": "Laser Tools Racing with MB Motorsport",
       "car": "Toyota Corolla GR Sport",
       "imageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/driverImages/taylorsmith.webp",
-      "nationality": "Northern Irish",
+      "nationality": "Irish",
       "bio": "The younger brother of former VX Racing BTCC ace Gavin Smith, Árón Smith began his car racing career in the Renault UK Clio Cup in 2007, off the back of a three-year stint in karting.\n\nThree seasons yielded a best championship finish of fourth place in 2009, a victory at Donington Park and two further podiums.\n\nA switch to the Clio Cup Italia in 2010 saw Smith snare a brace of triumphs and fourth position in the title chase, before a return to the UK series the following year resulted in a championship challenge and second spot in the final classification.\n\nThe Irishman picked up a point during a one-off BTCC appearance for Triple Eight Race Engineering at Knockhill that same season, a precursor to joining the champion- ship full-time in 2012 with Motorbase Performance, clinching his maiden victory in the Brands Hatch finale and winding up inside the top ten in the drivers’ points both that year and the next.\n\nMore success followed for Smith in 2014 as he made the switch to a Team BMR Volkswagen CC, with two wins behind the wheel. A further six podiums and 11th in the championship in 2015 acted as a springboard for Árón into a third season in the CC for 2016 with new entrant Team BKR.\n\nTwo early season podiums showed promise, then came a hard-earned win at Rockingham, much to the delight of both Aron and his fledgling team. For 2017, Taylor-Smith moved to MG RCIB Insurance Racing, partnering Daniel Lloyd, before taking a break from the series to compete in the Blancpain GT Series Sprint Cup, followed by the British GT Championship.\n\nTaylor-Smith made his BTCC return in the all-new Team HARD-backed Cupra Leon for 2021, and stuck with the squad in 2022, where he collected a number of points across the exciting campaign.\n\nFor 2023, the Irishman made the switch to CarStore Power Maxed Racing, where he joined rookie team-mates Andrew Watson and Mikey Doble in the squad’s Vauxhall Astra.\n\nTaylor-Smith returned to the renamed Evans Halshaw Power Maxed Racing in 2024 alongside Doble as the pair duelled it out for Independent Drivers’ glory. The Irishman would take his first championship trophy in the BTCC as the team also took the Independent Teams’ title as teammate Doble would take the Jack Sears Trophy.\n\nThe dominant performance would see Taylor-Smith make the jump to TOYOTA GAZOO Racing UK with IAA for the 2025 season, taking his first drive for a Manufacturer/Constructer in the championship.\n\nFor 2026, AT-S continues to race the Toyota Corolla GR Sport, but makes the jump to Laser Tools Racing with MB Motorsport, as the 2024 title-winning outfit commences a collaboration with Speedworks Motorsport.",
       "history": [
         {
@@ -1452,7 +1453,7 @@
         }
       ],
       "dateOfBirth": "1989-11-09",
-      "birthplace": "Ballymena, Northern Ireland",
+      "birthplace": "Dublin, Ireland",
       "class": "I",
       "livesIn": "Dublin, IRL",
       "cardBgUrl": "",
@@ -1965,7 +1966,7 @@
         }
       ],
       "dateOfBirth": "1991-06-15",
-      "birthplace": "Shepton Mallet, Somerset",
+      "birthplace": "Bath, Somerset",
       "class": "M",
       "livesIn": "Bristol",
       "cardBgUrl": "",
@@ -2632,7 +2633,8 @@
       "birthplace": "Huddersfield, West Yorkshire",
       "cardBgUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/backgroundImages/driver-123.webp",
       "carImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/carImages/lloyd.webp",
-      "numberImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/numberImages/123.png"
+      "numberImageUrl": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/numberImages/123.png",
+      "livesIn": "Huddersfield"
     },
     {
       "number": 18,
@@ -2643,7 +2645,10 @@
       "class": "M",
       "reserveOnly": true,
       "carImageUrl": "",
-      "numberImageUrl": ""
+      "numberImageUrl": "",
+      "dateOfBirth": "1998-08-12",
+      "birthplace": "Driffield, Yorkshire",
+      "livesIn": "Driffield"
     }
   ],
   "teams": [
