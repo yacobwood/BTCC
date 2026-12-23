@@ -254,6 +254,22 @@ the votes), then `render_report.py` last (`compare.py` rewrites `findings.json` 
 hand research). Network pages are cached in `audit/cache/` (gitignored) so a rerun fetches
 nothing. Parser tests: `python -m pytest audit/test_audit_parsers.py`.
 
+## Race-row corrections (`apply_book_corrections.py`, one-off)
+
+Phase 1 of the single driver stats table. It writes the audit's book findings into the race
+rows: fastest-lap flags as settled in `sources/race_votes.json`, places from the amended
+classification, a `status` of DNS or DQ on rows the app showed as plain retirements and the 16
+rows the books print but the app lacked. It then moves each copy derived from those rows by
+exactly what changed: the standings' countback figures, `driverStats`, `drivers.json` history
+and the website copies (`data/results{year}.json`). Run `build_driver_careers.py` after it.
+
+- A dry run prints every change. `--write` writes the files and
+  `docs/driver-stats-audit/corrections_log.json`, each change with its source PDF. A second run
+  finds nothing to change and keeps the log.
+- Edits go through `json_splice.py`, which changes values in place and checks the result
+  parses to the intended data, so a diff shows only the changed rows. Re-indenting with
+  `json.dump` would add 17 MB to the season files.
+
 ## Testing
 
 ```bash

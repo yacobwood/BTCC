@@ -21961,7 +21961,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ],
           "lapChart": [
@@ -33523,7 +33524,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": "168.253"
+              "avgLapSpeed": "168.253",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -43437,7 +43439,7 @@
               "gap": "",
               "bestLap": "1:51.885",
               "points": 16,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "99.687"
             },
@@ -43465,7 +43467,7 @@
               "gap": "+1.973",
               "bestLap": "1:53.055",
               "points": 12,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": "98.898"
             },
@@ -57061,7 +57063,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": "232.097"
+              "avgLapSpeed": "232.097",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -86440,7 +86443,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -86454,7 +86458,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ],
           "lapChart": [

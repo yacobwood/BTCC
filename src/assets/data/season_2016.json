@@ -113366,7 +113366,7 @@
             {
               "pos": 6,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BKR",
               "laps": 22,
               "time": "",
@@ -113677,7 +113677,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -113692,7 +113693,8 @@
               "fl": false,
               "l": false,
               "p": true,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -138349,7 +138351,7 @@
             {
               "pos": 14,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BKR",
               "laps": 17,
               "time": "",
@@ -138595,7 +138597,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -149022,7 +149024,7 @@
       "wins": 3,
       "podiums": 7,
       "poles": 0,
-      "fastestLaps": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {

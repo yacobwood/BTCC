@@ -132585,7 +132585,6 @@
               "gap": "2.502",
               "bestLap": "1:21.758",
               "points": 17,
-              "fastestLap": true,
               "leadLap": false
             },
             {
@@ -132855,7 +132854,8 @@
               "bestLap": "1:21.753",
               "points": 1,
               "status": "DNF",
-              "leadLap": false
+              "leadLap": false,
+              "fastestLap": true
             },
             {
               "pos": 0,

@@ -7022,7 +7022,8 @@
               "time": "",
               "gap": "EX",
               "bestLap": "",
-              "points": 0
+              "points": 0,
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -18689,7 +18690,8 @@
               "time": "",
               "gap": "23.791",
               "bestLap": "1:10.931",
-              "points": 0
+              "points": 0,
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -26811,7 +26813,8 @@
               "time": "",
               "gap": "EX",
               "bestLap": "",
-              "points": 0
+              "points": 0,
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -82867,7 +82870,8 @@
               "time": "",
               "gap": "DNF",
               "bestLap": "",
-              "points": 0
+              "points": 0,
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -108575,6 +108579,30 @@
               "gap": "DNF",
               "bestLap": "",
               "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 5,
+              "driver": "Robert Collard",
+              "team": "Team BMW",
+              "laps": 13,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:00.367",
+              "points": 0,
+              "status": "DNF"
+            },
+            {
+              "pos": 0,
+              "no": 61,
+              "driver": "Will Burns",
+              "team": "Autoaid/RCIB Insurance Racing",
+              "laps": 13,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:00.363",
+              "points": 0,
+              "status": "DNF"
             }
           ],
           "bestSpeeds": {

@@ -123052,6 +123052,18 @@
               "gap": "DNF",
               "bestLap": "",
               "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Matt Neal",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0,
+              "status": "DNF"
             }
           ],
           "weather": {
@@ -126805,6 +126817,30 @@
               "gap": "DNF",
               "bestLap": "",
               "points": 0
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Dan Welch",
+              "team": "STP Racing with Sopp & Sopp",
+              "laps": 12,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "1:36.464",
+              "points": 0,
+              "status": "DNF"
+            },
+            {
+              "pos": 0,
+              "no": 9,
+              "driver": "Alain Menu",
+              "team": "CHROME Edition Restart Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "DNF",
+              "bestLap": "",
+              "points": 0,
+              "status": "DNF"
             }
           ],
           "weather": {

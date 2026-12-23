@@ -78780,7 +78780,7 @@
             {
               "pos": 8,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "CHROME Edition Restart Racing",
               "laps": 27,
               "time": "",
@@ -79073,7 +79073,7 @@
               "gap": "",
               "bestLap": "",
               "points": 1,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": true,
               "displayTime": "-"
@@ -126473,7 +126473,7 @@
             {
               "pos": 11,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "CHROME Edition Restart Racing",
               "laps": 18,
               "time": "",
@@ -126763,6 +126763,22 @@
               "l": false,
               "p": false,
               "displayTime": "-"
+            },
+            {
+              "pos": 0,
+              "no": 4,
+              "driver": "Matt Neal",
+              "team": "Honda Yuasa Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-",
+              "status": "DNF"
             }
           ]
         ,
@@ -130317,7 +130333,7 @@
             {
               "pos": 7,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "CHROME Edition Restart Racing",
               "laps": 17,
               "time": "",
@@ -130613,6 +130629,38 @@
               "l": false,
               "p": false,
               "displayTime": "-"
+            },
+            {
+              "pos": 0,
+              "no": 12,
+              "driver": "Daniel Welch",
+              "team": "STP Racing with Sopp & Sopp",
+              "laps": 12,
+              "time": "",
+              "gap": "",
+              "bestLap": "1:36.464",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-",
+              "status": "DNF"
+            },
+            {
+              "pos": 0,
+              "no": 9,
+              "driver": "Alain Menu",
+              "team": "CHROME Edition Restart Racing",
+              "laps": 0,
+              "time": "",
+              "gap": "",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-",
+              "status": "DNF"
             }
           ]
         ,
@@ -137496,7 +137544,7 @@
       "wins": 8,
       "podiums": 19,
       "poles": 3,
-      "fastestLaps": 10,
+      "fastestLaps": 11,
       "dnfs": 3
     },
     {

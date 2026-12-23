@@ -969,7 +969,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -88916,7 +88916,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -145172,7 +145172,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -154471,7 +154471,7 @@
       "wins": 2,
       "podiums": 6,
       "poles": 1,
-      "fastestLaps": 2,
+      "fastestLaps": 4,
       "dnfs": 4
     },
     {
@@ -154631,7 +154631,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "fastestLaps": 0,
+      "fastestLaps": 1,
       "dnfs": 6
     },
     {

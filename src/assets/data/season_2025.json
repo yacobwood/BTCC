@@ -49768,7 +49768,7 @@
               "gap": "+6.991",
               "bestLap": "1:15.708",
               "points": 11,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "+6.991",
@@ -49777,7 +49777,7 @@
             {
               "pos": 6,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "Toyota Gazoo Racing UK with IAA",
               "laps": 18,
               "time": "",
@@ -129979,7 +129979,7 @@
       "wins": 5,
       "podiums": 17,
       "poles": 1,
-      "fastestLaps": 6,
+      "fastestLaps": 7,
       "dnfs": 0
     },
     {

@@ -169,6 +169,26 @@ class TestBookLines(unittest.TestCase):
         self.assertEqual(tsl_books.add_first_part(1, self.RED_FLAG, ["Race 3"], rows), [])
 
 
+class TestAmendedPrinting(unittest.TestCase):
+
+    def test_an_amended_printing_beats_a_later_plain_one(self):
+        # 2024 R1 Race 1: the provisional result is printed after the amended one
+        text = "\n".join([
+            "ROUND 1 - CLASSIFICATION - AMENDED",
+            " 14  33  Adam MORGAN (GBR)",
+            "ROUND 1 - LAP CHART",
+            "ROUND 1 - CLASSIFICATION",
+            "  8  33  Adam MORGAN (GBR)",
+            "ROUND 2 - CLASSIFICATION",
+            "  1   9  Jake HILL (GBR)",
+        ])
+        out = tsl_books.prefer_amended(text)
+        self.assertIn(" 14  33  Adam MORGAN", out)
+        self.assertNotIn("  8  33  Adam MORGAN", out)
+        # a race with no amended printing is left alone
+        self.assertIn("Jake HILL", out)
+
+
 class TestStandingsRow(unittest.TestCase):
 
     def test_layout_b_reads_total_podium_columns_and_cells(self):

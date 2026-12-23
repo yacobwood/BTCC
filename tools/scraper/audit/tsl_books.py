@@ -146,6 +146,28 @@ def pole(text):
     return None, head
 
 
+def prefer_amended(text):
+    """Blanks every plain classification printing of a race that also has an
+    AMENDED printing. The 2013+ reader merges printings with the last one
+    winning, and a book can print the provisional result after the amended
+    one (2024 R1 Race 1: Morgan 14th after a penalty, 8th provisionally)."""
+    lines = text.splitlines()
+    heads = [(i, int(h.group(1))) for i, h in ((i, pr.tsl.RACE_HEAD.match(l)) for i, l in enumerate(lines)) if h]
+    amended = {n for i, n in heads if "AMENDED" in lines[i].upper()}
+    if not amended:
+        return text
+    skip = False
+    for i, line in enumerate(lines):
+        h = pr.tsl.RACE_HEAD.match(line)
+        if h:
+            skip = int(h.group(1)) in amended and "AMENDED" not in line.upper()
+        elif pr.tsl.OTHER_HEAD.search(line):
+            skip = False
+        if skip:
+            lines[i] = ""
+    return "\n".join(lines)
+
+
 def race_rows(year):
     """{(round, label): [{name, no, st}]} plus notes."""
     out, notes = {}, []
@@ -172,7 +194,7 @@ def race_rows(year):
                 continue
             # A penalty marker glued to the car number ("7*") breaks the
             # alternate-layout row match; blank it, keeping the columns.
-            st = pr.parse_status(re.sub(r"(?<=\d)(\s*)\*", r"\1 ", text))
+            st = pr.parse_status(prefer_amended(re.sub(r"(?<=\d)(\s*)\*", r"\1 ", text)))
             labels = [x["label"] for x in r["races"] if x["label"] in pr.RACE_LABELS]
             ns = sorted(st)
             if len(ns) != len(labels):

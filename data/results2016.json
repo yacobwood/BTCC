@@ -110505,7 +110505,8 @@
               "time": "",
               "gap": "EX",
               "bestLap": "",
-              "points": 0
+              "points": 0,
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -110516,7 +110517,8 @@
               "time": "",
               "gap": "EX",
               "bestLap": "",
-              "points": 1
+              "points": 1,
+              "status": "DQ"
             },
             {
               "pos": 0,

@@ -36648,7 +36648,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -70343,7 +70344,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,

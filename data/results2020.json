@@ -82245,7 +82245,8 @@
               "time": "",
               "gap": "DNS",
               "bestLap": "",
-              "points": 0
+              "points": 0,
+              "status": "DNS"
             }
           ],
           "weather": {

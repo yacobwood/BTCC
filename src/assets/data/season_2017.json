@@ -7526,7 +7526,7 @@
             {
               "pos": 15,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
               "laps": 23,
               "time": "",
@@ -7711,7 +7711,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -19584,7 +19585,7 @@
             {
               "pos": 23,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
               "laps": 15,
               "time": "",
@@ -19715,7 +19716,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "+23.791"
+              "displayTime": "+23.791",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -27712,7 +27714,7 @@
             {
               "pos": 9,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
               "laps": 17,
               "time": "",
@@ -27992,7 +27994,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -28064,7 +28067,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -85299,7 +85302,7 @@
             {
               "pos": 0,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
               "laps": 0,
               "time": "",
@@ -85324,7 +85327,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -111471,7 +111475,7 @@
             {
               "pos": 19,
               "no": 40,
-              "driver": "Árón Taylor-Smith",
+              "driver": "\u00c1r\u00f3n Taylor-Smith",
               "team": "MG Racing RCIB Insurance",
               "laps": 18,
               "time": "",
@@ -111639,6 +111643,38 @@
               "l": false,
               "p": false,
               "displayTime": "-"
+            },
+            {
+              "pos": 0,
+              "no": 5,
+              "driver": "Rob Collard",
+              "team": "Team BMW",
+              "laps": 13,
+              "time": "",
+              "gap": "",
+              "bestLap": "1:00.367",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-",
+              "status": "DNF"
+            },
+            {
+              "pos": 0,
+              "no": 61,
+              "driver": "Will Burns",
+              "team": "Autoaid/RCIB Insurance Racing",
+              "laps": 13,
+              "time": "",
+              "gap": "",
+              "bestLap": "1:00.363",
+              "points": 0,
+              "fl": false,
+              "l": false,
+              "p": false,
+              "displayTime": "-",
+              "status": "DNF"
             }
           ]
         ,
@@ -142660,7 +142696,7 @@
       "wins": 0,
       "podiums": 0,
       "poles": 0,
-      "fastestLaps": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {

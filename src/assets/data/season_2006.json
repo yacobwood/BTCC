@@ -29,8 +29,8 @@
       "team": "Team RAC",
       "points": 240,
       "wins": 2,
-      "seconds": 6,
-      "thirds": 6,
+      "seconds": 7,
+      "thirds": 5,
       "car": "",
       "cls": "I"
     },
@@ -74,7 +74,7 @@
       "points": 139,
       "wins": 0,
       "seconds": 1,
-      "thirds": 4,
+      "thirds": 5,
       "car": "",
       "cls": "M"
     },
@@ -95,7 +95,7 @@
       "team": "Team RAC",
       "points": 97,
       "wins": 0,
-      "seconds": 1,
+      "seconds": 0,
       "thirds": 1,
       "car": "",
       "cls": "I"
@@ -453,7 +453,7 @@
               "gap": "+9.291",
               "bestLap": "0:50.108",
               "points": 15,
-              "fl": false,
+              "fl": true,
               "p": true,
               "avgLapSpeed": ""
             },
@@ -6601,20 +6601,6 @@
             },
             {
               "pos": 2,
-              "no": 7,
-              "driver": "Rob Collard",
-              "team": "Team RAC",
-              "laps": 27,
-              "time": "",
-              "gap": "+3.624",
-              "bestLap": "0:50.193",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 3,
               "no": 6,
               "driver": "Colin Turkington",
               "team": "Team RAC",
@@ -6628,7 +6614,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 4,
+              "pos": 3,
               "no": 5,
               "driver": "Tom Chilton",
               "team": "VX Racing",
@@ -6637,12 +6623,12 @@
               "gap": "+5.062",
               "bestLap": "0:49.852",
               "points": 11,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
             {
-              "pos": 5,
+              "pos": 4,
               "no": 52,
               "driver": "Gordon Shedden",
               "team": "Team Halfords",
@@ -6651,12 +6637,12 @@
               "gap": "+0.358",
               "bestLap": "0:50.036",
               "points": 9,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": ""
             },
             {
-              "pos": 6,
+              "pos": 5,
               "no": 14,
               "driver": "James Thompson",
               "team": "SEAT Sport UK",
@@ -6670,7 +6656,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 7,
+              "pos": 6,
               "no": 11,
               "driver": "Fabrizio Giovanardi",
               "team": "VX Racing",
@@ -6684,7 +6670,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 8,
+              "pos": 7,
               "no": 10,
               "driver": "Gavin Smith",
               "team": "VX Racing",
@@ -6698,7 +6684,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 9,
+              "pos": 8,
               "no": 55,
               "driver": "David Pinkney",
               "team": "Motorbase Performance",
@@ -6712,7 +6698,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 10,
+              "pos": 9,
               "no": 28,
               "driver": "Jason Hughes",
               "team": "Kartworld Racing",
@@ -6726,7 +6712,7 @@
               "avgLapSpeed": ""
             },
             {
-              "pos": 11,
+              "pos": 10,
               "no": 82,
               "driver": "Fiona Leggate",
               "team": "Thurlby Motors Boston Bowl",
@@ -6738,6 +6724,21 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 7,
+              "driver": "Rob Collard",
+              "team": "Team RAC",
+              "laps": 27,
+              "time": "",
+              "gap": "+3.624",
+              "bestLap": "0:50.193",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -11044,7 +11045,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -54726,7 +54728,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -77880,20 +77883,6 @@
             },
             {
               "pos": 11,
-              "no": 6,
-              "driver": "Colin Turkington",
-              "team": "Team RAC",
-              "laps": 14,
-              "time": "",
-              "gap": "+20.406",
-              "bestLap": "1:01.613",
-              "points": 0,
-              "fl": false,
-              "p": false,
-              "avgLapSpeed": ""
-            },
-            {
-              "pos": 12,
               "no": 55,
               "driver": "David Pinkney",
               "team": "Motorbase Performance",
@@ -77905,6 +77894,91 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 12,
+              "no": 16,
+              "driver": "Richard Marsh",
+              "team": "",
+              "laps": 14,
+              "time": "",
+              "gap": "+37.225",
+              "bestLap": "1:03.433",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 13,
+              "no": 66,
+              "driver": "Mark Smith",
+              "team": "",
+              "laps": 14,
+              "time": "",
+              "gap": "+38.355",
+              "bestLap": "1:03.090",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 14,
+              "no": 42,
+              "driver": "Darren Dowling",
+              "team": "",
+              "laps": 14,
+              "time": "",
+              "gap": "+41.794",
+              "bestLap": "1:03.611",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 15,
+              "no": 19,
+              "driver": "Nick Leason",
+              "team": "",
+              "laps": 14,
+              "time": "",
+              "gap": "+51.142",
+              "bestLap": "1:02.883",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 16,
+              "no": 43,
+              "driver": "Chris Stockton",
+              "team": "",
+              "laps": 14,
+              "time": "",
+              "gap": "+52.023",
+              "bestLap": "1:03.655",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 6,
+              "driver": "Colin Turkington",
+              "team": "Team RAC",
+              "laps": 0,
+              "time": "",
+              "gap": "+14 Laps",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
             },
             {
               "pos": 0,
@@ -77989,6 +78063,21 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 79,
+              "driver": "Mark Jones",
+              "team": "",
+              "laps": 5,
+              "time": "",
+              "gap": "+9 Laps",
+              "bestLap": "1:06.459",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "NC"
             }
           ]
         ,
@@ -84032,7 +84121,7 @@
       "wins": 4,
       "podiums": 10,
       "poles": 2,
-      "fastestLaps": 8,
+      "fastestLaps": 9,
       "dnfs": 6
     },
     {
@@ -84060,7 +84149,7 @@
       "team": "VX Racing",
       "races": 30,
       "wins": 0,
-      "podiums": 5,
+      "podiums": 6,
       "poles": 1,
       "fastestLaps": 2,
       "dnfs": 7
@@ -84080,7 +84169,7 @@
       "team": "Team RAC",
       "races": 30,
       "wins": 0,
-      "podiums": 2,
+      "podiums": 1,
       "poles": 0,
       "fastestLaps": 2,
       "dnfs": 7

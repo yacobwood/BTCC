@@ -11682,7 +11682,7 @@
             {
               "pos": 3,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BMR",
               "laps": 27,
               "time": "",
@@ -11975,7 +11975,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -33744,7 +33744,7 @@
             {
               "pos": 11,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BMR",
               "laps": 16,
               "time": "",
@@ -33925,7 +33925,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -50068,7 +50068,7 @@
             {
               "pos": 7,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BMR",
               "laps": 15,
               "time": "",
@@ -50327,7 +50327,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -82243,7 +82243,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -88407,7 +88407,7 @@
             {
               "pos": 17,
               "no": 40,
-              "driver": "Árón Smith",
+              "driver": "\u00c1r\u00f3n Smith",
               "team": "Team BMR",
               "laps": 25,
               "time": "",
@@ -88524,7 +88524,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -140825,7 +140825,7 @@
       "wins": 4,
       "podiums": 11,
       "poles": 0,
-      "fastestLaps": 5,
+      "fastestLaps": 6,
       "dnfs": 2
     },
     {
@@ -140845,7 +140845,7 @@
       "wins": 3,
       "podiums": 7,
       "poles": 0,
-      "fastestLaps": 1,
+      "fastestLaps": 2,
       "dnfs": 2
     },
     {
@@ -140875,7 +140875,7 @@
       "wins": 2,
       "podiums": 5,
       "poles": 1,
-      "fastestLaps": 3,
+      "fastestLaps": 5,
       "dnfs": 3
     },
     {
@@ -140895,7 +140895,7 @@
       "wins": 2,
       "podiums": 8,
       "poles": 2,
-      "fastestLaps": 1,
+      "fastestLaps": 2,
       "dnfs": 6
     },
     {

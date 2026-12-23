@@ -515,7 +515,7 @@
               "gap": "+9.100",
               "bestLap": "0:49.466",
               "points": 3,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "137.149"
             },
@@ -683,7 +683,7 @@
               "gap": "+2 Laps",
               "bestLap": "0:49.202",
               "points": 1,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -5306,7 +5306,7 @@
               "gap": "+1.671",
               "bestLap": "0:49.594",
               "points": 8,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "127.252"
             },
@@ -5320,7 +5320,7 @@
               "gap": "+3.587",
               "bestLap": "0:49.491",
               "points": 7,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": "127.088"
             },
@@ -10657,7 +10657,7 @@
               "gap": "+0.882",
               "bestLap": "0:49.588",
               "points": 13,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": "118.392"
             },
@@ -10713,7 +10713,7 @@
               "gap": "+8.263",
               "bestLap": "0:49.812",
               "points": 5,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "117.847"
             },
@@ -22319,7 +22319,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -33865,7 +33866,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -43771,7 +43773,7 @@
               "gap": "",
               "bestLap": "1:51.885",
               "points": 16,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -43799,7 +43801,7 @@
               "gap": "+1.973",
               "bestLap": "1:53.055",
               "points": 12,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -57387,7 +57389,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -86742,7 +86745,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -86756,7 +86760,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -107646,7 +107651,7 @@
       "wins": 5,
       "podiums": 15,
       "poles": 0,
-      "fastestLaps": 9,
+      "fastestLaps": 8,
       "dnfs": 0
     },
     {
@@ -107706,7 +107711,7 @@
       "wins": 2,
       "podiums": 4,
       "poles": 1,
-      "fastestLaps": 0,
+      "fastestLaps": 1,
       "dnfs": 3
     },
     {
@@ -107716,7 +107721,7 @@
       "wins": 2,
       "podiums": 6,
       "poles": 2,
-      "fastestLaps": 3,
+      "fastestLaps": 4,
       "dnfs": 7
     },
     {
@@ -107746,7 +107751,7 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
-      "fastestLaps": 3,
+      "fastestLaps": 2,
       "dnfs": 5
     },
     {

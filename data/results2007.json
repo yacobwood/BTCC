@@ -352,6 +352,21 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 48,
+              "driver": "Mat Jackson",
+              "team": "Jacksons Msport",
+              "laps": 0,
+              "time": "",
+              "gap": "+27 Laps",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DQ"
             }
           ]
         },
@@ -991,7 +1006,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": "132.085"
+              "avgLapSpeed": "132.085",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -28570,7 +28586,7 @@
               "gap": "+0.046",
               "bestLap": "1:39.263",
               "points": 13,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": "99.682"
             },
@@ -28584,7 +28600,7 @@
               "gap": "+0.988",
               "bestLap": "1:39.263",
               "points": 11,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "99.633"
             },
@@ -43381,7 +43397,8 @@
               "points": 1,
               "fl": false,
               "p": true,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -52935,7 +52952,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -52949,7 +52967,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -52963,7 +52982,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -52977,7 +52997,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -52991,7 +53012,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -53005,7 +53027,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -53033,7 +53056,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -53047,7 +53071,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -53061,7 +53086,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ],
           "lapChart": [
@@ -63435,7 +63461,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": "133.706"
+              "avgLapSpeed": "133.706",
+              "status": "DQ"
             },
             {
               "pos": 0,

@@ -438,6 +438,36 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 10,
+              "driver": "James Kaye",
+              "team": "Synchro Motorsport",
+              "laps": 13,
+              "time": "",
+              "gap": "",
+              "bestLap": "1:13.418",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
+            },
+            {
+              "pos": 0,
+              "no": 77,
+              "driver": "Richard Williams",
+              "team": "HPI Racing with Friends Reunited",
+              "laps": 13,
+              "time": "",
+              "gap": "",
+              "bestLap": "1:18.344",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "NC"
             }
           ]
         ,
@@ -2127,6 +2157,21 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 10,
+              "driver": "James Kaye",
+              "team": "Synchro Motorsport",
+              "laps": 1,
+              "time": "",
+              "gap": "+15 Laps",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
             }
           ]
         ,
@@ -3568,6 +3613,21 @@
               "fl": false,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 10,
+              "driver": "James Kaye",
+              "team": "Synchro Motorsport",
+              "laps": 0,
+              "time": "",
+              "gap": "",
+              "bestLap": "",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
             }
           ]
         ,
@@ -9943,7 +10003,7 @@
               "gap": "+5.266",
               "bestLap": "1:34.145",
               "points": 3,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -9971,7 +10031,7 @@
               "gap": "",
               "bestLap": "1:33.178",
               "points": 0,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -12402,7 +12462,7 @@
               "gap": "+2.114",
               "bestLap": "1:33.491",
               "points": 16,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -12430,7 +12490,7 @@
               "gap": "+1.690",
               "bestLap": "1:33.810",
               "points": 11,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -15085,7 +15145,7 @@
               "gap": "",
               "bestLap": "1:33.148",
               "points": 0,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": ""
             },
@@ -15101,7 +15161,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -51932,7 +51993,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -60288,7 +60350,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DQ"
             },
             {
               "pos": 0,
@@ -64266,7 +64329,7 @@
       "wins": 6,
       "podiums": 20,
       "poles": 1,
-      "fastestLaps": 10,
+      "fastestLaps": 9,
       "dnfs": 0
     },
     {
@@ -64326,7 +64389,7 @@
       "wins": 2,
       "podiums": 5,
       "poles": 0,
-      "fastestLaps": 3,
+      "fastestLaps": 2,
       "dnfs": 3
     },
     {
@@ -64336,7 +64399,7 @@
       "wins": 0,
       "podiums": 3,
       "poles": 0,
-      "fastestLaps": 0,
+      "fastestLaps": 1,
       "dnfs": 4
     },
     {

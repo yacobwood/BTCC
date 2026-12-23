@@ -18952,7 +18952,7 @@
               "gap": "+4.365",
               "bestLap": "1:10.841",
               "points": 14,
-              "fl": true,
+              "fl": false,
               "p": false,
               "avgLapSpeed": "148.282"
             },
@@ -19050,7 +19050,7 @@
               "gap": "+14.458",
               "bestLap": "1:10.841",
               "points": 6,
-              "fl": false,
+              "fl": true,
               "p": false,
               "avgLapSpeed": "147.215"
             },

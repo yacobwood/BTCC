@@ -84372,7 +84372,7 @@
               "gap": "",
               "bestLap": "",
               "points": 0,
-              "fl": false,
+              "fl": true,
               "l": false,
               "p": false,
               "displayTime": "-"
@@ -84420,7 +84420,8 @@
               "fl": false,
               "l": false,
               "p": false,
-              "displayTime": "-"
+              "displayTime": "-",
+              "status": "DNS"
             }
           ]
         ,
@@ -116257,7 +116258,7 @@
       "wins": 5,
       "podiums": 13,
       "poles": 2,
-      "fastestLaps": 3,
+      "fastestLaps": 4,
       "dnfs": 2
     },
     {
