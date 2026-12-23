@@ -275,6 +275,28 @@
       "capturedCount": 25,
       "totalCount": 25,
       "complete": true
+    },
+    {
+      "slug": "2026-team-cprl",
+      "title": "2026: Team CPRL Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/5b9958f4-6256-411f-9541-fcc824032234/99635835-9a76-4d8e-942f-b61e99d70c46/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
+    },
+    {
+      "slug": "2026-team-steel-seal-with-power-maxed-racing",
+      "title": "2026: Team Steel Seal with Power Maxed Racing",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/14d88349-fb1f-4f0f-9fa7-7f07ce103ec6/84d43895-ffa6-4330-b4c1-19ba254edaac/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
     }
   ]
 }
