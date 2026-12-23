@@ -230,6 +230,30 @@ after `scrape_calendar.py` in the same job, so they see the freshly-written `ful
 moved to `archive/` - see `archive/README.md` for what they did.
 The rest are manual/ad-hoc maintenance scripts, not wired into any workflow.
 
+## Driver stats audit (`audit/`, one-off research)
+
+Grades every driver stat in the app against the TSL books and standings, btcc.net, Wikipedia
+and DriverDB. The report and its machine-readable findings live in `docs/driver-stats-audit/`
+(start with its `README.md`). Nothing here writes to `data/` or `src/`. Not wired into any
+workflow.
+
+| Script | What it does | Output |
+|---|---|---|
+| `subjects.py` | Who is audited: every driver in the app with all name variants | `sources/subjects.json` |
+| `tsl_standings.py` | Final standings PDFs 2003-2026 (local `Post Race Docs`, TSL for the misfiled years) | `sources/tsl_standings.json` |
+| `tsl_books.py` | Every race status, qualifying pole and fastest lap from the round books 2004-2026 | `sources/tsl_books.json` |
+| `btccnet.py` | btcc.net all-time tables and current-driver profiles (headless Chromium, throttled) | `sources/btccnet.json` |
+| `wikipedia.py` | Wikipedia results tables through the MediaWiki API | `sources/wikipedia.json` |
+| `driverdb.py` | DriverDB season standings | `sources/driverdb.json` |
+| `compare.py` | Grades every field and writes the findings (race-level detail goes to `race_level.json`) | `findings.json` and `status.json` |
+| `race_votes.py` | Settles fastest-lap disagreements race by race | `sources/race_votes.json` |
+| `render_report.py` | Applies the hand research in `sources/research.json` and writes the report | `README.md`, `findings.json` |
+
+Order after any change: `compare.py`, then `race_votes.py`, then `compare.py` again (it reads
+the votes), then `render_report.py` last (`compare.py` rewrites `findings.json` without the
+hand research). Network pages are cached in `audit/cache/` (gitignored) so a rerun fetches
+nothing. Parser tests: `python -m pytest audit/test_audit_parsers.py`.
+
 ## Testing
 
 ```bash

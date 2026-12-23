@@ -1,0 +1,167 @@
+{
+ "retrieved": "2026-12-23",
+ "items": {
+  "Tom Chilton|2006|podiums": {
+   "finding": "Brands Hatch Indy Race 3 (round 1): Rob Collard crossed the line second but the amended TSL classification excludes car 7 \"pending appeal to MSA\". The final 2006 standings give Collard 0 for that race while Turkington scores 12 (second place) and Chilton 11 (third place plus a lead point), so the exclusion stood after the appeal. crash.net reported the stewards upheld it before the case went to the National Court. The app still shows Collard second, which costs Chilton a podium.",
+   "sources": [
+    {
+     "source": "crash.net",
+     "value": "Collard excluded by the stewards; Team RAC appeal to the National Court",
+     "ref": "https://crash.net/btcc/news/9078/1/neal-angry-over-uncalled-for-incident",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "source": "TSL final standings 2006",
+     "value": "race 3 cells: Collard 0, Turkington 12, Chilton 11",
+     "ref": "Post Race Docs/Chapionship points/2006.pdf",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Rob Collard|2006|podiums": {
+   "finding": "The second place at Brands Hatch Indy Race 3 was taken away: the amended classification excludes car 7 and the final standings give car 7 no points for that race. See Tom Chilton 2006 podiums."
+  },
+  "John George|2007|dnfs": {
+   "verdict": "WRONG",
+   "confidence": "estimate",
+   "finding": "Brands Hatch GP Race 1 (round 8) was restarted after a first-lap crash. The TSL classification prints nine cars as DNS with 0 laps: Neal, Murray, Kerry, Ferrier, Hughes, Mat Jackson, George, Pinkney and Leggate. The app has 0-lap retirement rows for all nine and Wikipedia shows them as retirements. The official classification decides race status, so all nine rows should read DNS. Some of the nine show no profile finding only because the career file's whole-round rule or another difference hides it; the Stats tab shows the extra DNF for each."
+  },
+  "Eoin Murray|2007|dnfs": {
+   "verdict": "WRONG",
+   "confidence": "estimate",
+   "finding": "Brands Hatch GP Race 1 (round 8): the TSL classification prints car 14 as DNS with 0 laps after the restart. See John George 2007 DNFs for the nine rows involved."
+  },
+  "Shaun Watson-Smith|2004|dnfs": {
+   "finding": "Mondello Race 2 (round 5): car 20 is on the printed grid (row 6) but appears nowhere in the amended classification, not even under NOT CLASSIFIED. The app has a 0-lap retirement row. The book cannot settle whether the car started; keep the row until a race report says otherwise."
+  },
+  "Árón Taylor-Smith|bio|nationality": {
+   "verdict": "WRONG",
+   "confidence": "confirmed",
+   "proposedValue": "Irish",
+   "finding": "btcc.net gives the nationality as Irish and Wikipedia opens with \"an Irish racing driver\". Both give the birthplace as Dublin, which also makes the app's Ballymena birthplace wrong.",
+   "sources": [
+    {
+     "source": "Wikipedia (lead)",
+     "value": "an Irish racing driver, born Dublin",
+     "ref": "https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Nicolas Hamilton|bio|btccDebut": {
+   "verdict": "WRONG",
+   "confidence": "confirmed",
+   "proposedValue": "2015 (Croft)",
+   "finding": "The BTCC debut was a guest entry at Croft in 2015 in an AmD Tuning Audi S3 (12 starts that year in the TSL books). The app's first season is 2019 because 2015 is missing.",
+   "sources": [
+    {
+     "source": "btcc.net news",
+     "value": "confirms 2015 programme with AmD Tuning",
+     "ref": "https://btcc.net/?p=9629",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "source": "RACER",
+     "value": "to make BTCC debut at Croft",
+     "ref": "https://racer.com/2015/03/24/hamilton-to-make-btcc-debut-at-croft/",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "source": "Autosport",
+     "value": "partial 2015 campaign",
+     "ref": "https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "source": "Motorsport.com",
+     "value": "debut weekend at Croft",
+     "ref": "https://www.motorsport.com/btcc/news/hamilton-really-happy-with-debut-btcc-weekend-at-croft/613398/",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Nicolas Hamilton|2015|season": {
+   "finding": "Guest entry with AmD Tuning (Audi S3) from Croft onwards, not eligible for points. The TSL books hold 12 starts and DriverDB lists 12 events.",
+   "sources": [
+    {
+     "source": "Autosport",
+     "value": "partial 2015 campaign",
+     "ref": "https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Dan Cammish|career|wins": {
+   "finding": "Brands Hatch GP 2026 Race 3: the amended TSL classification gives Cammish the win after a 5 second penalty dropped Ricky Collard. btcc.net's all-time table still shows the provisional result (Cammish 18, Collard 1). The app already follows the amended result through STALE_OFFICIAL_WINS in scrape_btcc_stats.py. Keep 19.",
+   "sources": [
+    {
+     "source": "TSL amended classification",
+     "value": "Cammish first, Collard penalised",
+     "ref": "https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Ricky Collard|career|wins": {
+   "finding": "The one btcc.net win is the provisional Brands Hatch GP 2026 Race 3 result. The amended TSL classification moved it to Cammish. Keep 0.",
+   "sources": [
+    {
+     "source": "TSL amended classification",
+     "value": "Cammish first, Collard penalised",
+     "ref": "https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "Max Buxton|career|races": {
+   "finding": "btcc.net's 12 starts are the 2026 races only. The TSL books also hold 15 starts in 2025."
+  },
+  "Andy Priaulx|2001|pos": {
+   "verdict": "DEFINITIONAL",
+   "confidence": "estimate",
+   "finding": "Priaulx and Mark Blair finished level on 15 points. Wikipedia (the driver page and the 2001 season article) puts Priaulx 11th and DriverDB puts Priaulx 12th. Only the tie-break differs and no official 2001 standings PDF is on hand. Keep 11."
+  },
+  "Matt Neal|2000|podiums": {
+   "finding": "Wikipedia's race cells show five top-three finishes, a Brands Hatch win among them. DriverDB's 4 looks like a miss. Keep 5 unless the 2000 results say otherwise."
+  },
+  "Matt Neal|2013|fastestLaps": {
+   "finding": "Donington Park Race 2 (round 2): the book's FASTEST LAP line names Jeff Smith while Wikipedia marks both Smith and Neal in italics. The app flags Neal. The book line is followed here."
+  },
+  "Mike Jordan|2007|fastestLaps": {
+   "finding": "The app's race rows give 5 fastest laps against 2 in the book while Wikipedia and DriverDB give 3. The race-by-race vote settled the races where the app and the book disagree; the one race behind Wikipedia's higher figure is not settled."
+  }
+ },
+ "top": [
+  "**Current drivers' profiles show inflated poles.** drivers.json history was typed in by hand from Wikipedia, where bold marks the first car on every race grid. 41 season values are wrong (for example Josh Cook 17 career poles against 6 on btcc.net and in the TSL books, Gordon Shedden 24 against 12). The career file and race rows are already right.",
+  "**Senna Proctor's profile is empty.** drivers.json has no history for this driver, so the profile shows 0 wins and 0 podiums where btcc.net and the books give 2 wins and 13 podiums. The bio facts are missing too. Daryl De Leon's profile lacks 2023 and 2024 for the same reason.",
+  "**Former drivers' DNF counts are short.** career_stats.py skips every DNF in a round where all three races show position 0 and 0 laps. That guard predates the padding fix and now hides real retirements in 36 seasons (Warren Scott 2014 shows 6 against 13 in the book).",
+  "**The Results > Stats tab is stale.** driverStats in the season files was not rebuilt after the padding fix in 70 cases where the race rows already match the book (Max Coates 2015 shows 30 races and 27 DNFs against 3 starts). Another 97 follow race-row differences.",
+  "**The Records screen is stale.** records.json predates the padding fix and the end of 2026: 429 figures differ from the TSL recount, mostly starts and DNFs. Six drivers appear twice under two spellings and ten career drivers have no Records row. Do not regenerate it with compute_records.py as it stands: that drops curated wins (Plato 97 would fall to 83).",
+  "**Race rows that differ from the official result.** 65 profile values trace back to the race rows themselves. Most are fastest-lap flags (38 races have the flag on the wrong car or none at all); the rest are status errors such as Rob Collard still classified second at Brands Hatch Indy 2006 after being excluded.",
+  "**Missing seasons.** Nicolas Hamilton 2015, Jake Hill 2015, Andy Neate 2016 and Andrew Jordan 2021 (guest outings with starts in the books), plus Danny Buxton 2003 who has no career at all. James Kaye's lower-class seasons before 1990 are missing as well.",
+  "**Bio facts.** Four birthplaces are wrong against btcc.net and Wikipedia (Cammish, Cook, Smiley and Taylor-Smith). Taylor-Smith is Irish rather than Northern Irish. Nicolas Hamilton's debut is 2015 rather than 2019."
+ ],
+ "method": [
+  "**Who.** Every driver with a career in the app was audited season by season, along with the 2026 grid and the two 2027 signings. The older names on the Records screen were checked for wins and titles against btcc.net.",
+  "**Definitions.** Wins and podiums count Race 1 to Race 3 only; the 2026 Qualifying Race scores points but no podium (Sporting Regulations 1.6). A pole is one per round: the qualifying P1 from 2004 and before that the first race's grid (2003) or a marked race (earlier years). A fastest lap counts per championship race. A DNF is a starter not classified as a finisher, which includes exclusions; a car printed DNS is not a starter. Starts are races started.",
+  "**Authority.** The TSL round books decide race-level facts and the TSL final standings decide places and points. btcc.net decides the official all-time figures and bio facts. It is the default wherever it publishes a figure. It is challenged only where a TSL document contradicts it or where its counter is visibly out of date. Wikipedia and DriverDB are independent checks; DriverDB pole counts are ignored in years where it counts race poles and for 2026 (it counts the Qualifying Race).",
+  "**Coverage.** TSL books cover 2004 to 2026 (all 690 championship races read, 2026 Brands Hatch GP fetched from TSL). TSL standings cover 2003 to 2025. Before 2004 the app's seasons come from Wikipedia, so DriverDB is the only independent check there and most of those values are graded \"one source\".",
+  "**Reader fixes made for this audit.** The older book readers dropped some rows: excluded cars and lines printed in layouts they did not expect. A plain line reader and the \"Car N Excluded from Results\" notes now fill those gaps (19 rows across 2004 to 2010) and read 2005 Donington Park round 1 in full. Nick Foster retired before the red flag in Race 3 at Brands Hatch Indy 2012 and is listed only on the first-part information sheet, so that sheet is read as well. Every year's classified places run 1 to n with one exception that is in the official document itself (2016 Silverstone Race 1 has no 21st after two exclusions).",
+  "**Fastest laps.** Where the app's flag and the book's FASTEST LAP line differ (or Wikipedia's italics name another car) the race is settled by vote: the book line, the book's best-lap column, Wikipedia and the official points cell (a classified driver with no bonus point over their place points cannot hold the fastest lap). The printed line is sometimes wrong: in five 2008 races it names a different car from the book's own best-lap column and Wikipedia. Season fastest-lap counts in this report use the settled answer.",
+  "**Ties.** Fifteen season places differ from Wikipedia or DriverDB only because the drivers finished level on points. For thirteen of them the official standings apply the countback, so the app's place is confirmed; the other two sit inside a place DriverDB shares between tied drivers. They are listed in status.json under pointsTies.",
+  "**Causes.** Each finding carries a cause where one is known: grid (hand-typed drivers.json), dnfs (the career file's whole-round DNF rule), derived (a figure not rebuilt from race rows that already match the book), rows (the race rows differ from the book) or records (records.json is stale). The fix stage can work through them by cause.",
+  "**Hand check.** On 23 December ten findings and ten confirmed values drawn at random were checked by hand against the cited PDF or page. Nine of the findings held. The tenth (Nick Foster 2012 races and DNFs) came from the red-flag gap described above; the reader now covers it and the finding is gone. All ten confirmed values held, though seven of them are zeros, which are the easiest values to get right."
+ ],
+ "btccnet": [
+  "**Wins: Dan Cammish 18 and Ricky Collard 1.** btcc.net shows the provisional Brands Hatch GP 2026 Race 3 result. The amended TSL classification gives the win to Cammish, so the app's 19 and 0 stand.",
+  "**Fastest laps look frozen at the end of 2024.** For eight current drivers btcc.net's figure equals the TSL count to the end of 2024 exactly (Sutton 47 against 67 now, Rainford 0 against 4). A few others fit no cut-off (Ingram 35 against 52, Morgan 17 against 16).",
+  "**Poles count the 2026 Qualifying Race winner.** For 2026 btcc.net credits the Race 1 pole, which goes to whoever wins the Qualifying Race, where the book and the app count qualifying P1. That explains the gap for six drivers exactly, Sutton and Cammish among them. Ingram 13 against 14 is the one pole count it does not explain.",
+  "**Starts.** Max Buxton shows 12 starts where the books hold 27 (the 2025 season is left out). Shedden, Lloyd, Morgan and Osborne differ from the book count by one or two."
+ ],
+ "notStored": [
+  "Independents Trophy and Jack Sears Trophy titles (btcc.net lists both champions by year)",
+  "Career starts on a profile (btcc.net shows races for current drivers)",
+  "Laps led and lead points per race",
+  "Date of birth for most former drivers (Wikipedia has it for almost all)"
+ ]
+}
