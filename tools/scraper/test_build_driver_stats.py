@@ -243,6 +243,13 @@ class TestLiveSeason(unittest.TestCase):
         r = build(live={2026: {"rounds": self.ROUNDS}}, standings=st, calendars={2027: 10})
         self.assertTrue(season(r, "Bravo Driver", 2026)["champion"])
 
+    def test_a_season_still_running_is_marked_in_progress(self):
+        st = {"season": "2026", "standings": [{"pos": 1, "driver": "Bravo DRIVER", "points": 60, "team": "B"}]}
+        r = build(live={2026: {"rounds": self.ROUNDS}}, standings=st, calendars={2026: 10})
+        self.assertTrue(season(r, "Bravo Driver", 2026)["inProgress"])
+        r = build(live={2026: {"rounds": self.ROUNDS}}, standings=st, calendars={2026: 1})
+        self.assertNotIn("inProgress", season(r, "Bravo Driver", 2026))
+
     def test_season_complete(self):
         self.assertTrue(b.season_complete(2026, 10, {2026: 10}))
         self.assertFalse(b.season_complete(2026, 9, {2026: 10}))

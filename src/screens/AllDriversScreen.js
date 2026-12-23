@@ -92,8 +92,10 @@ export default function AllDriversScreen({navigation, route}) {
 
   // The archive's first season, not the earliest year anyone raced: a current
   // driver's history can go back further (Gordon Shedden 2001), but the list
-  // only holds everyone from the archive's start.
-  const firstYear = sources.careers?.years?.[0] ?? null;
+  // only holds everyone from the archive's start. driver_stats.json names it
+  // ratesFrom (the first season held race by race); the careers file, read
+  // under the legacy flag, as its first year.
+  const firstYear = (sources.legacy ? sources.careers?.years?.[0] : sources.stats?.ratesFrom) ?? null;
   const countLabel = query.trim()
     ? `${results.length} ${results.length === 1 ? 'MATCH' : 'MATCHES'}`
     : `${directory.length} DRIVERS${firstYear ? ` SINCE ${firstYear}` : ''}`;

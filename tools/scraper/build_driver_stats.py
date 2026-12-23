@@ -70,7 +70,7 @@ NON_STARTS = {"DNS", "NS", "WD"}
 PRE_ARCHIVE_KEYS = ("year", "team", "class", "pos", "classPos", "points", "wins", "podiums",
                     "poles", "fastestLaps", "dnfs", "champion")
 SEASON_KEYS = ("year", "team", "car", "teams", "class", "pos", "classPos", "points", "starts", "wins",
-               "podiums", "poles", "fastestLaps", "dnfs", "champion", "guest", "source")
+               "podiums", "poles", "fastestLaps", "dnfs", "champion", "inProgress", "guest", "source")
 COUNT_KEYS = ("wins", "podiums", "poles", "fastestLaps", "dnfs")
 HISTORY_KEYS = ("year", "team", "car", "class", "pos", "classPos", "points", "wins", "podiums", "poles",
                 "fastestLaps", "dnfs", "champion", "teams")
@@ -391,6 +391,10 @@ def build(inputs):
                     row["car"] = car
             if complete and row["pos"] == 1:
                 row["champion"] = True
+            if not complete:
+                # A live season still running: profiles badge it rather
+                # than read its place as final (driver_stats.json only).
+                row["inProgress"] = True
             seasons[pk][year] = row
 
     for y in sorted(inputs["archive"]):

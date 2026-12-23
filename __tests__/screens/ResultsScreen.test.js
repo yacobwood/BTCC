@@ -53,9 +53,27 @@ jest.mock('../../src/assets/seasonData', () => ({
 // Profile lookup stubbed so each test decides which names have a profile
 // (driverProfiles.js has its own tests against the real data files).
 const mockResolveProfile = jest.fn(() => null);
+// The driver tables the screen reads: driver_stats.json by default (null
+// here, so the Stats tab falls back to the season files) with the old files
+// under the driver_stats_legacy flag. One object, so hooks see a stable value.
+const mockSources = {legacy: false, stats: null};
 jest.mock('../../src/utils/driverProfiles', () => ({
-  useDriverProfileResolver: () => mockResolveProfile,
+  useDriverSources: () => mockSources,
+  resolveDriverProfile: (...args) => mockResolveProfile(...args),
 }));
+
+// A driver_stats.json payload with one Stats row for every year the screen
+// might open (the default year follows the clock).
+const statsTable = (name, team) => ({
+  drivers: [
+    {name, seasons: Array.from({length: 12}, (_, i) => ({
+      year: 2020 + i, team, pos: 2, points: 300, starts: 30,
+      wins: 4, podiums: 9, poles: 1, fastestLaps: 2, dnfs: 3, source: 'archive',
+    }))},
+    // Pre-2004 summaries have no race-by-race counts: never a Stats row.
+    {name: 'Summary Only', seasons: Array.from({length: 12}, (_, i) => ({year: 2020 + i, team: 'X', pos: 1, points: 1, wins: 0, source: 'pre-archive'}))},
+  ],
+});
 
 const {fetchStandings, fetchResults} = require('../../src/api/client');
 const {parseStandings, parseResults} = require('../../src/api/parsers');
@@ -86,6 +104,8 @@ describe('ResultsScreen', () => {
     jest.clearAllMocks();
     mockResolveProfile.mockReset();
     mockResolveProfile.mockReturnValue(null);
+    mockSources.legacy = false;
+    mockSources.stats = null;
     // Make InteractionManager.runAfterInteractions synchronous so deferred loads
     // execute immediately in tests, preventing results state from staying undefined.
     jest.spyOn(InteractionManager, 'runAfterInteractions').mockImplementation(cb => {
@@ -206,6 +226,40 @@ describe('ResultsScreen', () => {
     fireEvent.press(await findByText('Jake HILL'));
     expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: former});
     expect(Analytics.driverClicked).toHaveBeenCalledWith('Jake Hill', 'stats', 'former');
+  });
+
+  it("reads a season's Stats rows from driver_stats.json", async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    const former = {name: 'Jake Hill', isFormer: true, history: []};
+    mockResolveProfile.mockImplementation(name => (name === 'Jake Hill' ? former : null));
+    mockSources.stats = statsTable('Jake Hill', 'Laser Tools Racing');
+    // The season file's own driverStats names someone else: the table wins.
+    getSeasonData.mockReturnValue({
+      ...BUNDLED_2025,
+      driverStats: [{driver: 'Dan Cammish', team: 'NAPA Racing UK', wins: 1, podiums: 2, poles: 0, fastestLaps: 0, dnfs: 0}],
+    });
+    const {getByLabelText, findByText, queryByText} = renderResults();
+    await waitFor(() => getByLabelText('Previous season'));
+    fireEvent.press(getByLabelText('Previous season'));
+    fireEvent.press(await findByText('Jake HILL'));
+    expect(queryByText('Dan CAMMISH')).toBeNull();
+    expect(queryByText('Summary ONLY')).toBeNull();
+    expect(nav.navigate).toHaveBeenCalledWith('DriverDetail', {driver: former});
+    expect(Analytics.driverClicked).toHaveBeenCalledWith('Jake Hill', 'stats', 'former');
+  });
+
+  it('legacy flag: the Stats tab reads the season file, not driver_stats.json', async () => {
+    mockSources.legacy = true;
+    mockSources.stats = statsTable('Jake Hill', 'Laser Tools Racing');
+    getSeasonData.mockReturnValue({
+      ...BUNDLED_2025,
+      driverStats: [{driver: 'Dan Cammish', team: 'NAPA Racing UK', wins: 1, podiums: 2, poles: 0, fastestLaps: 0, dnfs: 0}],
+    });
+    const {getByLabelText, findByText, queryByText} = renderResults();
+    await waitFor(() => getByLabelText('Previous season'));
+    fireEvent.press(getByLabelText('Previous season'));
+    expect(await findByText('Dan CAMMISH')).toBeTruthy();
+    expect(queryByText('Jake HILL')).toBeNull();
   });
 
   it('shows driver name from bundled standings', async () => {

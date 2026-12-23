@@ -33,6 +33,7 @@ import {
   fetchMerchStores,
   fetchPartners,
   fetchDriverCareers,
+  fetchDriverStats,
   fetchGallery,
   fetchGalleryAlbum,
   fetchSessionAnalysis,
@@ -1024,6 +1025,43 @@ describe('fetchDriverCareers', () => {
     global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(cached)});
     await fetchDriverCareers();
     expect(cacheRead).toHaveBeenCalledWith('driver_careers', 24 * 60 * 60 * 1000);
+  });
+});
+
+describe('fetchDriverStats', () => {
+  const BUNDLED = require('../../data/driver_stats.json');
+
+  it('fetches from driver_stats.json with its own cache key', async () => {
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve({drivers: [{name: 'A'}]})});
+    await fetchDriverStats();
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/driver_stats.json'));
+  });
+
+  it('returns the live table when the fetch succeeds', async () => {
+    const live = {ratesFrom: 2004, drivers: [{name: 'New Former', slug: 'new-former', seasons: []}]};
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(live)});
+    expect(await fetchDriverStats()).toEqual(live);
+  });
+
+  it('falls back to the bundled table when the response has no drivers', async () => {
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve({drivers: []})});
+    expect(await fetchDriverStats()).toBe(BUNDLED);
+  });
+
+  it('falls back to the bundled table when fetch fails and no cache exists', async () => {
+    global.fetch.mockRejectedValueOnce(new Error('network error'));
+    cacheRead.mockResolvedValueOnce(null);
+    const result = await fetchDriverStats();
+    expect(result).toBe(BUNDLED);
+    expect(result.drivers.some(d => d.name === 'Jason Plato')).toBe(true);
+  });
+
+  it('keeps a 5-minute cache, like standings, so a scrape shows up soon', async () => {
+    const cached = {drivers: [{name: 'A'}]};
+    cacheRead.mockResolvedValueOnce(cached);
+    global.fetch.mockResolvedValueOnce({ok: true, json: () => Promise.resolve(cached)});
+    await fetchDriverStats();
+    expect(cacheRead).toHaveBeenCalledWith('driver_stats', 5 * 60 * 1000);
   });
 });
 

@@ -4,7 +4,10 @@ import RecordsScreen from '../../src/screens/RecordsScreen';
 import {renderWithProviders, makeNav} from './testUtils';
 
 jest.mock('../../src/utils/analytics', () => ({
-  Analytics: {screen: jest.fn(), navItemClicked: jest.fn(), scrollToTop: jest.fn(), driverClicked: jest.fn()},
+  Analytics: {
+    screen: jest.fn(), navItemClicked: jest.fn(), scrollToTop: jest.fn(), driverClicked: jest.fn(),
+    setDriverStatsSource: jest.fn(), driverStatsFallback: jest.fn(),
+  },
 }));
 
 jest.mock('../../src/store/cache', () => ({
@@ -12,20 +15,24 @@ jest.mock('../../src/store/cache', () => ({
   cacheWrite: jest.fn(),
 }));
 
-const DRIVERS = [
-  {driver: 'Tom Ingram',       starts: 100, wins: 20, podiums: 40, poles: 15, fastestLaps: 12, dnfs: 5,  racesLed: 50, hatTricks: 3, winStreak: 4, bestSeasonWins: 8,  podiumStreak: 10, bestSeasonPodiums: 16, poleStreak: 3, bestSeasonPoles: 6, consecutive: 50, consecutivePoints: 80, points: 1250, seasons: 10, championships: 2, winPct: 0.20,   podiumPct: 0.40,   pointsPerStart: 12.5, dnfPct: 0.05},
-  {driver: 'Gordon Shedden',   starts: 80,  wins: 15, podiums: 35, poles: 10, fastestLaps:  8, dnfs: 8,  racesLed: 40, hatTricks: 2, winStreak: 3, bestSeasonWins: 6,  podiumStreak: 8,  bestSeasonPodiums: 14, poleStreak: 2, bestSeasonPoles: 5, consecutive: 40, consecutivePoints: 70, points: 880,  seasons:  8, championships: 1, winPct: 0.1875, podiumPct: 0.4375, pointsPerStart: 11.0, dnfPct: 0.10},
-  {driver: 'Colin Turkington', starts: 60,  wins: 10, podiums: 25, poles:  8, fastestLaps:  6, dnfs: 3,  racesLed: 20, hatTricks: 0, winStreak: 2, bestSeasonWins: 4,  podiumStreak: 0,  bestSeasonPodiums: 10, poleStreak: 0, bestSeasonPoles: 3, consecutive: 30, consecutivePoints: 50, points: 600,  seasons:  6, championships: 0, winPct: 0.1667, podiumPct: 0.4167, pointsPerStart: 10.0, dnfPct: 0.05},
-  // historical=true, starts=0 — appears in Wins and Titles tabs only
-  {driver: 'Andy Rouse',       starts: 0,   wins: 60, podiums: 0,  poles: 0,  fastestLaps:  0, dnfs: 0,  racesLed: 0,  hatTricks: 0, winStreak: 0, bestSeasonWins: 0,  podiumStreak: 0,  bestSeasonPodiums: 0,  poleStreak: 0, bestSeasonPoles: 0, consecutive: 0,  consecutivePoints: 0,  points: 0,    seasons:  0, championships: 4, winPct: 0.0,    podiumPct: 0.0,    pointsPerStart: 0.0,  dnfPct: 0.0,  historical: true},
-];
+// The bundled driver_stats.json, as the screen reads it before (or without)
+// the network.
+jest.mock('../../data/driver_stats.json', () => require('./fixtures/records').STATS);
 
 jest.mock('../../src/api/client', () => ({
-  fetchRecords: jest.fn().mockResolvedValue({drivers: DRIVERS}),
+  // records.json: read only under the driver_stats_legacy flag.
+  fetchRecords: jest.fn().mockResolvedValue({drivers: require('./fixtures/records').RECORDS_ROWS}),
+  // A null fetch keeps the bundled table.
+  fetchDriverStats: jest.fn().mockResolvedValue(null),
   // Profile lookup (driverProfiles.js) falls back to the bundled files.
   fetchDrivers: jest.fn().mockResolvedValue(null),
   fetchDriverCareers: jest.fn().mockResolvedValue(null),
 }));
+
+const {FeatureFlagsContext} = require('../../src/store/featureFlags');
+const renderLegacy = ui => renderWithProviders(
+  <FeatureFlagsContext.Provider value={{driver_stats_legacy: true}}>{ui}</FeatureFlagsContext.Provider>,
+);
 
 const nav = makeNav();
 
@@ -122,7 +129,7 @@ describe('RecordsScreen', () => {
   it('shows Source: btcc.net subtitle in Totals', async () => {
     const {getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
     // Totals is the default section; subtitle appears in the list header
-    await waitFor(() => expect(getByText('Source: btcc.net')).toBeTruthy());
+    await waitFor(() => expect(getByText('All-time, official · Source: btcc.net')).toBeTruthy());
   });
 
   it('Totals has only Titles and Wins tabs', async () => {
@@ -201,7 +208,7 @@ describe('RecordsScreen', () => {
   it('shows Min. 30 starts subtitle in Rates', async () => {
     const {getByLabelText, getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
     await goToSection(getByLabelText, 'Rates');
-    await waitFor(() => expect(getByText(/Min\. 30 starts/)).toBeTruthy());
+    await waitFor(() => expect(getByText('Since 2004 · Min. 30 starts')).toBeTruthy());
   });
 
   it('shows Podium % tab in Rates section', async () => {
@@ -254,10 +261,16 @@ describe('RecordsScreen', () => {
     await waitFor(() => expect(getByLabelText('Streaks')).toBeTruthy());
   });
 
-  it('shows the all-time subtitle in Streaks', async () => {
+  it('says on the Streaks tab which seasons it counts', async () => {
     const {getByLabelText, getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
     await goToSection(getByLabelText, 'Streaks');
-    await waitFor(() => expect(getByText('All-time, across every season')).toBeTruthy());
+    await waitFor(() => expect(getByText('Since 2004 · Counted race by race')).toBeTruthy());
+  });
+
+  it('labels a streak row with the wins counted since the window opens', async () => {
+    const {getByLabelText, getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    await goToSection(getByLabelText, 'Streaks');
+    await waitFor(() => expect(getByText('20 wins since 2004')).toBeTruthy());
   });
 
   it('defaults to Win Streak tab and shows the longest streak first', async () => {
@@ -293,5 +306,49 @@ describe('RecordsScreen', () => {
     fireEvent.press(getByLabelText('Finish Streak tab'));
     // All three modern drivers have a non-zero streak - just confirm the framing text renders
     await waitFor(() => expect(getAllByText(/Longest run without a DNF/).length).toBeGreaterThan(0));
+  });
+
+  // ── One table (driver_stats.json) ─────────────────────────────────────────────
+
+  it('shows rows from the bundled table without waiting on the network', async () => {
+    const {fetchDriverStats, fetchRecords} = require('../../src/api/client');
+    fetchDriverStats.mockReturnValueOnce(new Promise(() => {}));
+    const {getByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    // The first frame already has the bundled rows: no spinner while offline.
+    expect(getByText('Tom Ingram')).toBeTruthy();
+    expect(fetchRecords).not.toHaveBeenCalled();
+  });
+
+  it('Totals count btcc.net all-time wins while Rates count the race-by-race seasons', async () => {
+    const {getByLabelText, getByText, queryByText} = renderWithProviders(<RecordsScreen navigation={nav} />);
+    await waitFor(() => getByLabelText('Wins tab'));
+    fireEvent.press(getByLabelText('Wins tab'));
+    // Tom Ingram: 22 official wins, 20 of them in seasons held race by race.
+    await waitFor(() => expect(getByText('22')).toBeTruthy());
+    await goToSection(getByLabelText, 'Rates');
+    await waitFor(() => expect(getByText('20W from 100 starts · 10 seasons')).toBeTruthy());
+    expect(queryByText('22')).toBeNull();
+  });
+
+  it('legacy flag: reads records.json and keeps the old career wording', async () => {
+    const {fetchRecords} = require('../../src/api/client');
+    const {getByLabelText, getByText} = renderLegacy(<RecordsScreen navigation={nav} />);
+    await waitFor(() => expect(fetchRecords).toHaveBeenCalled());
+    await goToSection(getByLabelText, 'Streaks');
+    await waitFor(() => expect(getByText('20 career wins')).toBeTruthy());
+  });
+
+  it('legacy flag: Totals show the records.json wins figure', async () => {
+    const {getByLabelText, getByText, queryByText} = renderLegacy(<RecordsScreen navigation={nav} />);
+    await waitFor(() => getByLabelText('Wins tab'));
+    fireEvent.press(getByLabelText('Wins tab'));
+    await waitFor(() => expect(getByText('20')).toBeTruthy());
+    expect(queryByText('22')).toBeNull();
+  });
+
+  it('records which table the screen reads as a user property', async () => {
+    const {Analytics} = require('../../src/utils/analytics');
+    renderWithProviders(<RecordsScreen navigation={nav} />);
+    await waitFor(() => expect(Analytics.setDriverStatsSource).toHaveBeenCalledWith('single'));
   });
 });

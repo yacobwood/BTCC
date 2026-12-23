@@ -87,6 +87,12 @@ export const Analytics = {
   teamClicked: (name) => logEvent(fa(),'team_clicked', {team_name: name}),
   favouriteToggled: (name, added) => logEvent(fa(),'favourite_toggled', {driver_name: name, action: added ? 'added' : 'removed'}),
   setFavouriteDriverProperty: (name) => setUserProperty(fa(),'favourite_driver', name?.substring(0, 36)),
+  // Which driver stats source the app reads: 'single' (driver_stats.json) or
+  // 'legacy' (the driver_stats_legacy flag is on).
+  setDriverStatsSource: (source) => setUserProperty(fa(),'driver_stats_source', source),
+  // driver_stats.json could not be fetched (or came back without drivers), so
+  // the copy bundled with the build is showing. Logged once a session.
+  driverStatsFallback: (errorCode) => logEvent(fa(),'driver_stats_fallback', {error_code: errorCode || 'unknown'}),
   setAuthUser: (uid, provider) => {
     setUserId(fa(), uid).catch(() => {});
     setUserProperty(fa(), 'auth_provider', provider).catch(() => {});

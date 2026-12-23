@@ -19,6 +19,10 @@ const defaults = {
   update_min_version_ios: 0,
   update_min_version_android: 0,
   broadcaster_override: null,
+  // On: every driver stats screen reads the old files (drivers.json history,
+  // driver_careers.json, records.json and season driverStats) instead of
+  // data/driver_stats.json. A safety switch for the single stats table.
+  driver_stats_legacy: false,
 };
 
 export const FeatureFlagsContext = createContext(defaults);

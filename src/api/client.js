@@ -8,6 +8,7 @@ const BUNDLED_CALENDAR = require('../../data/calendar.json');
 const BUNDLED_CALENDAR_2027 = require('../../data/calendar2027.json');
 const BUNDLED_DRIVERS = require('../../data/drivers.json');
 const BUNDLED_DRIVER_CAREERS = require('../../data/driver_careers.json');
+const BUNDLED_DRIVER_STATS = require('../../data/driver_stats.json');
 const BUNDLED_BLACKLIST = require('../../data/blacklist.json');
 const BUNDLED_MERCH = require('../../data/merch.json');
 const BUNDLED_PARTNERS = require('../../data/partners.json');
@@ -203,6 +204,21 @@ export async function fetchDriverCareers() {
     return data?.drivers ? data : BUNDLED_DRIVER_CAREERS;
   } catch {
     return BUNDLED_DRIVER_CAREERS;
+  }
+}
+
+// The single driver stats table (tools/scraper/build_driver_stats.py), which
+// every driver stats screen reads. The scrape workflow rebuilds it
+// after every results scrape, so it ages out like standings. Anything without
+// a drivers list (an error page, a truncated download) falls back to the
+// bundled copy, as does a cold install with no network: Records never spins
+// with nothing to show.
+export async function fetchDriverStats(forceRefresh = false) {
+  try {
+    const data = await fetchJson(`${BASE_GITHUB}/driver_stats.json`, 'driver_stats', forceRefresh, /* staleFallback */ true, /* staleFirst */ false, 5 * 60 * 1000);
+    return Array.isArray(data?.drivers) && data.drivers.length ? data : BUNDLED_DRIVER_STATS;
+  } catch {
+    return BUNDLED_DRIVER_STATS;
   }
 }
 

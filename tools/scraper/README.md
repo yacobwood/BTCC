@@ -309,6 +309,12 @@ root README's §20. It runs in two places:
 `python build_driver_stats.py --check` exits 1 when a committed output differs from a fresh
 build; `test_build_driver_stats.py` runs the same check.
 
+Since phase 3 (2026-12-23) the app reads `data/driver_stats.json` itself, through
+`src/utils/driverStats.js`. A season still running carries `inProgress: true` there (never in
+the legacy files), which the profile shows as an IN PROGRESS badge. The legacy files stay for
+builds before phase 3 and for the app's `driver_stats_legacy` flag until phase 4 retires them.
+Jest `__tests__/data/driverStats.test.js` fails if `driver_stats.json` and a legacy file disagree.
+
 ## Testing
 
 ```bash

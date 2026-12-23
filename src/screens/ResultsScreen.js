@@ -26,7 +26,8 @@ import GalleryTab from '../components/GalleryTab';
 import {Analytics} from '../utils/analytics';
 import {shareContent} from '../utils/appShare';
 import {formatDriverName} from '../utils/driverName';
-import {useDriverProfileResolver} from '../utils/driverProfiles';
+import {resolveDriverProfile, useDriverSources} from '../utils/driverProfiles';
+import {seasonStatsSlice} from '../utils/driverStats';
 import {cacheRead, cacheWrite, cacheReadTimestamp} from '../store/cache';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
 import {useTabPressReset} from '../navigation/useTabPressReset';
@@ -251,7 +252,8 @@ export default function ResultsScreen({navigation, route}) {
   const [championship, setChampionship] = useState('btcc'); // 'btcc' | 'independents' | 'jst'
   const [teamsChampionship, setTeamsChampionship] = useState('teams'); // 'teams' | 'independentsTeams' | 'manufacturers'
   const {isFavourite} = useFavouriteDriver();
-  const resolveProfile = useDriverProfileResolver();
+  const driverSources = useDriverSources();
+  const resolveProfile = useCallback(name => resolveDriverProfile(name, driverSources), [driverSources]);
   const [standings, setStandings] = useState(null);
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -505,6 +507,14 @@ export default function ResultsScreen({navigation, route}) {
   );
 
   const seasonStats = useMemo(() => {
+    // driver_stats.json holds every season's counts (the live one rebuilt
+    // after each scrape), in the official table's order, so the Stats tab
+    // agrees with profiles and Records. The season files' driverStats and the
+    // live recount below serve the legacy flag and any year the table lacks.
+    if (!driverSources.legacy) {
+      const slice = seasonStatsSlice(driverSources.stats, year);
+      if (slice.length) return slice;
+    }
     if (bundledStats) {
       return bundledStats.map(s => ({
         name: s.driver || '',
@@ -518,7 +528,7 @@ export default function ResultsScreen({navigation, route}) {
       }));
     }
     return reconcileStatsOrder(computeSeasonStats(results), standings);
-  }, [results, bundledStats, standings]);
+  }, [results, bundledStats, standings, driverSources, year]);
 
   const {progression, pointLabels} = useMemo(() => {
     // Cache by year  -  historical years never change so no need to recompute

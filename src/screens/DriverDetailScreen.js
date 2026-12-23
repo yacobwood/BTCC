@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -18,8 +18,9 @@ import CareerTimeline from '../components/CareerTimeline';
 import {useFavouriteDriver} from '../store/favouriteDriver';
 import {Analytics} from '../utils/analytics';
 import {formatDriverName} from '../utils/driverName';
-import {findProfileBySlug, driverSlug} from '../utils/driverProfiles';
-import {fetchResults, fetchStandings, fetchDrivers, fetchDriverCareers} from '../api/client';
+import {findProfileBySlug, driverSlug, resolveDriverProfile, useDriverSources} from '../utils/driverProfiles';
+import {isDriverStats} from '../utils/driverStats';
+import {fetchResults, fetchStandings, fetchDrivers, fetchDriverCareers, fetchDriverStats} from '../api/client';
 import {carThumbCropUrl, formatDate} from '../api/parsers';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
 import {shareContent} from '../utils/appShare';
@@ -63,24 +64,39 @@ export default function DriverDetailScreen({route, navigation}) {
   // Deep links resolve through findProfileBySlug: the current grid first (via
   // parseGrid, so the class chip, champion styling and header background
   // match a profile opened from the Grid tab), then former drivers.
-  const [driver, setDriver] = useState(driverParam ?? (slugParam ? findProfileBySlug(slugParam) : null));
+  const sources = useDriverSources();
+  const legacyStats = sources.legacy;
+  const [baseDriver, setDriver] = useState(driverParam ?? (slugParam ? findProfileBySlug(slugParam, {legacy: legacyStats}) : null));
+  // Seasons always come from driver_stats.json (bundled, then the network
+  // copy), whichever screen opened the profile: a Grid tab tile passes the
+  // drivers.json entry, a list row a profile resolved earlier. The passed
+  // entry keeps its own grid and bio fields.
+  const driver = useMemo(() => {
+    if (!baseDriver || legacyStats) return baseDriver;
+    const resolved = resolveDriverProfile(baseDriver.name, sources);
+    if (resolved?.statsSource !== 'single') return baseDriver;
+    return {...baseDriver, history: resolved.history, allTime: resolved.allTime, statsSource: 'single'};
+  }, [baseDriver, sources, legacyStats]);
   const [lookupDone, setLookupDone] = useState(!slugParam || !!driverParam);
   const driverRef = useRef(driver);
   driverRef.current = driver;
 
   // For deep-link navigation (slug only), refresh from the network so profile
-  // corrections in drivers.json/driver_careers.json show without a rebuild.
+  // corrections in drivers.json/driver_stats.json show without a rebuild.
   useEffect(() => {
     if (!slugParam || driverParam) return;
     let alive = true;
     Promise.all([
       Promise.resolve().then(fetchDrivers).catch(() => null),
-      Promise.resolve().then(fetchDriverCareers).catch(() => null),
-    ]).then(([drivers, careers]) => {
+      Promise.resolve().then(legacyStats ? fetchDriverCareers : fetchDriverStats).catch(() => null),
+    ]).then(([drivers, table]) => {
       if (!alive) return;
       const found = findProfileBySlug(slugParam, {
         ...(drivers?.drivers ? {drivers} : {}),
-        ...(careers?.drivers ? {careers} : {}),
+        ...(legacyStats
+          ? (table?.drivers ? {careers: table} : {})
+          : (isDriverStats(table) ? {stats: table} : {})),
+        legacy: legacyStats,
       });
       if (found) setDriver(found);
       else if (!driverRef.current) Analytics.driverProfileNotFound(slugParam);
@@ -109,8 +125,12 @@ export default function DriverDetailScreen({route, navigation}) {
     return () => Analytics.driverProfileClosed(driver.name, driverType, Math.round((Date.now() - openedAt) / 1000));
   }, [driver?.name]);
 
+  // Legacy flag only: drivers.json history had no live-season row, so the
+  // live season was counted here from standings and results. That count
+  // credited a pole on both Qualifying and Race 1; driver_stats.json counts
+  // one a round and is rebuilt after every scrape, so it needs none of this.
   useFocusEffect(useCallback(() => {
-    if (!driver || !driver.team || (driver.history || []).some(h => h.year === CURRENT_SEASON)) return;
+    if (!legacyStats || !driver || !driver.team || (driver.history || []).some(h => h.year === CURRENT_SEASON)) return;
     fetchStandings(true).then(sData => {
       const entry = (sData.standings || []).find(
         s => formatDriverName(s.driver) === formatDriverName(driver.name),
@@ -133,7 +153,7 @@ export default function DriverDetailScreen({route, navigation}) {
         setLiveSeason({wins: w, podiums: p, points: pts, fastestLaps, poles, dnfs});
       }).catch(() => setLiveSeason({wins: w, podiums: p, points: pts, fastestLaps: 0, poles: 0, dnfs: 0}));
     }).catch(() => setLiveSeason({wins: 0, podiums: 0, points: 0, fastestLaps: 0, poles: 0, dnfs: 0}));
-  }, [driver?.name, driver?.team]));
+  }, [driver?.name, driver?.team, legacyStats]));
 
   if (!driver) {
     // A slug matching nobody (a bad or out-of-date link). Blank until the
@@ -168,12 +188,12 @@ export default function DriverDetailScreen({route, navigation}) {
   const totalPoints = history.reduce((s, h) => s + h.points, 0) + (live?.points || 0);
   const totalDNFs = history.reduce((s, h) => s + (h.dnfs || 0), 0) + (live?.dnfs || 0);
   const seasonTitles = history.filter(h => h.isChampion).length;
-  // A former driver's history covers the whole career: build_driver_stats.py
-  // merges in the seasons before the 2004 archive. Every such career adds
-  // up to btcc.net's wins and titles (Plato 97 and 2). allTime
-  // is only there if btcc.net's count ever runs higher than the seasons. It
-  // then headlines the Wins and Title tiles, matching the Records screen.
-  const official = isFormer ? driver.allTime : null;
+  // A career covers every season, those before the 2004 archive included, and
+  // adds up to btcc.net's wins and titles (Plato 97 and 2). allTime is only
+  // there if btcc.net's count ever runs higher than the seasons. It then
+  // headlines the Wins and Title tiles, matching the Records screen. Read from
+  // driver_stats.json for everyone; the legacy files had it for former drivers.
+  const official = isFormer || driver.statsSource === 'single' ? driver.allTime : null;
   const totalWins = Math.max(seasonWins, official?.wins || 0);
   const championships = Math.max(seasonTitles, official?.championships || 0);
   const bestPos = history.filter(h => h.pos > 0).reduce((best, h) => Math.min(best, h.pos), 999);
@@ -204,7 +224,7 @@ export default function DriverDetailScreen({route, navigation}) {
   const careerNotes = [];
   const higherWins = totalWins > seasonWins;
   const higherTitles = championships > seasonTitles;
-  if (isFormer && (higherWins || higherTitles)) {
+  if (official && (higherWins || higherTitles)) {
     const which = higherWins && higherTitles ? 'Wins and titles are' : higherWins ? 'Wins are' : 'Titles are';
     const sums = [];
     if (higherWins) sums.push(countOf(seasonWins, 'win'));
@@ -429,6 +449,11 @@ export default function DriverDetailScreen({route, navigation}) {
                   <View style={styles.historyYearCol}>
                     <Text style={[styles.historyYear, h.isChampion && {color: Colors.yellow}]}>{h.year}</Text>
                     {h.isChampion && <Icon name="emoji-events" size={14} color={Colors.yellow} />}
+                    {h.inProgress && (
+                      <View style={styles.inProgressBadge}>
+                        <Text style={styles.inProgressText}>IN PROGRESS</Text>
+                      </View>
+                    )}
                   </View>
                   {h.pos > 0 ? (
                     <Text style={[styles.historyPos, {color: posColor}]}>P{h.pos}</Text>

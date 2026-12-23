@@ -2651,6 +2651,7 @@ const FLAG_DEFS = [
   {key:'update_min_version_ios',  label:'Update Min Version — iOS',     desc:'iOS only: min versionCode to require update (0 = never)', type:'number'},
   {key:'update_min_version_android', label:'Update Min Version — Android', desc:'Android only: min versionCode to require update (0 = never)', type:'number'},
   {key:'broadcaster_override', label:'Broadcaster Override', desc:'Force a region for testing — device overrides only. Bypasses IP detection.', type:'broadcaster'},
+  {key:'driver_stats_legacy',     label:'Legacy Driver Stats',    desc:'Safety switch: every driver stats screen reads the old files (records.json and driver_careers.json, plus drivers.json history and the season files\' driverStats) instead of driver_stats.json. Leave off unless the new table shows something wrong'},
 ];
 
 let flagValues = {}, flagFileSha = null;

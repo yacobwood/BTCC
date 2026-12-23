@@ -10,7 +10,7 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 jest.mock('../../src/utils/analytics', () => ({
-  Analytics: {screen: jest.fn(), favouriteToggled: jest.fn(), driverProfileClosed: jest.fn(), driverProfileNotFound: jest.fn()},
+  Analytics: {screen: jest.fn(), favouriteToggled: jest.fn(), driverProfileClosed: jest.fn(), driverProfileNotFound: jest.fn(), setDriverStatsSource: jest.fn(), driverStatsFallback: jest.fn()},
 }));
 
 jest.mock('../../src/api/client', () => ({
@@ -28,6 +28,13 @@ const {Analytics} = require('../../src/utils/analytics');
 const {resolveDriverProfile, findProfileBySlug} = require('../../src/utils/driverProfiles');
 const REAL_CAREERS = require('../../data/driver_careers.json').drivers;
 const REAL_DRIVERS = require('../../data/drivers.json').drivers;
+const {FeatureFlagsContext} = require('../../src/store/featureFlags');
+
+// The driver_stats_legacy flag on: the screen reads the old files and counts
+// the live season from standings and results itself.
+const renderLegacy = ui => renderWithProviders(
+  <FeatureFlagsContext.Provider value={{driver_stats_legacy: true}}>{ui}</FeatureFlagsContext.Provider>,
+);
 
 const nav = makeNav();
 
@@ -173,8 +180,10 @@ describe('DriverDetailScreen', () => {
     // [1, 5, 10, 15, 20] array that could only be filtered down, never
     // extended - a driver with a season finish worse than P20 (e.g. a
     // backmarker season) plotted correctly but with no nearby gridline.
+    // A name driver_stats.json doesn't hold, so the fixture history stands.
     const driver = {
       ...DRIVER,
+      name: 'Test Driver',
       history: [
         {year: 2019, team: 'X', pos: 19},
         {year: 2020, team: 'X', pos: 12},
@@ -197,6 +206,7 @@ describe('DriverDetailScreen', () => {
     const {View} = require('react-native');
     const driver = {
       ...DRIVER,
+      name: 'Test Driver',
       history: [{year: 2024, team: 'Team Ingram', wins: 3, podiums: 8, poles: 2, fastestLaps: 4, dnfs: 1, points: 250}],
     };
     const route = makeRoute({driver});
@@ -257,8 +267,9 @@ describe('DriverDetailScreen', () => {
   });
 
   // Rookie driver - the bug: history.length === 0 used to hide the entire SEASON HISTORY section
+  // Not in driver_stats.json: a signing with no season yet.
   const ROOKIE = {
-    name: 'Lewis Selby',
+    name: 'Rookie Driver',
     number: 11,
     team: 'NAPA Racing UK',
     nationality: 'British',
@@ -286,22 +297,20 @@ describe('DriverDetailScreen', () => {
     });
   });
 
-  it('shows stats badges using standings for pts/wins/podiums and results for FL', async () => {
+  it('legacy flag: shows stats badges using standings for pts/wins/podiums and results for FL', async () => {
     fetchStandings.mockResolvedValue({
-      standings: [{driver: 'Lewis SELBY', points: 43, wins: 1, seconds: 1, thirds: 0, team: 'NAPA Racing UK'}],
+      standings: [{driver: 'Rookie DRIVER', points: 43, wins: 1, seconds: 1, thirds: 0, team: 'NAPA Racing UK'}],
     });
     fetchResults.mockResolvedValue({rounds: [{races: [
       {label: 'Race 1', results: [
-        {driver: 'Lewis SELBY', pos: 1, points: 25, pole: true, fastestLap: true},
+        {driver: 'Rookie DRIVER', pos: 1, points: 25, pole: true, fastestLap: true},
       ]},
       {label: 'Race 2', results: [
-        {driver: 'Lewis SELBY', pos: 2, points: 18, pole: false, fastestLap: false},
+        {driver: 'Rookie DRIVER', pos: 2, points: 18, pole: false, fastestLap: false},
       ]},
     ]}]});
     const route = makeRoute({driver: ROOKIE});
-    const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={route} navigation={nav} />,
-    );
+    const {getByText} = renderLegacy(<DriverDetailScreen route={route} navigation={nav} />);
     await waitFor(() => {
       expect(getByText('43 pts')).toBeTruthy();  // from standings
       expect(getByText('1 W')).toBeTruthy();     // from standings
@@ -318,6 +327,29 @@ describe('DriverDetailScreen', () => {
     await waitFor(() => expect(queryByText('BTCC CAREER')).toBeNull());
   });
 
+  it('reads the live season from driver_stats.json, not from standings and results', async () => {
+    const route = makeRoute({driver: DRIVER});
+    const {getByText} = renderWithProviders(
+      <DriverDetailScreen route={route} navigation={nav} />,
+    );
+    // Tom Ingram's 2026 season is a row of the bundled table.
+    await waitFor(() => expect(getByText('2026')).toBeTruthy());
+    expect(fetchStandings).not.toHaveBeenCalled();
+    expect(fetchResults).not.toHaveBeenCalled();
+  });
+
+  it('badges a season still running as IN PROGRESS', async () => {
+    const driver = {...DRIVER, name: 'Test Driver', history: [
+      {year: 2026, team: 'X', pos: 3, points: 40, wins: 1, inProgress: true},
+      {year: 2025, team: 'X', pos: 5, points: 300},
+    ]};
+    const {getByText, getAllByText} = renderWithProviders(
+      <DriverDetailScreen route={makeRoute({driver})} navigation={nav} />,
+    );
+    await waitFor(() => expect(getByText('40 pts')).toBeTruthy());
+    expect(getAllByText('IN PROGRESS')).toHaveLength(1);
+  });
+
   it('shows both BTCC CAREER and SEASON HISTORY for a veteran driver', async () => {
     const route = makeRoute({driver: DRIVER});
     const {getByText} = renderWithProviders(
@@ -329,14 +361,12 @@ describe('DriverDetailScreen', () => {
     });
   });
 
-  it('shows standings pts/wins/podiums for a veteran driver', async () => {
+  it('legacy flag: shows standings pts/wins/podiums for a veteran driver', async () => {
     fetchStandings.mockResolvedValue({
       standings: [{driver: 'Tom INGRAM', points: 87, wins: 4, seconds: 1, thirds: 2, team: 'Team Ingram'}],
     });
     const route = makeRoute({driver: DRIVER});
-    const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={route} navigation={nav} />,
-    );
+    const {getByText} = renderLegacy(<DriverDetailScreen route={route} navigation={nav} />);
     await waitFor(() => {
       expect(getByText('87 pts')).toBeTruthy(); // unique: historical rows show 250/200 pts
       expect(getByText('4 W')).toBeTruthy();    // unique: historical rows show 3W and 2W
@@ -344,37 +374,31 @@ describe('DriverDetailScreen', () => {
     });
   });
 
-  it('shows 0 pts badge when driver has a team but is not in standings', async () => {
+  it('legacy flag: shows 0 pts badge when driver has a team but is not in standings', async () => {
     fetchStandings.mockResolvedValue({standings: []});
     const route = makeRoute({driver: ROOKIE});
-    const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={route} navigation={nav} />,
-    );
+    const {getByText} = renderLegacy(<DriverDetailScreen route={route} navigation={nav} />);
     await waitFor(() => expect(getByText('0 pts')).toBeTruthy());
   });
 
-  it('shows standings pts even when fetchResults fails', async () => {
+  it('legacy flag: shows standings pts even when fetchResults fails', async () => {
     fetchStandings.mockResolvedValue({
-      standings: [{driver: 'Lewis SELBY', points: 30, wins: 1, seconds: 0, thirds: 1, team: 'NAPA Racing UK'}],
+      standings: [{driver: 'Rookie DRIVER', points: 30, wins: 1, seconds: 0, thirds: 1, team: 'NAPA Racing UK'}],
     });
     fetchResults.mockRejectedValue(new Error('network error'));
     const route = makeRoute({driver: ROOKIE});
-    const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={route} navigation={nav} />,
-    );
+    const {getByText} = renderLegacy(<DriverDetailScreen route={route} navigation={nav} />);
     await waitFor(() => {
       expect(getByText('30 pts')).toBeTruthy();
       expect(getByText('1 W')).toBeTruthy();
     });
   });
 
-  it('shows 0 pts when both fetches fail', async () => {
+  it('legacy flag: shows 0 pts when both fetches fail', async () => {
     fetchStandings.mockRejectedValue(new Error('network error'));
     fetchResults.mockRejectedValue(new Error('network error'));
     const route = makeRoute({driver: ROOKIE});
-    const {getByText} = renderWithProviders(
-      <DriverDetailScreen route={route} navigation={nav} />,
-    );
+    const {getByText} = renderLegacy(<DriverDetailScreen route={route} navigation={nav} />);
     await waitFor(() => expect(getByText('0 pts')).toBeTruthy());
   });
 
@@ -553,7 +577,8 @@ describe('DriverDetailScreen - former drivers', () => {
   });
 
   it("explains an official count above the seasons' sums with what they add up to", async () => {
-    const official = {...PLATO, allTime: {wins: 100, championships: 2}};
+    // Renamed so the table doesn't replace the fixture's allTime.
+    const official = {...PLATO, name: 'Test Former', allTime: {wins: 100, championships: 2}};
     const {getByText, getAllByText} = renderWithProviders(
       <DriverDetailScreen route={makeRoute({driver: official})} navigation={nav} />,
     );
@@ -562,7 +587,7 @@ describe('DriverDetailScreen - former drivers', () => {
   });
 
   it('names both figures when wins and titles are both above the sums', async () => {
-    const official = {...PLATO, allTime: {wins: 100, championships: 3}};
+    const official = {...PLATO, name: 'Test Former', allTime: {wins: 100, championships: 3}};
     const {getByText} = renderWithProviders(
       <DriverDetailScreen route={makeRoute({driver: official})} navigation={nav} />,
     );

@@ -1,12 +1,16 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import {parseGrid, parseDriverHistory} from '../api/parsers';
-import {fetchDrivers, fetchDriverCareers} from '../api/client';
+import {fetchDrivers, fetchDriverCareers, fetchDriverStats} from '../api/client';
+import {useFeatureFlags} from '../store/featureFlags';
+import {Analytics} from './analytics';
+import {BUNDLED_DRIVER_STATS, allTimeOf, isDriverStats} from './driverStats';
 
 const BUNDLED_DRIVERS = require('../../data/drivers.json');
-// Built by tools/scraper/build_driver_stats.py from the bundled season
-// archives: every driver in a season's official standings, one row per
-// season. data/drivers.json only carries the current grid, so this is what
-// gives a former driver (Jason Plato, Jake Hill, ...) a profile at all.
+// Profiles read data/driver_stats.json (see utils/driverStats.js): every
+// person's seasons, the current grid's included. drivers.json still gives a
+// current driver their number, team, car, photo and bio. The careers file
+// below is the legacy source, read only while the driver_stats_legacy flag
+// is on: every driver in a season's official standings, one row per season.
 const BUNDLED_CAREERS = require('../../data/driver_careers.json');
 
 // The archives' only accented names are Árón Taylor-Smith and Laurent Aïello;
@@ -69,6 +73,76 @@ export function shapeFormerDriver(career, archiveFirstYear = null) {
   };
 }
 
+// A season row from driver_stats.json in the history shape the screen draws,
+// keeping the flag on a live season that is still running.
+function statsHistory(entry) {
+  const seasons = entry.seasons || [];
+  return parseDriverHistory(seasons).map((h, i) => (seasons[i].inProgress ? {...h, inProgress: true} : h));
+}
+
+// A former driver read from driver_stats.json, in the same shape as
+// shapeFormerDriver's. allTime is set only where btcc.net's official count
+// runs higher than the seasons add up to.
+export function shapeStatsDriver(entry) {
+  const history = statsHistory(entry);
+  const years = history.map(h => h.year);
+  const latest = history.reduce((a, h) => (!a || h.year > a.year ? h : a), null);
+  return {
+    name: entry.name,
+    slug: entry.slug || driverSlug(entry.name),
+    isFormer: true,
+    history,
+    firstYear: years.length ? Math.min(...years) : null,
+    lastYear: years.length ? Math.max(...years) : null,
+    lastTeam: latest?.team || '',
+    allTime: allTimeOf(entry),
+    statsSource: 'single',
+  };
+}
+
+// A current grid entry with its seasons from driver_stats.json in place of
+// drivers.json's history (the same rows, built by the same generator, but
+// rebuilt after every results scrape).
+function withStats(current, entry) {
+  return {...current, history: statsHistory(entry), allTime: allTimeOf(entry), statsSource: 'single'};
+}
+
+// Each stats payload is indexed once. A person with official figures but no
+// season (a pre-1989 winner, say) has no profile, as before.
+const statsIndexCache = new WeakMap();
+function statsIndex(stats) {
+  let index = statsIndexCache.get(stats);
+  if (!index) {
+    index = new Map();
+    for (const e of stats.drivers || []) {
+      if (!(e.seasons || []).length) continue;
+      for (const n of [e.name, ...(e.aliases || [])]) {
+        const k = driverKey(n);
+        if (k && !index.has(k)) index.set(k, e);
+      }
+    }
+    statsIndexCache.set(stats, index);
+  }
+  return index;
+}
+
+// Shaped profiles are cached per stats payload, so a list screen resolving a
+// name on every row render gets the same object back each time.
+const shapedCache = new WeakMap();
+function shaped(stats, keyObj, make) {
+  let byObj = shapedCache.get(stats);
+  if (!byObj) {
+    byObj = new WeakMap();
+    shapedCache.set(stats, byObj);
+  }
+  let profile = byObj.get(keyObj);
+  if (!profile) {
+    profile = make();
+    byObj.set(keyObj, profile);
+  }
+  return profile;
+}
+
 // WeakMap so each careers payload (bundled or fetched) is indexed once.
 const careerIndexCache = new WeakMap();
 function careerIndex(careers) {
@@ -107,13 +181,28 @@ function currentIndex(drivers) {
 // The profile a driver name from anywhere in the app should open: the current
 // grid entry when they're on it, otherwise their former-driver career,
 // otherwise null (no profile, so callers leave the row untappable).
-export function resolveDriverProfile(name, {drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+// sources: {drivers, stats} from useDriverSources; {drivers, careers,
+// legacy: true} for the old files. Missing payloads mean the bundled ones.
+export function resolveDriverProfile(name, sources = {}) {
   const key = driverKey(name);
   if (!key) return null;
-  const current = currentIndex(drivers).byKey.get(key);
-  if (current) return current;
-  const career = careerIndex(careers).get(key);
-  return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
+  const drivers = sources.drivers || BUNDLED_DRIVERS;
+  const grid = currentIndex(drivers).byKey;
+  if (sources.legacy) {
+    const careers = sources.careers || BUNDLED_CAREERS;
+    const current = grid.get(key);
+    if (current) return current;
+    const career = careerIndex(careers).get(key);
+    return career ? shapeFormerDriver(career, careers.years?.[0] ?? null) : null;
+  }
+  const stats = isDriverStats(sources.stats) ? sources.stats : BUNDLED_DRIVER_STATS;
+  const entry = statsIndex(stats).get(key);
+  // A name the grid spells differently (an alias such as "Rob Huff") still
+  // opens the current profile when the person is on the grid.
+  const current = grid.get(key)
+    || (entry ? [entry.name, ...(entry.aliases || [])].map(n => grid.get(driverKey(n))).find(Boolean) : null);
+  if (current) return entry ? shaped(stats, current, () => withStats(current, entry)) : current;
+  return entry ? shaped(stats, entry, () => shapeStatsDriver(entry)) : null;
 }
 
 // Same precedence for the drivers/:slug deep link. Matched on the name key,
@@ -135,16 +224,18 @@ function surnameOf(name) {
 }
 
 // Every driver with a profile, for the All drivers screen: the current grid
-// (drivers.json, stand-ins included) then each former driver in
-// driver_careers.json, one entry per person. A current driver's career rows
-// are already in their drivers.json history, so the careers file only adds
-// people the grid doesn't have. Next-season rookies have no profile yet and
-// are left out. Sorted by surname, then first name.
-export function buildDriverDirectory({drivers = BUNDLED_DRIVERS, careers = BUNDLED_CAREERS} = {}) {
+// (drivers.json, stand-ins included) then each former driver, one entry per
+// person: from driver_stats.json (driver_careers.json under the legacy
+// flag). A current driver's seasons come with their grid profile, so the
+// table only adds people the grid doesn't have. Next-season rookies have no
+// profile yet and are left out. Sorted by surname, then first name.
+export function buildDriverDirectory(sources = {}) {
+  const drivers = sources.drivers || BUNDLED_DRIVERS;
   const entries = [];
   const seen = new Set();
   const season = drivers?.season || null;
-  for (const d of currentIndex(drivers).byKey.values()) {
+  for (const grid of currentIndex(drivers).byKey.values()) {
+    const d = sources.legacy ? grid : resolveDriverProfile(grid.name, sources) || grid;
     const years = d.history.map(h => h.year).concat(season ? [season] : []);
     entries.push({
       key: driverKey(d.name),
@@ -158,12 +249,21 @@ export function buildDriverDirectory({drivers = BUNDLED_DRIVERS, careers = BUNDL
     });
     seen.add(driverKey(d.name));
   }
-  const archiveFirstYear = careers?.years?.[0] ?? null;
-  for (const c of careers?.drivers || []) {
+  let formers;
+  if (sources.legacy) {
+    const careers = sources.careers || BUNDLED_CAREERS;
+    const archiveFirstYear = careers?.years?.[0] ?? null;
+    formers = (careers?.drivers || []).map(c => [c, () => shapeFormerDriver(c, archiveFirstYear)]);
+  } else {
+    const stats = isDriverStats(sources.stats) ? sources.stats : BUNDLED_DRIVER_STATS;
+    formers = stats.drivers.filter(e => (e.seasons || []).length)
+      .map(e => [e, () => shaped(stats, e, () => shapeStatsDriver(e))]);
+  }
+  for (const [c, shape] of formers) {
     const keys = [c.name, ...(c.aliases || [])].map(driverKey).filter(Boolean);
     if (!keys.length || keys.some(k => seen.has(k))) continue;
     keys.forEach(k => seen.add(k));
-    const profile = shapeFormerDriver(c, archiveFirstYear);
+    const profile = shape();
     entries.push({
       key: keys[0],
       name: c.name,
@@ -190,26 +290,38 @@ export function filterDriverDirectory(entries, query) {
   return entries.filter(e => e.searchKeys.some(k => k.includes(q)));
 }
 
-// The drivers.json and driver_careers.json payloads: the bundled files straight
-// away, then the network copies once they arrive, so a data fix pushed to main
-// reaches profiles without an app release.
+// Logged once a session: the bundled stats table standing in for the network
+// copy (offline or a bad download).
+let fallbackLogged = false;
+
+// The drivers.json payload plus driver_stats.json (or driver_careers.json
+// under the driver_stats_legacy flag): the bundled files straight away, then
+// the network copies once they arrive, so a data fix pushed to main reaches
+// profiles without an app release.
 export function useDriverSources() {
-  const [sources, setSources] = useState({drivers: BUNDLED_DRIVERS, careers: BUNDLED_CAREERS});
+  const legacy = !!useFeatureFlags()?.driver_stats_legacy;
+  const [sources, setSources] = useState({drivers: BUNDLED_DRIVERS, careers: BUNDLED_CAREERS, stats: BUNDLED_DRIVER_STATS});
   useEffect(() => {
     let alive = true;
+    Analytics.setDriverStatsSource(legacy ? 'legacy' : 'single');
     Promise.all([
       Promise.resolve().then(fetchDrivers).catch(() => null),
-      Promise.resolve().then(fetchDriverCareers).catch(() => null),
-    ]).then(([drivers, careers]) => {
+      Promise.resolve().then(legacy ? fetchDriverCareers : fetchDriverStats).catch(() => null),
+    ]).then(([drivers, table]) => {
       if (!alive) return;
+      if (!legacy && table === BUNDLED_DRIVER_STATS && !fallbackLogged) {
+        fallbackLogged = true;
+        Analytics.driverStatsFallback('network');
+      }
       setSources(prev => ({
         drivers: drivers?.drivers ? drivers : prev.drivers,
-        careers: careers?.drivers ? careers : prev.careers,
+        careers: legacy && table?.drivers ? table : prev.careers,
+        stats: !legacy && isDriverStats(table) ? table : prev.stats,
       }));
     });
     return () => { alive = false; };
-  }, []);
-  return sources;
+  }, [legacy]);
+  return useMemo(() => ({...sources, legacy}), [sources, legacy]);
 }
 
 // For list screens (Records, Results standings): name -> profile, from the

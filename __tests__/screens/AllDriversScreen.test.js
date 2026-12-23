@@ -6,6 +6,8 @@ import {renderWithProviders, makeNav, makeRoute} from './testUtils';
 jest.mock('../../src/utils/analytics', () => ({
   Analytics: {
     screen: jest.fn(),
+    setDriverStatsSource: jest.fn(),
+    driverStatsFallback: jest.fn(),
     driverClicked: jest.fn(),
     driverSearched: jest.fn(),
     driverSearchNoResults: jest.fn(),
@@ -15,11 +17,12 @@ jest.mock('../../src/utils/analytics', () => ({
   },
 }));
 
-// The screen reads the bundled drivers.json and driver_careers.json; the
-// network copies never arrive here.
+// The screen reads the bundled drivers.json and driver_stats.json; the
+// network copies never arrive here unless a test says so.
 jest.mock('../../src/api/client', () => ({
   fetchDrivers: jest.fn(() => new Promise(() => {})),
   fetchDriverCareers: jest.fn(() => new Promise(() => {})),
+  fetchDriverStats: jest.fn(() => new Promise(() => {})),
 }));
 
 const {Analytics} = require('../../src/utils/analytics');
@@ -47,6 +50,17 @@ describe('AllDriversScreen', () => {
     const {getByText} = await renderScreen();
     expect(getByText(`${TOTAL} DRIVERS SINCE 2004`)).toBeTruthy();
     expect(getByText('A')).toBeTruthy();
+  });
+
+  it("dates the count from the table's first race-by-race season", async () => {
+    const {fetchDrivers, fetchDriverStats} = require('../../src/api/client');
+    const table = {ratesFrom: 2001, drivers: [{name: 'Early Driver', seasons: [{year: 2001, team: 'T', pos: 4}]}]};
+    // Both answers are awaited together; a null drivers file keeps the bundled grid.
+    fetchDrivers.mockResolvedValueOnce(null);
+    fetchDriverStats.mockResolvedValueOnce(table);
+    const {findByText} = await renderScreen();
+    const count = buildDriverDirectory({stats: table}).length;
+    expect(await findByText(`${count} DRIVERS SINCE 2001`)).toBeTruthy();
   });
 
   it('logs the screen view with where it was opened from', async () => {

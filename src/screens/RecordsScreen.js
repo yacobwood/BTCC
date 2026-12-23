@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useRef, useEffect} from 'react';
+import React, {useState, useMemo, useRef, useEffect, useCallback} from 'react';
 import {
   View,
   Text,
@@ -16,68 +16,97 @@ import {cacheRead} from '../store/cache';
 import {useFavouriteDriver} from '../store/favouriteDriver';
 import {Analytics} from '../utils/analytics';
 import {CHAT_FAB_CLEARANCE} from '../utils/chatFabLayout';
-import {useDriverProfileResolver} from '../utils/driverProfiles';
+import {resolveDriverProfile, useDriverSources} from '../utils/driverProfiles';
+import {DEFAULT_RATES_FROM, legacyRecordsRows, recordsRows} from '../utils/driverStats';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const MIN_STARTS = 30;
 
+const plural = (n, word) => `${n} ${word}${n !== 1 ? 's' : ''}`;
+const seasons = item => plural(item.seasons, 'season');
+// "83 wins since 2004" from driver_stats.json, whose rates and streaks count
+// the seasons held race by race. The legacy records.json mixed official
+// totals into the same rows, so it keeps the old "career" wording.
+const counted = (n, word, ctx) => (ctx.legacy ? `${n} career ${word}${n !== 1 ? 's' : ''}` : `${plural(n, word)} since ${ctx.ratesFrom}`);
+
+// field: the row value a sort ranks by, when it differs from its key (the key
+// names the tab in analytics, so it stays stable).
 const RATE_SORTS = [
-  {key: 'winPct',         label: 'Win %',     format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.wins}W from ${item.starts} starts · ${item.seasons} season${item.seasons !== 1 ? 's' : ''}`},
-  {key: 'podiumPct',      label: 'Podium %',  format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.podiums} podiums from ${item.starts} starts · ${item.seasons} season${item.seasons !== 1 ? 's' : ''}`},
-  {key: 'pointsPerStart', label: 'Pts/Start', format: v => v.toFixed(2),               sub: item => `${item.points} pts from ${item.starts} starts · ${item.seasons} season${item.seasons !== 1 ? 's' : ''}`},
-  {key: 'dnfPct',         label: 'DNF %',     format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.dnfs} DNFs from ${item.starts} starts · ${item.seasons} season${item.seasons !== 1 ? 's' : ''}`},
+  {key: 'winPct',         label: 'Win %',     format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.wins}W from ${item.starts} starts · ${seasons(item)}`},
+  {key: 'podiumPct',      label: 'Podium %',  format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.podiums} podiums from ${item.starts} starts · ${seasons(item)}`},
+  {key: 'pointsPerStart', label: 'Pts/Start', format: v => v.toFixed(2),               sub: item => `${item.points} pts from ${item.starts} starts · ${seasons(item)}`},
+  {key: 'dnfPct',         label: 'DNF %',     format: v => (v * 100).toFixed(1) + '%', sub: item => `${item.dnfs} DNFs from ${item.starts} starts · ${seasons(item)}`},
 ];
 
+// Official all-time counts (btcc.net), every era.
 const COUNT_SORTS = [
-  {key: 'championships', label: 'Titles', format: v => v.toString(), sub: item => `${item.wins} win${item.wins !== 1 ? 's' : ''}`, hideZero: true},
-  {key: 'wins',          label: 'Wins',   format: v => v.toString(), sub: item => `${item.championships} title${item.championships !== 1 ? 's' : ''}`},
+  {key: 'championships', field: 'titlesAll', label: 'Titles', format: v => v.toString(), sub: item => plural(item.winsAll, 'win'), hideZero: true},
+  {key: 'wins',          field: 'winsAll',   label: 'Wins',   format: v => v.toString(), sub: item => plural(item.titlesAll, 'title')},
 ];
 
 // hideZero on every entry: a driver who never led a lap, never scored a hat
 // trick, etc. shouldn't clutter an all-time-records list at rank N with a 0.
 const STREAK_SORTS = [
-  {key: 'winStreak',         label: 'Win Streak',     format: v => `${v} race${v !== 1 ? 's' : ''}`, sub: item => `${item.wins} career win${item.wins !== 1 ? 's' : ''}`, hideZero: true},
-  {key: 'podiumStreak',      label: 'Podium Streak',  format: v => `${v} race${v !== 1 ? 's' : ''}`, sub: item => `${item.podiums} career podium${item.podiums !== 1 ? 's' : ''}`, hideZero: true},
-  {key: 'poleStreak',        label: 'Pole Streak',    format: v => `${v} race${v !== 1 ? 's' : ''}`, sub: item => `${item.poles} career pole${item.poles !== 1 ? 's' : ''}`, hideZero: true},
-  {key: 'consecutive',       label: 'Finish Streak',  format: v => `${v} race${v !== 1 ? 's' : ''}`, sub: item => `Longest run without a DNF · ${item.starts} starts`, hideZero: true},
-  {key: 'consecutivePoints', label: 'Points Streak',  format: v => `${v} race${v !== 1 ? 's' : ''}`, sub: item => `Longest run scoring points · ${item.starts} starts`, hideZero: true},
-  {key: 'bestSeasonWins',    label: 'Best Season (Wins)',    format: v => v.toString(), sub: item => `Best single season · ${item.wins} career wins`, hideZero: true},
-  {key: 'bestSeasonPodiums', label: 'Best Season (Podiums)', format: v => v.toString(), sub: item => `Best single season · ${item.podiums} career podiums`, hideZero: true},
-  {key: 'bestSeasonPoles',   label: 'Best Season (Poles)',   format: v => v.toString(), sub: item => `Best single season · ${item.poles} career poles`, hideZero: true},
+  {key: 'winStreak',         label: 'Win Streak',     format: v => plural(v, 'race'), sub: (item, ctx) => counted(item.wins, 'win', ctx), hideZero: true},
+  {key: 'podiumStreak',      label: 'Podium Streak',  format: v => plural(v, 'race'), sub: (item, ctx) => counted(item.podiums, 'podium', ctx), hideZero: true},
+  {key: 'poleStreak',        label: 'Pole Streak',    format: v => plural(v, 'race'), sub: (item, ctx) => counted(item.poles, 'pole', ctx), hideZero: true},
+  {key: 'consecutive',       label: 'Finish Streak',  format: v => plural(v, 'race'), sub: item => `Longest run without a DNF · ${item.starts} starts`, hideZero: true},
+  {key: 'consecutivePoints', label: 'Points Streak',  format: v => plural(v, 'race'), sub: item => `Longest run scoring points · ${item.starts} starts`, hideZero: true},
+  {key: 'bestSeasonWins',    label: 'Best Season (Wins)',    format: v => v.toString(), sub: (item, ctx) => `Best single season · ${counted(item.wins, 'win', ctx)}`, hideZero: true},
+  {key: 'bestSeasonPodiums', label: 'Best Season (Podiums)', format: v => v.toString(), sub: (item, ctx) => `Best single season · ${counted(item.podiums, 'podium', ctx)}`, hideZero: true},
+  {key: 'bestSeasonPoles',   label: 'Best Season (Poles)',   format: v => v.toString(), sub: (item, ctx) => `Best single season · ${counted(item.poles, 'pole', ctx)}`, hideZero: true},
   {key: 'racesLed',          label: 'Races Led',      format: v => v.toString(), sub: item => `Races leading at least one lap · ${item.starts} starts`, hideZero: true},
   {key: 'hatTricks',         label: 'Hat-tricks',     format: v => v.toString(), sub: () => 'Pole + win + fastest lap in Race 1 (reg 1.6.2.a)', hideZero: true},
 ];
 
 // dataPool picks which driver pool (see sortedData below) feeds this
-// section - 'rates' is the only one pre-filtered to modern-era, min-starts
-// drivers; everything else draws from the full unfiltered pool and relies on
-// HISTORICAL_TABS/hideZero per sort key instead.
+// section - 'rates' is the only one pre-filtered to min-starts drivers;
+// everything else draws from the full pool and relies on HISTORICAL_TABS/
+// hideZero per sort key instead. The captions say what each tab counts:
+// Totals are btcc.net's all-time figures, Rates and Streaks the seasons held
+// race by race from official documents (ratesFrom on).
 const SECTION_DEFS = [
-  {label: 'Totals',  sorts: COUNT_SORTS,  subtitle: 'Source: btcc.net', dataPool: 'totals'},
-  {label: 'Rates',   sorts: RATE_SORTS,   subtitle: 'Min. 30 starts · 2004 onwards', dataPool: 'rates'},
-  {label: 'Streaks', sorts: STREAK_SORTS, subtitle: 'All-time, across every season', dataPool: 'totals'},
+  {label: 'Totals',  sorts: COUNT_SORTS,  subtitle: () => 'All-time, official · Source: btcc.net', dataPool: 'totals'},
+  {label: 'Rates',   sorts: RATE_SORTS,   subtitle: ctx => `Since ${ctx.ratesFrom} · Min. ${MIN_STARTS} starts`, dataPool: 'rates'},
+  {label: 'Streaks', sorts: STREAK_SORTS, subtitle: ctx => `Since ${ctx.ratesFrom} · Counted race by race`, dataPool: 'totals'},
 ];
+
+const valueOf = (item, sortDef) => item[sortDef.field || sortDef.key];
 
 export default function RecordsScreen({navigation}) {
   const [section, setSection] = useState(0);
   const [tab, setTab] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [allDrivers, setAllDrivers] = useState([]);
+  const [legacyRows, setLegacyRows] = useState([]);
   const {isFavourite} = useFavouriteDriver();
-  const resolveProfile = useDriverProfileResolver();
+  const sources = useDriverSources();
+  const legacy = sources.legacy;
+  const resolveProfile = useCallback(name => resolveDriverProfile(name, sources), [sources]);
 
   const listRef = useRef(null);
   const tabRowRef = useRef(null);
 
   useEffect(() => {
     Analytics.screen('records');
+  }, []);
+
+  // Legacy flag only: records.json, which has no bundled copy.
+  useEffect(() => {
+    if (!legacy) return;
     cacheRead('records').then(cached => {
-      if (cached?.drivers?.length) setAllDrivers(cached.drivers);
+      if (cached?.drivers?.length) setLegacyRows(legacyRecordsRows(cached.drivers));
     });
     fetchRecords()
-      .then(data => { if (data?.drivers?.length) setAllDrivers(data.drivers); })
+      .then(data => { if (data?.drivers?.length) setLegacyRows(legacyRecordsRows(data.drivers)); })
       .catch(() => {});
-  }, []);
+  }, [legacy]);
+
+  // driver_stats.json: bundled first, so Records never waits on the network.
+  const allDrivers = legacy ? legacyRows : recordsRows(sources.stats);
+  const ctx = useMemo(
+    () => ({legacy, ratesFrom: (!legacy && sources.stats?.ratesFrom) || DEFAULT_RATES_FROM}),
+    [legacy, sources.stats],
+  );
 
   const ratesData = useMemo(() => allDrivers.filter(d => d.starts >= MIN_STARTS), [allDrivers]);
   const totalsData = allDrivers;
@@ -103,9 +132,8 @@ export default function RecordsScreen({navigation}) {
     Analytics.navItemClicked('records_sort:' + SECTION_DEFS[section].sorts[i].key);
   };
 
-  // Streak/season-best/hat-trick records include historical (pre-2004) drivers -
-  // like Titles/Wins, these are genuine all-time records, not rate stats that
-  // need a minimum-starts floor to be meaningful.
+  // A historical row (official figures, no start since ratesFrom) only has
+  // something to show on Totals; on streak tabs hideZero drops it anyway.
   const HISTORICAL_TABS = new Set(['wins', 'championships', ...STREAK_SORTS.map(s => s.key)]);
 
   const DATA_POOLS = {totals: totalsData, rates: ratesData};
@@ -114,8 +142,8 @@ export default function RecordsScreen({navigation}) {
       const sectionData = DATA_POOLS[section.dataPool];
       return section.sorts.map(s => {
         let base = HISTORICAL_TABS.has(s.key) ? sectionData : sectionData.filter(d => !d.historical);
-        const filtered = s.hideZero ? base.filter(d => d[s.key] > 0) : base;
-        return [...filtered].sort((a, b) => b[s.key] - a[s.key]);
+        const filtered = s.hideZero ? base.filter(d => valueOf(d, s) > 0) : base;
+        return [...filtered].sort((a, b) => valueOf(b, s) - valueOf(a, s));
       });
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -127,9 +155,9 @@ export default function RecordsScreen({navigation}) {
 
   const renderRow = (sortDef, maxVal, data) => ({item}) => {
     const fav = isFavourite(item.driver);
-    const rank = data.filter(d => d[sortDef.key] > item[sortDef.key]).length + 1;
+    const rank = data.filter(d => valueOf(d, sortDef) > valueOf(item, sortDef)).length + 1;
     const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
-    const barWidth = item[sortDef.key] / maxVal;
+    const barWidth = valueOf(item, sortDef) / maxVal;
     // Current or former driver profile when one exists; pre-2004 drivers with
     // only all-time totals have none, so their row stays a plain View.
     const profile = resolveProfile(item.driver);
@@ -155,13 +183,13 @@ export default function RecordsScreen({navigation}) {
             {fav && <Icon name="star" size={13} color={Colors.yellow} />}
             <Text style={[styles.driver, fav && {color: Colors.yellow}]}>{item.driver}</Text>
           </View>
-          <Text style={styles.value}>{sortDef.format(item[sortDef.key])}</Text>
+          <Text style={styles.value}>{sortDef.format(valueOf(item, sortDef))}</Text>
         </View>
         <View style={styles.barTrack}>
           <View style={[styles.barFill, {flex: barWidth}]} />
           <View style={{flex: 1 - barWidth}} />
         </View>
-        <Text style={styles.sub}>{sortDef.sub(item)}</Text>
+        <Text style={styles.sub}>{sortDef.sub(item, ctx)}</Text>
       </Row>
     );
   };
@@ -226,22 +254,18 @@ export default function RecordsScreen({navigation}) {
       ) : (() => {
         const s = activeSorts[tab];
         const data = activeSortedData[tab];
-        const maxVal = data[0]?.[s.key] || 1;
+        const maxVal = (data[0] && valueOf(data[0], s)) || 1;
         return (
           <FlatList
             ref={listRef}
             key={`${section}-${s.key}`}
             data={data}
-            keyExtractor={item => item.driver + (item.historical ? '_h' : '')}
+            keyExtractor={item => item.key}
             renderItem={renderRow(s, maxVal, data)}
             onScroll={e => setShowScrollTop(e.nativeEvent.contentOffset.y > 400)}
             scrollEventThrottle={100}
             contentContainerStyle={{padding: 16, paddingBottom: 20 + CHAT_FAB_CLEARANCE}}
-            ListHeaderComponent={
-              SECTION_DEFS[section].subtitle
-                ? <Text style={styles.subtitle}>{SECTION_DEFS[section].subtitle}</Text>
-                : null
-            }
+            ListHeaderComponent={<Text style={styles.subtitle}>{SECTION_DEFS[section].subtitle(ctx)}</Text>}
           />
         );
       })()}
