@@ -1,19 +1,19 @@
 # Driver stats audit
 
-Generated 2026-12-23 from the app data on origin/main (data unchanged since `f23a3bfa`). Nothing in the app was changed. This report is the input for the fix stage. Every finding below is also in `findings.json` with the app file and field to change. `status.json` records the grade of every value that was checked.
+Generated 2026-12-23 from the app data at `eff74660`, the last commit to change `data/` or `src/assets/data/`. The first run read origin/main as of `f23a3bfa`. Since then the race rows and bio facts were corrected along with their derived copies (phase 1 of the single stats table, every change in `corrections_log.json`). This report is the input for the fix stage. Every finding below is also in `findings.json` with the app file and field to change. `status.json` records the grade of every value that was checked.
 
 ## 1. Summary
 
 - Drivers audited in full: **191**. Older drivers on the Records screen checked for wins and titles: **108**.
-- Values graded: **13833**. Confirmed by the primary source and at least one other: **12015**. Confirmed by one source only: **867**. No source covers them: **192**.
-- Findings: **849**, of which 594 sit in derived files (the Records screen and the Stats tab) that the fix stage should rebuild rather than edit by hand.
+- Values graded: **13843**. Confirmed by the primary source and at least one other: **12112**. Confirmed by one source only: **866**. No source covers them: **192**.
+- Findings: **753**, of which 554 sit in derived files (the Records screen and the Stats tab) that the fix stage should rebuild rather than edit by hand.
 
 | Verdict | Findings |
 |---|---|
-| Wrong | 768 |
-| Missing | 23 |
+| Wrong | 670 |
+| Missing | 18 |
 | App files disagree | 24 |
-| Disputed | 24 |
+| Disputed | 31 |
 | Counting rules | 8 |
 | No source | 2 |
 
@@ -25,31 +25,25 @@ Findings by field:
 | Records dnfs | 141 |  |  |  |  |  |
 | Records points | 76 |  |  |  |  |  |
 | Stats tab dnfs | 76 |  |  |  |  |  |
-| DNFs | 59 |  |  | 3 |  |  |
-| Fastest laps | 46 |  |  | 8 |  |  |
+| DNFs | 53 |  |  | 4 |  |  |
 | Poles | 50 |  |  |  | 4 |  |
 | Stats tab starts | 49 |  |  |  |  |  |
-| Stats tab fastest laps | 38 |  |  |  |  |  |
 | Records fastest laps | 27 |  |  |  |  |  |
 | Records row |  | 10 | 16 |  |  |  |
 | Records seasons | 18 |  |  |  |  |  |
 | Season |  | 8 | 8 |  |  |  |
 | Records podiums | 15 |  |  |  |  |  |
+| Fastest laps | 1 |  |  | 13 |  |  |
 | Records poles | 9 |  |  |  |  |  |
 | Class | 7 |  |  | 1 |  |  |
-| Podiums | 3 |  |  | 3 | 2 |  |
+| Podiums | 1 |  |  | 4 | 2 |  |
 | Starts |  |  |  | 5 |  |  |
-| Birthplace | 4 | 1 |  |  |  |  |
 | Wins | 1 |  |  | 2 | 1 |  |
 | Team | 2 |  |  | 1 |  |  |
-| Lives in |  | 3 |  |  |  |  |
-| Stats tab podiums | 2 |  |  |  |  |  |
 | btcc.net profile |  |  |  |  |  | 2 |
 | BTCC debut | 1 |  |  |  |  |  |
 | Points |  |  |  | 1 |  |  |
 | Position |  |  |  |  | 1 |  |
-| Date of birth |  | 1 |  |  |  |  |
-| Nationality | 1 |  |  |  |  |  |
 
 Grades: **confirmed** means the primary document and an independent source agree. **estimate** means one source or a reasoned reading. **needs verification** means the sources split and someone should look.
 
@@ -97,7 +91,7 @@ Every career figure where btcc.net and the TSL recount differ:
 |---|---|---|---|---|---|
 | Adam Morgan | Fastest laps | 17 | 16 | 16 | App and the TSL book recount agree on 16; btcc.net shows 17. Keep the app value. |
 | Adam Morgan | Starts | 440 | 441 | - | btcc.net 440 starts vs 441 counted from the books |
-| Ashley Sutton | Fastest laps | 47 | 67 | 65 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| Ashley Sutton | Fastest laps | 47 | 67 | 67 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | Ashley Sutton | Poles | 15 | 14 | 14 | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026). Keep the app value. |
 | Charles Rainford | Fastest laps | 0 | 4 | 4 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | Charles Rainford | Poles | 2 | 1 | 1 | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026). Keep the app value. |
@@ -106,18 +100,19 @@ Every career figure where btcc.net and the TSL recount differ:
 | Dan Cammish | Poles | 9 | 8 | 8 | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026). Keep the app value. |
 | Dan Cammish | Wins | 18 | 19 | 19 | Brands Hatch GP 2026 Race 3: the amended TSL classification gives Cammish the win after a 5 second penalty dropped Ricky Collard. btcc.net's all-time table still shows the provisional result (Cammish 18, Collard 1). The app already follows the amended result through STALE_OFFICIAL_WINS in scrape_btcc_stats.py. Keep 19. |
 | Daniel Lloyd | Starts | 175 | 174 | - | btcc.net 175 starts vs 174 counted from the books |
-| Daniel Rowbottom | Fastest laps | 4 | 7 | 6 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| Daniel Rowbottom | Fastest laps | 4 | 7 | 7 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | Daniel Rowbottom | Poles | 4 | 3 | 5 | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026); the app total matches neither |
-| Gordon Shedden | Fastest laps | 57 | 58 | 55 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| Gordon Shedden | Fastest laps | 57 | 58 | 58 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | Gordon Shedden | Podiums | 146 | 147 | 147 | App and the TSL book recount agree on 147; btcc.net shows 146. Keep the app value. |
 | Gordon Shedden | Starts | 467 | 465 | - | btcc.net 467 starts vs 465 counted from the books |
-| Josh Cook | Fastest laps | 26 | 31 | 29 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| Josh Cook | Fastest laps | 26 | 31 | 31 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | Max Buxton | Starts | 12 | 27 | - | btcc.net's 12 starts are the 2026 races only. The TSL books also hold 15 starts in 2025. |
 | Mikey Doble | Podiums | 5 | 6 | 6 | App and the TSL book recount agree on 6; btcc.net shows 5. Keep the app value. |
 | Ricky Collard | Wins | 1 | 0 | 0 | The one btcc.net win is the provisional Brands Hatch GP 2026 Race 3 result. The amended TSL classification moved it to Cammish. Keep 0. |
 | Sam Osborne | Starts | 230 | 231 | - | btcc.net 230 starts vs 231 counted from the books |
 | Senna Proctor | Fastest laps | 2 | 3 | 0 | The book recount and Wikipedia's season rows agree on 3 against btcc.net's 2; the app total matches neither |
-| Tom Chilton | Fastest laps | 16 | 19 | 20 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| Tom Chilton | Fastest laps | 16 | 19 | 19 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
+| Tom Chilton | Podiums | 73 | 74 | 74 | App and the TSL book recount agree on 74; btcc.net shows 73. Keep the app value. |
 | Tom Chilton | Poles | 11 | 12 | 15 | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (0 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (1 in 2026); the app total matches neither |
 | Tom Ingram | Fastest laps | 35 | 52 | 52 | App and the TSL book recount agree on 52; btcc.net shows 35. Keep the app value. |
 | Tom Ingram | Poles | 13 | 14 | 21 | The book recount and Wikipedia's season rows agree on 14 against btcc.net's 13; the app total matches neither |
@@ -168,57 +163,24 @@ Each race where the app's fastest-lap flag differs from the TSL book's FASTEST L
 
 | Year | Round | Race | Why checked | App flag | Book line | Book best lap | Wikipedia | Result |
 |---|---|---|---|---|---|---|---|---|
-| 2004 | 2 | Race 1 | app vs book | Matt Neal | Anthony Reid | Anthony Reid | Anthony Reid | App wrong: Anthony Reid |
-| 2004 | 2 | Race 2 | app vs book |  | Shaun Watson-Smith | Anthony Reid | Shaun Watson-Smith | App has no flag: Shaun Watson-Smith |
-| 2004 | 2 | Race 3 | app vs book | Shaun Watson-Smith | Matt Neal | Matt Neal | Matt Neal | App wrong: Matt Neal |
-| 2005 | 3 | Race 1 | app vs book | Dan Eaves | James Pickford | James Pickford | James Pickford | App wrong: James Pickford |
-| 2005 | 3 | Race 2 | app vs book | Matt Neal | Dan Eaves | Dan Eaves | Dan Eaves | App wrong: Dan Eaves |
-| 2005 | 3 | Race 3 | app vs book | Rob Collard, Tom Chilton | Tom Chilton | Tom Chilton | Tom Chilton | App wrong: Tom Chilton |
-| 2006 | 1 | Race 1 | app vs book |  | Tom Chilton | Tom Chilton | Tom Chilton | App has no flag: Tom Chilton |
-| 2006 | 1 | Race 3 | app vs book | Tom Chilton | Gordon Shedden | Gordon Shedden | Gordon Shedden | App wrong: Gordon Shedden |
-| 2007 | 1 | Race 1 | app vs book |  | Jason Plato | Jason Plato | Jason Plato | App has no flag: Jason Plato |
-| 2007 | 1 | Race 3 | app vs book | Mike Jordan | Mat Jackson | Mat Jackson | Mat Jackson | App wrong: Mat Jackson |
-| 2007 | 3 | Race 2 | app vs book | Matt Neal | Fabrizio Giovanardi | Fabrizio Giovanardi | Fabrizio Giovanardi | App wrong: Fabrizio Giovanardi |
-| 2007 | 3 | Race 3 | app vs book | Mike Jordan | Gordon Shedden | Gordon Shedden | Gordon Shedden | App wrong: Gordon Shedden |
+| 2007 | 1 | Race 2 | app vs book | Darren Turner | Colin Turkington | Darren Turner | Darren Turner | App right |
 | 2007 | 4 | Race 1 | app vs book | Colin Turkington | Matt Neal | Colin Turkington | Colin Turkington | App right |
 | 2007 | 5 | Race 1 | app vs book | Colin Turkington | Matt Neal | Colin Turkington | Colin Turkington | App right |
-| 2007 | 5 | Race 2 | app vs book | Mike Jordan | Fabrizio Giovanardi | Fabrizio Giovanardi, Mike Jordan | Fabrizio Giovanardi, Mike Jordan | App wrong: Fabrizio Giovanardi |
 | 2007 | 8 | Race 1 | app vs book | Darren Turner | Tom Onslow-Cole | Darren Turner | Darren Turner, Tom Onslow-Cole | App right |
 | 2007 | 10 | Race 3 | app vs book | Mike Jordan | Matt Neal | Mike Jordan | Mike Jordan | App right |
-| 2008 | 1 | Race 1 | app vs book | Steven Kane | Fabrizio Giovanardi | Colin Turkington | Colin Turkington | App wrong: Colin Turkington |
-| 2008 | 1 | Race 2 | app vs book | Mat Jackson | Darren Turner | Darren Turner | Darren Turner | App wrong: Darren Turner |
-| 2008 | 1 | Race 3 | app vs book | Fabrizio Giovanardi | Matt Neal | Mat Jackson | Mat Jackson | App wrong: Mat Jackson |
-| 2008 | 5 | Race 1 | app vs book | Colin Turkington | Gordon Shedden | Colin Turkington | Gordon Shedden | App wrong: Gordon Shedden |
+| 2008 | 1 | Race 1 | app vs book | Colin Turkington | Fabrizio Giovanardi | Colin Turkington | Colin Turkington | App right |
+| 2008 | 1 | Race 3 | app vs book | Mat Jackson | Matt Neal | Mat Jackson | Mat Jackson | App right |
 | 2008 | 5 | Race 2 | app vs book | Steven Kane | Jason Plato | Steven Kane | Steven Kane | App right |
 | 2008 | 7 | Race 2 | app vs book | Colin Turkington | Tom Onslow-Cole | Colin Turkington | Colin Turkington | App right |
 | 2008 | 9 | Race 1 | app vs book | Mat Jackson | Jason Plato | Mat Jackson | Mat Jackson | App right |
 | 2008 | 10 | Race 1 | app vs book | Steven Kane | Darren Turner | Steven Kane | Steven Kane | App right |
 | 2008 | 10 | Race 2 | app vs book | Mat Jackson | Matt Neal | Mat Jackson | Mat Jackson | App right |
 | 2010 | 1 | Race 3 | app vs book | Rob Collard | Gordon Shedden | Rob Collard | Rob Collard | App right |
-| 2013 | 1 | Race 1 | app vs book | Jason Plato | Rob Austin |  | Rob Austin | App wrong: Rob Austin |
-| 2013 | 1 | Race 3 | app vs book | Andrew Jordan | Sam Tordoff |  | Sam Tordoff | App wrong: Sam Tordoff |
-| 2013 | 2 | Race 2 | app vs book | Matt Neal | Jeff Smith |  | Jeff Smith, Matt Neal | App wrong: Jeff Smith |
-| 2014 | 7 | Race 1 | app vs book |  | Colin Turkington |  | Colin Turkington | App has no flag: Colin Turkington |
-| 2015 | 1 | Race 3 | app vs book |  | Gordon Shedden |  | Gordon Shedden | App has no flag: Gordon Shedden |
-| 2015 | 3 | Race 2 | app vs book |  | Matt Neal |  | Matt Neal | App has no flag: Matt Neal |
-| 2015 | 4 | Race 3 | app vs book |  | Andy Priaulx |  | Andy Priaulx | App has no flag: Andy Priaulx |
-| 2015 | 7 | Race 2 | app vs book |  | Sam Tordoff |  | Sam Tordoff | App has no flag: Sam Tordoff |
-| 2015 | 7 | Race 3 | app vs book |  | Sam Tordoff |  | Sam Tordoff | App has no flag: Sam Tordoff |
-| 2016 | 10 | Race 2 | app vs book |  | Matt Neal |  | Matt Neal | App has no flag: Matt Neal |
-| 2017 | 2 | Race 3 | app vs book |  | Daniel Lloyd |  | Daniel Lloyd | App has no flag: Daniel Lloyd |
-| 2018 | 1 | Race 1 | app vs book |  | Josh Cook |  | Josh Cook | App has no flag: Josh Cook |
-| 2018 | 7 | Race 1 | app vs book |  | Josh Cook |  | Josh Cook | App has no flag: Josh Cook |
-| 2018 | 10 | Race 2 | app vs book |  | Tom Oliphant |  | Tom Oliphant | App has no flag: Tom Oliphant |
-| 2019 | 1 | Race 2 | app vs book |  | Andrew Jordan |  | Andrew Jordan | App has no flag: Andrew Jordan |
-| 2019 | 8 | Race 2 | app vs book |  | Mike Bushell |  | Mike Bushell | App has no flag: Mike Bushell |
-| 2020 | 7 | Race 3 | app vs book |  | Colin Turkington |  | Colin Turkington | App has no flag: Colin Turkington |
-| 2021 | 4 | Race 1 | app vs book | Gordon Shedden | Daniel Rowbottom |  | Daniel Rowbottom | App wrong: Daniel Rowbottom |
 | 2021 | 8 | Race 2 | app vs book | Senna Proctor | Andrew Jordan |  | Senna Proctor | App right |
-| 2025 | 4 | Race 3 | app vs book |  | Ashley Sutton |  | Ashley Sutton | App has no flag: Ashley Sutton |
-| 2026 | 8 | Race 3 | app vs book | Tom Chilton | Ashley Sutton |  | Ashley Sutton | App wrong: Ashley Sutton |
 | 2004 | 8 | Race 3 | Wikipedia vs book | Shaun Watson-Smith | Shaun Watson-Smith | Robert Huff, Shaun Watson-Smith | Robert Huff, Shaun Watson-Smith | App right |
 | 2005 | 9 | Race 3 | Wikipedia vs book | Gareth Howell | Gareth Howell | Gareth Howell | Gareth Howell, Jason Plato | App right |
-| 2007 | 1 | Race 2 | Wikipedia vs book | Colin Turkington | Colin Turkington | Darren Turner | Darren Turner | App wrong: Darren Turner |
+| 2007 | 5 | Race 2 | Wikipedia vs book | Fabrizio Giovanardi | Fabrizio Giovanardi | Fabrizio Giovanardi, Mike Jordan | Fabrizio Giovanardi, Mike Jordan | App right |
+| 2013 | 2 | Race 2 | Wikipedia vs book | Jeff Smith | Jeff Smith |  | Jeff Smith, Matt Neal | App right |
 | 2014 | 2 | Race 1 | Wikipedia vs book | Rob Austin | Rob Austin |  | Jason Plato, Rob Austin | App right |
 | 2016 | 9 | Race 1 | Wikipedia vs book | Adam Morgan | Adam Morgan |  | Adam Morgan, Tom Ingram | App right |
 | 2024 | 3 | Race 1 | Wikipedia vs book | Tom Ingram | Tom Ingram |  | Jake Hill, Tom Ingram | App right |
@@ -264,14 +226,11 @@ Confirmed: 37 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2011-2020 (9) · [Wikipedia](https://en.wikipedia.org/wiki/Rob_Austin)
 
-Confirmed: 137 · one source: 2 · no source: 0 · findings: 7
+Confirmed: 139 · one source: 2 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2011 | DNFs | Wrong | 11 | 12 | confirmed | career DNF rule | TSL books: 12 (TSL books 2011 (Post Race Docs/Full timings/2011/)) [R2 Race 1 DNF, R2 Race 2 DNF, R3 Race 1 DNF, R4 Race 1 DNF, R5 Race 1 DNF, R5 Race 2 NC, R5 Race 3 DNF, R6 Race 2 DNF, R7 Race 1 DNF, R7 Race 2 DNF, R7 Race 3 D]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Austin): 12<br>App race rows (season file recount): 12 (src/assets/data/season_2011.json) |  |
-| 2013 | Fastest laps | Wrong | 1 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R1 Race 1, R8 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Austin): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 2<br>App race rows (season file recount): 1 (src/assets/data/season_2013.json) |  |
-
-*Stats tab:* 2013 fastest laps 1 → 2
 
 *Records screen:* career dnfs 85 → 56; career laps 3 → 4; career points 1019 → 1011; career starts 258 → 229
 
@@ -381,11 +340,7 @@ Confirmed: 22 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2017-2017 (1) · [Wikipedia](https://en.wikipedia.org/wiki/Will_Burns_%28racing_driver%29)
 
-Confirmed: 19 · one source: 2 · no source: 0 · findings: 5
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2017 | DNFs | Wrong | 5 | 6 | confirmed | race rows | TSL books: 6 (TSL books 2017 (Post Race Docs/Full timings/2017/)) [R2 Race 3 DNF, R5 Race 2 DNF, R5 Race 3 DNF, R7 Race 3 DNF, R8 Race 3 DNF, R9 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Will_Burns_%28racing_driver%29): 6<br>App race rows (season file recount): 5 (src/assets/data/season_2017.json) |  |
+Confirmed: 20 · one source: 2 · no source: 0 · findings: 4
 
 *Stats tab:* 2017 dnfs 5 → 6; 2017 starts 24 → 25
 
@@ -406,15 +361,12 @@ Confirmed: 52 · one source: 10 · no source: 10 · findings: 2
 
 Seasons in the app: 2013-2020 (5) · [Wikipedia](https://en.wikipedia.org/wiki/Mike_Bushell_%28racing_driver%29)
 
-Confirmed: 76 · one source: 2 · no source: 0 · findings: 8
+Confirmed: 78 · one source: 2 · no source: 0 · findings: 6
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2015 | DNFs | Wrong | 4 | 7 | estimate | career DNF rule | TSL books: 7 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R2 Race 1 DNF, R2 Race 2 NC, R2 Race 3 DNF, R4 Race 3 DNF, R5 Race 1 DNF, R7 Race 2 DNF, R8 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mike_Bushell_%28racing_driver%29): 6<br>App race rows (season file recount): 7 (src/assets/data/season_2015.json) | Only TSL books covers this |
 | 2019 | DNFs | Wrong | 0 | 3 | confirmed | career DNF rule | TSL books: 3 (TSL books 2019 (Post Race Docs/Full timings/2019/)) [R8 Race 1 DNF, R8 Race 2 DNF, R8 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mike_Bushell_%28racing_driver%29): 3<br>App race rows (season file recount): 3 (src/assets/data/season_2019.json) |  |
-| 2019 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2019 (Post Race Docs/Full timings/2019/)) [R8 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mike_Bushell_%28racing_driver%29): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2019/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2019.json) |  |
-
-*Stats tab:* 2019 fastest laps 0 → 1
 
 *Records screen:* career dnfs 63 → 18; career laps 0 → 1; career points 111 → 106; career starts 120 → 77
 
@@ -480,14 +432,13 @@ Confirmed: 82 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2018-2025 (8) · [Wikipedia](https://en.wikipedia.org/wiki/Dan_Cammish) · [btcc.net](https://btcc.net/driver/dan-cammish/): 237 races, 19 wins, 69 podiums, 9 poles, 9 fastest laps
 
-Confirmed: 136 · one source: 3 · no source: 0 · findings: 8
+Confirmed: 137 · one source: 3 · no source: 0 · findings: 7
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| bio | Birthplace | Wrong | Harrogate, Yorkshire | Leeds, West Yorkshire | confirmed | - | [btcc.net profile](https://btcc.net/driver/dan-cammish/): Leeds, West Yorkshire<br>[Wikipedia](https://en.wikipedia.org/wiki/Dan_Cammish): Leeds, West Yorkshire, England<br>[DriverDB](https://www.driverdb.com/): Leeds | The sources agree with each other and not with the app |
 | career | Fastest laps | Disputed | 13 | 13 | needs verification | - | [btcc.net profile](https://btcc.net/driver/dan-cammish/): 9<br>TSL books 2004-2026 + earlier seasons: 13<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Dan_Cammish): 13 [12 to the end of 2025, 1 in 2026 from the book] | App and the TSL book recount agree on 13; btcc.net shows 9. Keep the app value. |
 | career | Poles | Counting rules | 8 | 8 | confirmed | - | [btcc.net profile](https://btcc.net/driver/dan-cammish/): 9<br>TSL books 2004-2026 + earlier seasons: 8<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Dan_Cammish): 8 [8 to the end of 2025] | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026). Keep the app value. |
-| career | Wins | Disputed | 19 | 19 | confirmed | - | [btcc.net all-time wins](https://btcc.net/history/statistics/drivers/): 18<br>TSL books + pre-2004 seasons: 19 [TSL amended 2026 Brands Hatch GP Race 3 classification (tsl-timing.com TOCA/2026/264103trg.pdf): Ricky Collard given a 5 s penalty, Cammish classified first. bt]<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised | Brands Hatch GP 2026 Race 3: the amended TSL classification gives Cammish the win after a 5 second penalty dropped Ricky Collard. btcc.net's all-time table still shows the provisional result (Cammish 18, Collard 1). The app already follows the amended result through STALE_OFFICIAL_WINS in scrape_btcc_stats.py. Keep 19. |
+| career | Wins | Disputed | 19 | 19 | confirmed | - | [btcc.net all-time wins](https://btcc.net/history/statistics/drivers/): 18<br>TSL books + pre-2004 seasons: 19 [TSL amended 2026 Brands Hatch GP Race 3 classification (tsl-timing.com TOCA/2026/264103trg.pdf): Ricky Collard given a 5 s penalty, Cammish classified first. bt]<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised | Brands Hatch GP 2026 Race 3: the amended TSL classification gives Cammish the win after a 5 second penalty dropped Ricky Collard. btcc.net's all-time table still shows the provisional result (Cammish 18, Collard 1). The app already follows the amended result through STALE_OFFICIAL_WINS in scrape_btcc_stats.py. Keep 19. |
 
 *Records screen:* career dnfs 41 → 11; career podiums 70 → 69; career points 2285 → 2385; career starts 265 → 237
 
@@ -503,20 +454,19 @@ Confirmed: 22 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2002-2025 (19) · [Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton) · [btcc.net](https://btcc.net/driver/tom-chilton/): 562 races, 19 wins, 73 podiums, 11 poles, 16 fastest laps
 
-Confirmed: 271 · one source: 9 · no source: 0 · findings: 17
+Confirmed: 274 · one source: 8 · no source: 0 · findings: 15
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2006 | Podiums | Wrong | 5 | 6 | confirmed | race rows | TSL books: 6 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R1 Race 1, R1 Race 3, R3 Race 3, R7 Race 3, R10 Race 1, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 6<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2006/standings): 5<br>App race rows (season file recount): 5 (src/assets/data/season_2006.json)<br>[crash.net](https://crash.net/btcc/news/9078/1/neal-angry-over-uncalled-for-incident): Collard excluded by the stewards; Team RAC appeal to the National Court<br>TSL final standings 2006: race 3 cells: Collard 0, Turkington 12, Chilton 11 (Post Race Docs/Chapionship points/2006.pdf)<br>[crash.net](https://crash.net/btcc/news/9078/1/neal-angry-over-uncalled-for-incident): Collard excluded by the stewards; Team RAC appeal to the National Court<br>TSL final standings 2006: race 3 cells: Collard 0, Turkington 12, Chilton 11 (Post Race Docs/Chapionship points/2006.pdf) | Brands Hatch Indy Race 3 (round 1): Rob Collard crossed the line second but the amended TSL classification excludes car 7 "pending appeal to MSA". The final 2006 standings give Collard 0 for that race while Turkington scores 12 (second place) and Chilton 11 (third place plus a lead point), so the exclusion stood after the appeal. crash.net reported the stewards upheld it before the case went to the National Court. The app still shows Collard second, which costs Chilton a podium. |
 | 2019 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2019 (Post Race Docs/Full timings/2019/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2019/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2019.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2022 | DNFs | Wrong | 4 | 5 | confirmed | drivers.json typed by hand | TSL books: 5 (TSL books 2022 (Post Race Docs/Full timings/2022/)) [R1 Race 3 DNF, R2 Race 3 DNF, R4 Race 1 DNF, R4 Race 2 DNF, R7 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 5<br>App race rows (season file recount): 5 (src/assets/data/season_2022.json) |  |
 | 2022 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2022 (Post Race Docs/Full timings/2022/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2022/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2022.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2024 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2024 (Post Race Docs/Full timings/2024/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2024/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2024.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| 2026 | Fastest laps | Wrong | 1 | 0 | confirmed | race rows | TSL books: 0 (TSL books 2026 (Post Race Docs/Full timings/2026/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Chilton): 0<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2026/standings): 1 |  |
-| career | Fastest laps | Wrong | 20 | 19 | confirmed | - | [btcc.net profile](https://btcc.net/driver/tom-chilton/): 16<br>TSL books 2004-2026 + earlier seasons: 19<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Tom_Chilton): 19 [19 to the end of 2025] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| career | Fastest laps | Disputed | 19 | 19 | confirmed | - | [btcc.net profile](https://btcc.net/driver/tom-chilton/): 16<br>TSL books 2004-2026 + earlier seasons: 19<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Tom_Chilton): 19 [19 to the end of 2025] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
+| career | Podiums | Disputed | 74 | 74 | needs verification | - | [btcc.net profile](https://btcc.net/driver/tom-chilton/): 73<br>TSL books 2004-2026 + earlier seasons: 74<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Tom_Chilton): 74 [70 to the end of 2025, 4 in 2026 from the book] | App and the TSL book recount agree on 74; btcc.net shows 73. Keep the app value. |
 | career | Poles | Wrong | 15 | 12 | confirmed | - | [btcc.net profile](https://btcc.net/driver/tom-chilton/): 11<br>TSL books 2004-2026 + earlier seasons: 12<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Tom_Chilton): 12 [11 to the end of 2025, 1 in 2026 from the book] | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (0 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (1 in 2026); the app total matches neither |
 
-*Stats tab:* 2005 dnfs 1 → 2; 2006 podiums 5 → 6; 2023 dnfs 3 → 4; 2025 dnfs 5 → 6
+*Stats tab:* 2005 dnfs 1 → 2; 2023 dnfs 3 → 4; 2025 dnfs 5 → 6
 
 *Records screen:* career dnfs 74 → 68; career laps 18 → 19; career podiums 69 → 72; career points 2596 → 2654; career starts 529 → 525
 
@@ -556,7 +506,7 @@ Confirmed: 63 · one source: 3 · no source: 1 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| career | Wins | Disputed | 0 | 0 | confirmed | - | [btcc.net all-time wins](https://btcc.net/history/statistics/drivers/): 1<br>TSL books + pre-2004 seasons: 0 [Same amended 2026 Brands Hatch GP Race 3 result: Collard dropped from first after a 5 s penalty, so Collard has no BTCC win.]<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised | The one btcc.net win is the provisional Brands Hatch GP 2026 Race 3 result. The amended TSL classification moved it to Cammish. Keep 0. |
+| career | Wins | Disputed | 0 | 0 | confirmed | - | [btcc.net all-time wins](https://btcc.net/history/statistics/drivers/): 1<br>TSL books + pre-2004 seasons: 0 [Same amended 2026 Brands Hatch GP Race 3 result: Collard dropped from first after a 5 s penalty, so Collard has no BTCC win.]<br>[TSL amended classification](https://www.tsl-timing.com/file/?f=TOCA/2026/264103trg.pdf): Cammish first, Collard penalised | The one btcc.net win is the provisional Brands Hatch GP 2026 Race 3 result. The amended TSL classification moved it to Cammish. Keep 0. |
 
 *Records screen:* career dnfs 29 → 11; career podiums 8 → 10; career points 546 → 617; career starts 118 → 99
 
@@ -564,18 +514,14 @@ Confirmed: 63 · one source: 3 · no source: 1 · findings: 5
 
 Seasons in the app: 2000-2019 (20) · [Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard)
 
-Confirmed: 238 · one source: 6 · no source: 21 · findings: 18
+Confirmed: 244 · one source: 6 · no source: 21 · findings: 12
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2005 | Fastest laps | Wrong | 3 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R1 Race 2, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2005/standings): 2<br>App race rows (season file recount): 3 (src/assets/data/season_2005.json) |  |
-| 2006 | DNFs | Wrong | 7 | 8 | confirmed | race rows | TSL books: 8 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R1 Race 3 EX, R2 Race 1 DNF, R2 Race 3 DNF, R5 Race 2 DNF, R6 Race 3 DNF, R7 Race 3 DNF, R8 Race 1 DNF, R8 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 8<br>App race rows (season file recount): 7 (src/assets/data/season_2006.json) |  |
-| 2006 | Podiums | Wrong | 2 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R4 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2006/standings): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2006.json) | The second place at Brands Hatch Indy Race 3 was taken away: the amended classification excludes car 7 and the final standings give car 7 no points for that race. See Tom Chilton 2006 podiums. |
 | 2013 | DNFs | Wrong | 5 | 8 | confirmed | career DNF rule | TSL books: 8 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R1 Race 1 DNF, R1 Race 2 DNF, R1 Race 3 DNF, R4 Race 2 NC, R6 Race 2 DNF, R8 Race 2 DNF, R8 Race 3 DNF, R9 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 8<br>App race rows (season file recount): 8 (src/assets/data/season_2013.json) |  |
-| 2017 | DNFs | Wrong | 1 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2017 (Post Race Docs/Full timings/2017/)) [R8 Race 3 DNF, R9 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 2<br>App race rows (season file recount): 1 (src/assets/data/season_2017.json) |  |
 | 2018 | DNFs | Wrong | 1 | 3 | confirmed | career DNF rule | TSL books: 3 (TSL books 2018 (Post Race Docs/Full timings/2018/)) [R1 Race 3 DNF, R6 Race 1 DNF, R6 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Rob_Collard): 3<br>App race rows (season file recount): 3 (src/assets/data/season_2018.json) |  |
 
-*Stats tab:* 2005 fastest laps 3 → 2; 2006 dnfs 7 → 8; 2006 podiums 2 → 1; 2013 dnfs 5 → 8; 2013 starts 27 → 30; 2017 dnfs 1 → 2; 2017 starts 24 → 25
+*Stats tab:* 2006 dnfs 7 → 8; 2013 dnfs 5 → 8; 2013 starts 27 → 30; 2017 dnfs 1 → 2; 2017 starts 24 → 25
 
 *Records screen:* career dnfs 86 → 68; career laps 18 → 17; career podiums 63 → 62; career points 2483 → 2480; career starts 445 → 432
 
@@ -601,12 +547,11 @@ Confirmed: 18 · one source: 3 · no source: 0 · findings: 5
 
 Seasons in the app: 2015-2025 (11) · [Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook) · [btcc.net](https://btcc.net/driver/josh-cook/): 350 races, 23 wins, 61 podiums, 6 poles, 26 fastest laps
 
-Confirmed: 165 · one source: 3 · no source: 0 · findings: 23
+Confirmed: 168 · one source: 3 · no source: 0 · findings: 20
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2017 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2017 (Post Race Docs/Full timings/2017/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2017/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2017.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| 2018 | Fastest laps | Wrong | 2 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2018 (Post Race Docs/Full timings/2018/)) [R1 Race 1, R3 Race 2, R7 Race 1, R8 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2018/standings): 4<br>App race rows (season file recount): 2 (src/assets/data/season_2018.json) |  |
 | 2018 | Poles | Wrong | 3 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2018 (Post Race Docs/Full timings/2018/)) [R2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 1 [one a round from the race grids (3 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2018/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2018.json) | driver_careers.json already has 1, only drivers.json needs the fix |
 | 2019 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2019 (Post Race Docs/Full timings/2019/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2019/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2019.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2020 | Poles | Wrong | 2 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2020 (Post Race Docs/Full timings/2020/)) [R7]<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 1 [one a round from the race grids (3 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2020/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2020.json) | driver_careers.json already has 1, only drivers.json needs the fix |
@@ -614,11 +559,10 @@ Confirmed: 165 · one source: 3 · no source: 0 · findings: 23
 | 2022 | Poles | Wrong | 4 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2022 (Post Race Docs/Full timings/2022/)) [R3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 1 [one a round from the race grids (4 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2022/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2022.json) | driver_careers.json already has 1, only drivers.json needs the fix |
 | 2024 | Poles | Wrong | 2 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2024 (Post Race Docs/Full timings/2024/)) [R8]<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): 1 [one a round from the race grids (2 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2024/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2024.json) | driver_careers.json already has 1, only drivers.json needs the fix |
 | 2025 | Class | Disputed | I | - | needs verification | - | TSL standings: M (Post Race Docs/Chapionship points/2025.pdf (Cl column))<br>TSL Independents Trophy table: listed (Post Race Docs/Chapionship points/2025.pdf) | The TSL drivers table and Independents Trophy table disagree with each other |
-| bio | Birthplace | Wrong | Shepton Mallet, Somerset | Bath, Somerset | confirmed | - | [btcc.net profile](https://btcc.net/driver/josh-cook/): Bath, Somerset<br>[Wikipedia](https://en.wikipedia.org/wiki/Josh_Cook): Bath, Somerset, United Kingdom | The sources agree with each other and not with the app |
-| career | Fastest laps | Wrong | 29 | 31 | confirmed | - | [btcc.net profile](https://btcc.net/driver/josh-cook/): 26<br>TSL books 2004-2026 + earlier seasons: 31<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Josh_Cook): 31 [27 to the end of 2025, 4 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| career | Fastest laps | Disputed | 31 | 31 | confirmed | - | [btcc.net profile](https://btcc.net/driver/josh-cook/): 26<br>TSL books 2004-2026 + earlier seasons: 31<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Josh_Cook): 31 [27 to the end of 2025, 4 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Poles | Wrong | 17 | 6 | confirmed | - | [btcc.net profile](https://btcc.net/driver/josh-cook/): 6<br>TSL books 2004-2026 + earlier seasons: 6<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Josh_Cook): 6 [4 to the end of 2025, 2 in 2026 from the book] | btcc.net and the TSL book recount agree; the profile total is off |
 
-*Stats tab:* 2016 dnfs 4 → 5; 2018 fastest laps 2 → 4; 2019 dnfs 1 → 2; 2020 dnfs 3 → 4; 2021 dnfs 2 → 3
+*Stats tab:* 2016 dnfs 4 → 5; 2019 dnfs 1 → 2; 2020 dnfs 3 → 4; 2021 dnfs 2 → 3
 
 *Records screen:* career dnfs 48 → 40; career laps 28 → 31; career podiums 63 → 61; career points 2629 → 2733; career poles 5 → 6; career starts 355 → 350
 
@@ -856,14 +800,7 @@ Confirmed: 65 · one source: 2 · no source: 0 · findings: 4
 
 Seasons in the app: 2006-2014 (6) · [Wikipedia](https://en.wikipedia.org/wiki/Fabrizio_Giovanardi)
 
-Confirmed: 93 · one source: 2 · no source: 0 · findings: 6
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2007 | Fastest laps | Wrong | 2 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R2 Race 1, R3 Race 2, R4 Race 3, R5 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Fabrizio_Giovanardi): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2007.json) |  |
-| 2008 | Fastest laps | Wrong | 9 | 8 | confirmed | race rows | TSL books: 8 (TSL books 2008 (Post Race Docs/Full timings/2008/)) [R2 Race 2, R3 Race 2, R4 Race 2, R5 Race 3, R6 Race 2, R6 Race 3, R9 Race 2, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Fabrizio_Giovanardi): 8<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2008/standings): 9<br>App race rows (season file recount): 9 (src/assets/data/season_2008.json) |  |
-
-*Stats tab:* 2007 fastest laps 2 → 4; 2008 fastest laps 9 → 8
+Confirmed: 97 · one source: 2 · no source: 0 · findings: 2
 
 *Records screen:* career laps 16 → 17; career points 1170 → 1167
 
@@ -962,9 +899,9 @@ Confirmed: 109 · one source: 2 · no source: 0 · findings: 7
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2015 | Season | Missing | - | pos 0, points 0, team AmD Tuning, wins 0, podiums 0, poles 0, fastestLaps 0, dnfs 3 | confirmed | - | TSL books: 12 starts (TSL books 2015)<br>[Wikipedia](https://en.wikipedia.org/wiki/Nicolas_Hamilton): NC† 0† pts (AmD Tuning)<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): PNone 0 pts, 12 events<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign | Guest entry with AmD Tuning (Audi S3) from Croft onwards, not eligible for points. The TSL books hold 12 starts and DriverDB lists 12 events. |
+| 2015 | Season | Missing | - | pos 0, points 0, team AmD Tuning, wins 0, podiums 0, poles 0, fastestLaps 0, dnfs 3 | confirmed | - | TSL books: 12 starts (TSL books 2015)<br>[Wikipedia](https://en.wikipedia.org/wiki/Nicolas_Hamilton): NC† 0† pts (AmD Tuning)<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): PNone 0 pts, 12 events<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign | Guest entry with AmD Tuning (Audi S3) from Croft onwards, not eligible for points. The TSL books hold 12 starts and DriverDB lists 12 events. |
 | 2020 | DNFs | Wrong | 7 | 10 | confirmed | drivers.json typed by hand | TSL books: 10 (TSL books 2020 (Post Race Docs/Full timings/2020/)) [R1 Race 1 DNF, R1 Race 2 DNF, R3 Race 1 DNF, R3 Race 3 DNF, R5 Race 1 DNF, R5 Race 2 DNF, R5 Race 3 DNF, R7 Race 1 DNF, R8 Race 2 DNF, R9 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Nicolas_Hamilton): 10<br>App race rows (season file recount): 10 (src/assets/data/season_2020.json) |  |
-| bio | BTCC debut | Wrong | 2019 | 2015 (Croft) | confirmed | - | [btcc.net profile](https://btcc.net/driver/nic-hamilton/): Croft, 2015<br>[btcc.net news](https://btcc.net/?p=9629): confirms 2015 programme with AmD Tuning<br>[RACER](https://racer.com/2015/03/24/hamilton-to-make-btcc-debut-at-croft/): to make BTCC debut at Croft<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign<br>[Motorsport.com](https://www.motorsport.com/btcc/news/hamilton-really-happy-with-debut-btcc-weekend-at-croft/613398/): debut weekend at Croft<br>[btcc.net news](https://btcc.net/?p=9629): confirms 2015 programme with AmD Tuning<br>[RACER](https://racer.com/2015/03/24/hamilton-to-make-btcc-debut-at-croft/): to make BTCC debut at Croft<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign<br>[Motorsport.com](https://www.motorsport.com/btcc/news/hamilton-really-happy-with-debut-btcc-weekend-at-croft/613398/): debut weekend at Croft | The BTCC debut was a guest entry at Croft in 2015 in an AmD Tuning Audi S3 (12 starts that year in the TSL books). The app's first season is 2019 because 2015 is missing. |
+| bio | BTCC debut | Wrong | 2019 | 2015 (Croft) | confirmed | - | [btcc.net profile](https://btcc.net/driver/nic-hamilton/): Croft, 2015<br>[btcc.net news](https://btcc.net/?p=9629): confirms 2015 programme with AmD Tuning<br>[RACER](https://racer.com/2015/03/24/hamilton-to-make-btcc-debut-at-croft/): to make BTCC debut at Croft<br>[Autosport](https://www.autosport.com/btcc/news/nicolas-hamilton-secures-partial-btcc-campaign-for-2015-5009377/5009377/): partial 2015 campaign<br>[Motorsport.com](https://www.motorsport.com/btcc/news/hamilton-really-happy-with-debut-btcc-weekend-at-croft/613398/): debut weekend at Croft | The BTCC debut was a guest entry at Croft in 2015 in an AmD Tuning Audi S3 (12 starts that year in the TSL books). The app's first season is 2019 because 2015 is missing. |
 
 *Records screen:* career dnfs 73 → 44; career points 22 → 23; career seasons 7 → 8; career starts 205 → 190
 
@@ -1160,13 +1097,13 @@ Confirmed: 186 · one source: 4 · no source: 0 · findings: 16
 
 Seasons in the app: 2001-2017 (12) · [Wikipedia](https://en.wikipedia.org/wiki/Mat_Jackson)
 
-Confirmed: 168 · one source: 3 · no source: 7 · findings: 6
+Confirmed: 170 · one source: 2 · no source: 7 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2007 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R1 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mat_Jackson): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2007.json) |  |
+| 2007 | DNFs | Disputed | 5 | 4 | needs verification | race rows | TSL books: 4 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R1 Race 1 EX, R3 Race 1 DNF, R3 Race 2 DNF, R9 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mat_Jackson): 5<br>App race rows (season file recount): 5 (src/assets/data/season_2007.json) | TSL books gives 4; Wikipedia agree with the app |
 
-*Stats tab:* 2007 fastest laps 0 → 1; 2015 dnfs 15 → 0; 2015 starts 30 → 15
+*Stats tab:* 2015 dnfs 15 → 0; 2015 starts 30 → 15
 
 *Records screen:* career dnfs 38 → 33; career starts 311 → 307
 
@@ -1222,11 +1159,10 @@ Confirmed: 67 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2006-2006 (1) · [Wikipedia](https://en.wikipedia.org/wiki/Mark_Jones_%28racing_driver%29)
 
-Confirmed: 13 · one source: 1 · no source: 0 · findings: 4
+Confirmed: 14 · one source: 1 · no source: 0 · findings: 3
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2006 | DNFs | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R9 Race 2 DNF, R10 Race 1 DNF, R10 Race 2 NC, R10 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mark_Jones_%28racing_driver%29): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2006.json) |  |
 | career | Records row | Missing | - | Mark Jones | confirmed | - | driver_careers.json: 1 (data/driver_careers.json) | No Records screen row for this driver |
 
 *Stats tab:* 2006 dnfs 3 → 4; 2006 starts 5 → 6
@@ -1235,18 +1171,14 @@ Confirmed: 13 · one source: 1 · no source: 0 · findings: 4
 
 Seasons in the app: 2008-2019 (12) · [Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29)
 
-Confirmed: 179 · one source: 2 · no source: 0 · findings: 11
+Confirmed: 183 · one source: 2 · no source: 0 · findings: 7
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2013 | Fastest laps | Wrong | 9 | 8 | confirmed | race rows | TSL books: 8 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R2 Race 3, R3 Race 1, R3 Race 2, R6 Race 2, R7 Race 3, R8 Race 3, R9 Race 2, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): 8<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 8<br>App race rows (season file recount): 9 (src/assets/data/season_2013.json) |  |
 | 2015 | Team | Wrong | MG 888 Racing | MG Pirtek Racing | estimate | - | TSL standings: MG P (Post Race Docs/Chapionship points/2015.pdf) [TSL prints a shortened team name]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): MG Pirtek Racing | TSL and Wikipedia agree with each other on another team name |
 | 2016 | Team | Wrong | Motorbase Performance | Pirtek Racing | estimate | - | TSL standings: Pirtek Racing (Post Race Docs/Chapionship points/2016.pdf) [TSL prints a shortened team name]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): Pirtek Racing | TSL and Wikipedia agree with each other on another team name |
 | 2019 | DNFs | Wrong | 1 | 2 | confirmed | career DNF rule | TSL books: 2 (TSL books 2019 (Post Race Docs/Full timings/2019/)) [R2 Race 1 DNF, R8 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2019.json) |  |
-| 2019 | Fastest laps | Wrong | 2 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2019 (Post Race Docs/Full timings/2019/)) [R1 Race 2, R4 Race 1, R6 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2019/standings): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2019.json) |  |
 | 2021 | Season | Missing | - | pos 0, points 0, team TOCA / Cosworth / M-Sport, wins 0, podiums 0, poles 0, fastestLaps 0, dnfs 1 | confirmed | - | TSL books: 3 starts (TSL books 2021)<br>[Wikipedia](https://en.wikipedia.org/wiki/Andrew_Jordan_%28racing_driver%29): NC‡ 0 pts (TOCA / Cosworth / M-Sport)<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2021/standings): PNone 0 pts, 3 events |  |
-
-*Stats tab:* 2013 fastest laps 9 → 8; 2019 fastest laps 2 → 3
 
 *Records screen:* career dnfs 39 → 35; career points 2750 → 2764; career seasons 12 → 13
 
@@ -1254,14 +1186,12 @@ Confirmed: 179 · one source: 2 · no source: 0 · findings: 11
 
 Seasons in the app: 1989-2008 (4) · [Wikipedia](https://en.wikipedia.org/wiki/Mike_Jordan_%28racing_driver%29)
 
-Confirmed: 54 · one source: 2 · no source: 2 · findings: 6
+Confirmed: 55 · one source: 2 · no source: 2 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 1989 | Podiums | Counting rules | 0 | - | confirmed | - | [Wikipedia](https://en.wikipedia.org/wiki/Mike_Jordan_%28racing_driver%29): -<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/1989/standings): 2 | A class C season: DriverDB counts class results, btcc.net's all-time wins count none of them and the app follows btcc.net |
-| 2007 | Fastest laps | Wrong | 5 | 2 | estimate | race rows | TSL books: 2 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R8 Race 3, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mike_Jordan_%28racing_driver%29): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 3<br>App race rows (season file recount): 5 (src/assets/data/season_2007.json) | The app's race rows give 5 fastest laps against 2 in the book while Wikipedia and DriverDB give 3. The race-by-race vote settled the races where the app and the book disagree; the one race behind Wikipedia's higher figure is not settled. |
-
-*Stats tab:* 2007 fastest laps 5 → 2
+| 2007 | Fastest laps | Disputed | 2 | 2 | needs verification | not rebuilt | TSL books: 2 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R8 Race 3, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Mike_Jordan_%28racing_driver%29): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2007.json) | The app's race rows give 5 fastest laps against 2 in the book while Wikipedia and DriverDB give 3. The race-by-race vote settled the races where the app and the book disagree; the one race behind Wikipedia's higher figure is not settled. |
 
 *Records screen:* career dnfs 25 → 22; career laps 5 → 2; career starts 87 → 85
 
@@ -1285,13 +1215,7 @@ Confirmed: 35 · one source: 4 · no source: 0 · findings: 2
 
 Seasons in the app: 2008-2010 (2) · [Wikipedia](https://en.wikipedia.org/wiki/Steven_Kane)
 
-Confirmed: 34 · one source: 2 · no source: 0 · findings: 5
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2008 | Fastest laps | Wrong | 3 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2008 (Post Race Docs/Full timings/2008/)) [R5 Race 2, R10 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Steven_Kane): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2008/standings): 2<br>App race rows (season file recount): 3 (src/assets/data/season_2008.json) |  |
-
-*Stats tab:* 2008 fastest laps 3 → 2
+Confirmed: 36 · one source: 2 · no source: 0 · findings: 3
 
 *Records screen:* career dnfs 9 → 8; career laps 3 → 2; career starts 60 → 59
 
@@ -1299,11 +1223,7 @@ Confirmed: 34 · one source: 2 · no source: 0 · findings: 5
 
 [Wikipedia](https://en.wikipedia.org/wiki/Osamu_Kawashima)
 
-Confirmed: 16 · one source: 0 · no source: 0 · findings: 1
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| bio | Lives in | Missing | - | Tokyo, Japan | confirmed | - | [btcc.net profile](https://btcc.net/driver/osamu-kawashima/): Tokyo, Japan |  |
+Confirmed: 17 · one source: 0 · no source: 0 · findings: 0
 
 ### James Kaye
 
@@ -1316,7 +1236,7 @@ Confirmed: 114 · one source: 17 · no source: 21 · findings: 8
 | 1988 | Season | Missing | - | pos 58, points 1, team Demon Tweeks, cls C, note lower class: no wins, podiums, poles or fastest laps counted (btcc.net rule) | needs verification | - | [Wikipedia](https://en.wikipedia.org/wiki/James_Kaye): 58th 1 pts (Demon Tweeks)<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/1988/standings): P54 1 pts, 2 events |  |
 | 1989 | Season | Missing | - | pos 51, points 2, team Demon Tweeks, cls B, note lower class: no wins, podiums, poles or fastest laps counted (btcc.net rule) | needs verification | - | [Wikipedia](https://en.wikipedia.org/wiki/James_Kaye): 51st 2 pts (Demon Tweeks)<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/1989/standings): P50 2 pts, 1 events |  |
 | 1995 | Points | Disputed | 26 | 25 | needs verification | - | [Wikipedia](https://en.wikipedia.org/wiki/James_Kaye): 25<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/1995/standings): 26 | Sources split |
-| 2005 | DNFs | Wrong | 9 | 11 | confirmed | race rows | TSL books: 11 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R1 Race 1 DNF, R1 Race 2 DNF, R1 Race 3 DNF, R2 Race 1 DNF, R3 Race 2 DNF, R4 Race 3 DNF, R5 Race 3 DNF, R6 Race 2 DNF, R8 Race 2 DNF, R8 Race 3 DNF, R9 Race 2 ]<br>[Wikipedia](https://en.wikipedia.org/wiki/James_Kaye): 11<br>App race rows (season file recount): 9 (src/assets/data/season_2005.json) |  |
+| 2005 | DNFs | Wrong | 12 | 11 | confirmed | race rows | TSL books: 11 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R1 Race 1 DNF, R1 Race 2 DNF, R1 Race 3 DNF, R2 Race 1 DNF, R3 Race 2 DNF, R4 Race 3 DNF, R5 Race 3 DNF, R6 Race 2 DNF, R8 Race 2 DNF, R8 Race 3 DNF, R9 Race 2 ]<br>[Wikipedia](https://en.wikipedia.org/wiki/James_Kaye): 11<br>App race rows (season file recount): 12 (src/assets/data/season_2005.json) |  |
 
 *Stats tab:* 2005 dnfs 8 → 11; 2005 starts 26 → 29
 
@@ -1415,16 +1335,11 @@ Confirmed: 52 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2010-2025 (8) · [Wikipedia](https://en.wikipedia.org/wiki/Daniel_Lloyd_%28racing_driver%29) · [btcc.net](https://btcc.net/driver/daniel-lloyd/): 175 races, 5 wins, 9 podiums, 0 poles, 4 fastest laps
 
-Confirmed: 135 · one source: 3 · no source: 0 · findings: 9
+Confirmed: 139 · one source: 3 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2017 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2017 (Post Race Docs/Full timings/2017/)) [R2 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Lloyd_%28racing_driver%29): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2017/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2017.json) |  |
-| bio | Lives in | Missing | - | Huddersfield | confirmed | - | [btcc.net profile](https://btcc.net/driver/daniel-lloyd/): Huddersfield |  |
-| career | Fastest laps | Wrong | 3 | 4 | confirmed | - | [btcc.net profile](https://btcc.net/driver/daniel-lloyd/): 4<br>TSL books 2004-2026 + earlier seasons: 4<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Daniel_Lloyd_%28racing_driver%29): 4 [4 to the end of 2025] | btcc.net and the TSL book recount agree; the profile total is off |
 | career | Starts | Disputed | - | 174 | needs verification | - | [btcc.net profile](https://btcc.net/driver/daniel-lloyd/): 175<br>TSL books 2004-2026 + earlier seasons: 174<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Daniel_Lloyd_%28racing_driver%29): 175 [165 to the end of 2025, 10 in 2026 from the book] | btcc.net 175 starts vs 174 counted from the books |
-
-*Stats tab:* 2017 fastest laps 0 → 1
 
 *Records screen:* career dnfs 67 → 18; career laps 3 → 4; career points 751 → 797; career starts 216 → 174
 
@@ -1476,11 +1391,10 @@ Confirmed: 22 · one source: 3 · no source: 0 · findings: 1
 
 Seasons in the app: 1992-2015 (12) · [Wikipedia](https://en.wikipedia.org/wiki/Alain_Menu)
 
-Confirmed: 101 · one source: 20 · no source: 0 · findings: 8
+Confirmed: 102 · one source: 20 · no source: 0 · findings: 7
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2014 | DNFs | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R2 Race 2 DNF, R5 Race 2 DNF, R6 Race 2 DNF, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Alain_Menu): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2014.json) |  |
 | career | Records row | App files disagree | Alain Menu, Alain Menu | Alain Menu | confirmed | - | records.json: 2 (data/records.json) | Driver appears in more than one Records row (split by spelling or by the 2004 archive start) |
 
 *Stats tab:* 2014 dnfs 3 → 4; 2014 starts 28 → 29; 2015 dnfs 28 → 1; 2015 starts 30 → 3
@@ -1584,19 +1498,14 @@ Confirmed: 65 · one source: 2 · no source: 0 · findings: 4
 
 Seasons in the app: 1991-2020 (30) · [Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal)
 
-Confirmed: 319 · one source: 31 · no source: 0 · findings: 20
+Confirmed: 328 · one source: 32 · no source: 0 · findings: 10
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2000 | Podiums | Disputed | 5 | 4 | needs verification | - | [Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 5<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2000/standings): 4 | Wikipedia's race cells show five top-three finishes, a Brands Hatch win among them. DriverDB's 4 looks like a miss. Keep 5 unless the 2000 results say otherwise. |
-| 2005 | Fastest laps | Wrong | 10 | 9 | confirmed | race rows | TSL books: 9 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R4 Race 1, R4 Race 2, R6 Race 2, R7 Race 1, R7 Race 2, R8 Race 1, R8 Race 2, R8 Race 3, R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 9<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2005/standings): 9<br>App race rows (season file recount): 10 (src/assets/data/season_2005.json) |  |
-| 2007 | Fastest laps | Wrong | 5 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R6 Race 1, R6 Race 3, R7 Race 2, R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 4<br>App race rows (season file recount): 5 (src/assets/data/season_2007.json) |  |
-| 2013 | Fastest laps | Disputed | 1 | 0 | needs verification | race rows | TSL books: 0 (TSL books 2013 (Post Race Docs/Full timings/2013/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2013.json) | Donington Park Race 2 (round 2): the book's FASTEST LAP line names Jeff Smith while Wikipedia marks both Smith and Neal in italics. The app flags Neal. The book line is followed here. |
-| 2014 | DNFs | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R4 Race 3 DNF, R5 Race 2 DQ, R5 Race 3 DNF, R10 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2014.json) |  |
-| 2015 | Fastest laps | Wrong | 1 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R3 Race 2, R5 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): 2<br>App race rows (season file recount): 1 (src/assets/data/season_2015.json) |  |
-| 2016 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2016 (Post Race Docs/Full timings/2016/)) [R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2016/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2016.json) |  |
+| 2014 | DNFs | Wrong | 3 | 4 | confirmed | career DNF rule | TSL books: 4 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R4 Race 3 DNF, R5 Race 2 DQ, R5 Race 3 DNF, R10 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Matt_Neal): 4<br>App race rows (season file recount): 4 (src/assets/data/season_2014.json) |  |
 
-*Stats tab:* 2005 fastest laps 10 → 9; 2007 dnfs 4 → 3; 2007 fastest laps 5 → 4; 2007 starts 28 → 27; 2013 fastest laps 1 → 0; 2014 dnfs 3 → 4; 2014 starts 27 → 28; 2015 fastest laps 1 → 2; 2016 fastest laps 0 → 1
+*Stats tab:* 2007 dnfs 4 → 3; 2007 starts 28 → 27; 2014 dnfs 3 → 4; 2014 starts 27 → 28
 
 *Records screen:* career dnfs 64 → 58; career laps 39 → 40; career points 4219 → 4243; career starts 505 → 500
 
@@ -1636,13 +1545,7 @@ Confirmed: 22 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2018-2022 (5) · [Wikipedia](https://en.wikipedia.org/wiki/Tom_Oliphant_%28racing_driver%29)
 
-Confirmed: 78 · one source: 2 · no source: 0 · findings: 6
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2018 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2018 (Post Race Docs/Full timings/2018/)) [R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Tom_Oliphant_%28racing_driver%29): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2018/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2018.json) |  |
-
-*Stats tab:* 2018 fastest laps 0 → 1
+Confirmed: 80 · one source: 2 · no source: 0 · findings: 4
 
 *Records screen:* career dnfs 41 → 13; career laps 3 → 4; career points 597 → 598; career starts 147 → 119
 
@@ -1729,13 +1632,7 @@ Confirmed: 22 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2005-2005 (1) · [Wikipedia](https://en.wikipedia.org/wiki/James_Pickford)
 
-Confirmed: 21 · one source: 2 · no source: 0 · findings: 3
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2005 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R3 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/James_Pickford): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2005/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2005.json) |  |
-
-*Stats tab:* 2005 fastest laps 0 → 1
+Confirmed: 23 · one source: 2 · no source: 0 · findings: 1
 
 *Records screen:* career laps 0 → 1
 
@@ -1761,15 +1658,11 @@ Confirmed: 86 · one source: 12 · no source: 0 · findings: 6
 
 Seasons in the app: 1997-2022 (23) · [Wikipedia](https://en.wikipedia.org/wiki/Jason_Plato)
 
-Confirmed: 300 · one source: 12 · no source: 0 · findings: 9
+Confirmed: 304 · one source: 12 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2007 | Fastest laps | Wrong | 2 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R1 Race 1, R2 Race 3, R6 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Jason_Plato): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2007.json) |  |
-| 2013 | Fastest laps | Wrong | 7 | 6 | confirmed | race rows | TSL books: 6 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R1 Race 2, R4 Race 1, R4 Race 2, R9 Race 1, R10 Race 1, R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Jason_Plato): 6<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 6<br>App race rows (season file recount): 7 (src/assets/data/season_2013.json) |  |
 | 2018 | DNFs | Wrong | 4 | 6 | confirmed | career DNF rule | TSL books: 6 (TSL books 2018 (Post Race Docs/Full timings/2018/)) [R3 Race 1 DNF, R3 Race 2 DNF, R4 Race 3 DNF, R6 Race 2 DNF, R8 Race 2 DNF, R9 Race 1 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Jason_Plato): 6<br>App race rows (season file recount): 6 (src/assets/data/season_2018.json) |  |
-
-*Stats tab:* 2007 fastest laps 2 → 3; 2013 fastest laps 7 → 6
 
 *Records screen:* career dnfs 60 → 54; career laps 70 → 67; career points 4358 → 4356; career starts 539 → 533
 
@@ -1795,14 +1688,13 @@ Confirmed: 37 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2001-2015 (3) · [Wikipedia](https://en.wikipedia.org/wiki/Andy_Priaulx)
 
-Confirmed: 29 · one source: 6 · no source: 0 · findings: 7
+Confirmed: 31 · one source: 6 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2001 | Position | Counting rules | 11 | 12 | estimate | - | [Wikipedia](https://en.wikipedia.org/wiki/Andy_Priaulx): 11<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2001/standings): 12 | Priaulx and Mark Blair finished level on 15 points. Wikipedia (the driver page and the 2001 season article) puts Priaulx 11th and DriverDB puts Priaulx 12th. Only the tie-break differs and no official 2001 standings PDF is on hand. Keep 11. |
-| 2015 | Fastest laps | Wrong | 1 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R4 Race 3, R6 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Andy_Priaulx): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): 2<br>App race rows (season file recount): 1 (src/assets/data/season_2015.json) |  |
 
-*Stats tab:* 2015 dnfs 6 → 3; 2015 fastest laps 1 → 2; 2015 starts 30 → 27
+*Stats tab:* 2015 dnfs 6 → 3; 2015 starts 30 → 27
 
 *Records screen:* career laps 1 → 2; career points 249 → 247
 
@@ -1832,7 +1724,7 @@ Confirmed: 35 · one source: 2 · no source: 0 · findings: 4
 
 Seasons in the app: 2017-2025 (6) · [Wikipedia](https://en.wikipedia.org/wiki/Senna_Proctor) · [btcc.net](https://btcc.net/driver/senna-proctor/): 167 races, 2 wins, 13 podiums, 2 poles, 2 fastest laps
 
-Confirmed: 102 · one source: 3 · no source: 0 · findings: 17
+Confirmed: 105 · one source: 3 · no source: 0 · findings: 14
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1843,9 +1735,6 @@ Confirmed: 102 · one source: 3 · no source: 0 · findings: 17
 | 2020 | Season | App files disagree | - | 2020 season (Excelr8 Motorsport) | confirmed | - | driver_careers.json: 2020 (data/driver_careers.json) | Season is in the career file but missing from the current driver's profile (drivers.json history), so the profile does not show it |
 | 2021 | Season | App files disagree | - | 2021 season (BTC Racing) | confirmed | - | driver_careers.json: 2021 (data/driver_careers.json) | Season is in the career file but missing from the current driver's profile (drivers.json history), so the profile does not show it |
 | 2025 | Season | App files disagree | - | 2025 season (Team VERTU) | confirmed | - | driver_careers.json: 2025 (data/driver_careers.json) | Season is in the career file but missing from the current driver's profile (drivers.json history), so the profile does not show it |
-| bio | Birthplace | Missing | - | Driffield | confirmed | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): Driffield<br>[Wikipedia](https://en.wikipedia.org/wiki/Senna_Proctor): Driffield, Yorkshire |  |
-| bio | Date of birth | Missing | - | 1998-08-12 | confirmed | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): 1998-08-12<br>[Wikipedia](https://en.wikipedia.org/wiki/Senna_Proctor): 1998-08-12<br>[DriverDB](https://www.driverdb.com/): 1998-08-12 |  |
-| bio | Lives in | Missing | - | Driffield | confirmed | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): Driffield |  |
 | career | Fastest laps | Wrong | 0 | 3 | estimate | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): 2<br>TSL books 2004-2026 + earlier seasons: 3<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Senna_Proctor): 3 [3 to the end of 2025] | The book recount and Wikipedia's season rows agree on 3 against btcc.net's 2; the app total matches neither |
 | career | Podiums | Wrong | 0 | 13 | confirmed | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): 13<br>TSL books 2004-2026 + earlier seasons: 13<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Senna_Proctor): 13 [13 to the end of 2025] | btcc.net and the TSL book recount agree; the profile total is off |
 | career | Poles | Wrong | 0 | 2 | confirmed | - | [btcc.net profile](https://btcc.net/driver/senna-proctor/): 2<br>TSL books 2004-2026 + earlier seasons: 2<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Senna_Proctor): 2 [2 to the end of 2025] | btcc.net and the TSL book recount agree; the profile total is off |
@@ -1880,14 +1769,11 @@ Confirmed: 31 · one source: 3 · no source: 1 · findings: 6
 
 Seasons in the app: 1997-2009 (9) · [Wikipedia](https://en.wikipedia.org/wiki/Anthony_Reid)
 
-Confirmed: 74 · one source: 17 · no source: 0 · findings: 7
+Confirmed: 76 · one source: 17 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2004 | Fastest laps | Wrong | 7 | 8 | confirmed | race rows | TSL books: 8 (TSL books 2004 (Post Race Docs/Full timings/2004/)) [R2 Race 1, R3 Race 3, R5 Race 2, R5 Race 3, R6 Race 1, R6 Race 2, R6 Race 3, R7 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Anthony_Reid): 8<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2004/standings): 8<br>App race rows (season file recount): 7 (src/assets/data/season_2004.json) |  |
 | career | Records row | App files disagree | Anthony Reid, Anthony Reid | Anthony Reid | confirmed | - | records.json: 2 (data/records.json) | Driver appears in more than one Records row (split by spelling or by the 2004 archive start) |
-
-*Stats tab:* 2004 fastest laps 7 → 8
 
 *Records screen:* career dnfs 7 → 6; career laps 7 → 8; career points 248 → 218; career starts 42 → 39
 
@@ -1903,17 +1789,16 @@ Confirmed: 37 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2019-2025 (6) · [Wikipedia](https://en.wikipedia.org/wiki/Daniel_Rowbottom) · [btcc.net](https://btcc.net/driver/daniel-rowbottom/): 210 races, 5 wins, 24 podiums, 4 poles, 4 fastest laps
 
-Confirmed: 100 · one source: 4 · no source: 0 · findings: 12
+Confirmed: 102 · one source: 4 · no source: 0 · findings: 10
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2021 | Fastest laps | Wrong | 1 | 2 | confirmed | race rows | TSL books: 2 (TSL books 2021 (Post Race Docs/Full timings/2021/)) [R4 Race 1, R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 2<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2021/standings): 2<br>App race rows (season file recount): 1 (src/assets/data/season_2021.json) |  |
 | 2021 | Poles | Wrong | 3 | 2 | confirmed | drivers.json typed by hand | TSL books: 2 (TSL books 2021 (Post Race Docs/Full timings/2021/)) [R3, R6]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 2 [one a round from the race grids (3 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2021/standings): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2021.json) | driver_careers.json already has 2, only drivers.json needs the fix |
 | 2025 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2025 (Post Race Docs/Full timings/2025/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2025/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2025.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| career | Fastest laps | Wrong | 6 | 7 | confirmed | - | [btcc.net profile](https://btcc.net/driver/daniel-rowbottom/): 4<br>TSL books 2004-2026 + earlier seasons: 7<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 7 [5 to the end of 2025, 2 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| career | Fastest laps | Disputed | 7 | 7 | confirmed | - | [btcc.net profile](https://btcc.net/driver/daniel-rowbottom/): 4<br>TSL books 2004-2026 + earlier seasons: 7<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 7 [5 to the end of 2025, 2 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Poles | Wrong | 5 | 3 | confirmed | - | [btcc.net profile](https://btcc.net/driver/daniel-rowbottom/): 4<br>TSL books 2004-2026 + earlier seasons: 3<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Daniel_Rowbottom): 3 [3 to the end of 2025] | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026); the app total matches neither |
 
-*Stats tab:* 2021 fastest laps 1 → 2; 2025 dnfs 1 → 2
+*Stats tab:* 2025 dnfs 1 → 2
 
 *Records screen:* career dnfs 23 → 24; career laps 6 → 7; career podiums 26 → 24; career points 1262 → 1335; career starts 208 → 210
 
@@ -1941,30 +1826,25 @@ Confirmed: 21 · one source: 2 · no source: 0 · findings: 3
 
 Seasons in the app: 2001-2025 (16) · [Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden) · [btcc.net](https://btcc.net/driver/gordon-shedden/): 467 races, 54 wins, 146 podiums, 12 poles, 57 fastest laps
 
-Confirmed: 218 · one source: 4 · no source: 8 · findings: 30
+Confirmed: 228 · one source: 4 · no source: 8 · findings: 20
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2006 | Fastest laps | Wrong | 8 | 9 | confirmed | race rows | TSL books: 9 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R1 Race 3, R4 Race 1, R5 Race 2, R5 Race 3, R6 Race 1, R7 Race 3, R8 Race 1, R8 Race 3, R10 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 9<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2006/standings): 9<br>App race rows (season file recount): 8 (src/assets/data/season_2006.json) |  |
 | 2006 | Poles | Wrong | 3 | 2 | confirmed | drivers.json typed by hand | TSL books: 2 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R4, R6]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 2 [one a round from the race grids (5 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2006/standings): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2006.json) | driver_careers.json already has 2, only drivers.json needs the fix |
-| 2007 | Fastest laps | Wrong | 5 | 6 | confirmed | race rows | TSL books: 6 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R3 Race 3, R5 Race 3, R7 Race 3, R9 Race 1, R9 Race 2, R9 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 6<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 6<br>App race rows (season file recount): 5 (src/assets/data/season_2007.json) |  |
-| 2008 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2008 (Post Race Docs/Full timings/2008/)) [R5 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2008/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2008.json) |  |
 | 2008 | Poles | Wrong | 2 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2008 (Post Race Docs/Full timings/2008/)) [R2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 1 [one a round from the race grids (4 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2008/standings): 4<br>App race rows (season file recount): 1 (src/assets/data/season_2008.json) | driver_careers.json already has 1, only drivers.json needs the fix |
 | 2010 | Poles | Wrong | 2 | 1 | confirmed | drivers.json typed by hand | TSL books: 1 (TSL books 2010 (Post Race Docs/Full timings/2010/)) [R1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 1 [one a round from the race grids (4 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2010/standings): 1<br>App race rows (season file recount): 1 (src/assets/data/season_2010.json) | driver_careers.json already has 1, only drivers.json needs the fix |
 | 2011 | Poles | Wrong | 3 | 2 | confirmed | drivers.json typed by hand | TSL books: 2 (TSL books 2011 (Post Race Docs/Full timings/2011/)) [R3, R4]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 2 [one a round from the race grids (4 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2011/standings): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2011.json) | driver_careers.json already has 2, only drivers.json needs the fix |
 | 2012 | Poles | Wrong | 3 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2012 (Post Race Docs/Full timings/2012/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 0 [one a round from the race grids (0 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2012/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2012.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| 2015 | Fastest laps | Wrong | 5 | 6 | confirmed | race rows | TSL books: 6 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R1 Race 3, R2 Race 1, R5 Race 2, R6 Race 3, R8 Race 1, R8 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 6<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): 7<br>App race rows (season file recount): 5 (src/assets/data/season_2015.json) |  |
 | 2015 | Poles | Wrong | 2 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2015 (Post Race Docs/Full timings/2015/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 0 [one a round from the race grids (2 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2015.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2016 | Poles | Wrong | 3 | 2 | confirmed | drivers.json typed by hand | TSL books: 2 (TSL books 2016 (Post Race Docs/Full timings/2016/)) [R6, R8]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 2 [one a round from the race grids (4 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2016/standings): 2<br>App race rows (season file recount): 2 (src/assets/data/season_2016.json) | driver_careers.json already has 2, only drivers.json needs the fix |
-| 2021 | Fastest laps | Wrong | 4 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2021 (Post Race Docs/Full timings/2021/)) [R2 Race 3, R3 Race 1, R10 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2021/standings): 3<br>App race rows (season file recount): 4 (src/assets/data/season_2021.json) |  |
 | 2022 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2022 (Post Race Docs/Full timings/2022/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2022/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2022.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2025 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2025 (Post Race Docs/Full timings/2025/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Gordon_Shedden): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2025/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2025.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| career | Fastest laps | Wrong | 55 | 58 | confirmed | - | [btcc.net profile](https://btcc.net/driver/gordon-shedden/): 57<br>TSL books 2004-2026 + earlier seasons: 58 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| career | Fastest laps | Disputed | 58 | 58 | confirmed | - | [btcc.net profile](https://btcc.net/driver/gordon-shedden/): 57<br>TSL books 2004-2026 + earlier seasons: 58 | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Podiums | Disputed | 147 | 147 | needs verification | - | [btcc.net profile](https://btcc.net/driver/gordon-shedden/): 146<br>TSL books 2004-2026 + earlier seasons: 147 | App and the TSL book recount agree on 147; btcc.net shows 146. Keep the app value. |
 | career | Poles | Wrong | 24 | 12 | confirmed | - | [btcc.net profile](https://btcc.net/driver/gordon-shedden/): 12<br>TSL books 2004-2026 + earlier seasons: 12 | btcc.net and the TSL book recount agree; the profile total is off |
 | career | Starts | Disputed | - | 465 | needs verification | - | [btcc.net profile](https://btcc.net/driver/gordon-shedden/): 467<br>TSL books 2004-2026 + earlier seasons: 465 | btcc.net 467 starts vs 465 counted from the books |
 
-*Stats tab:* 2006 dnfs 6 → 7; 2006 fastest laps 8 → 9; 2007 fastest laps 5 → 6; 2008 fastest laps 0 → 1; 2015 fastest laps 5 → 6; 2017 dnfs 1 → 2; 2021 fastest laps 4 → 3; 2025 dnfs 1 → 2
+*Stats tab:* 2006 dnfs 6 → 7; 2017 dnfs 1 → 2; 2025 dnfs 1 → 2
 
 *Records screen:* career dnfs 58 → 60; career laps 57 → 58; career points 4020 → 4086; career starts 461 → 465
 
@@ -1990,14 +1870,13 @@ Confirmed: 39 · one source: 2 · no source: 0 · findings: 0
 
 Seasons in the app: 2016-2025 (8) · [Wikipedia](https://en.wikipedia.org/wiki/Chris_Smiley) · [btcc.net](https://btcc.net/driver/chris-smiley/): 252 races, 1 wins, 7 podiums, 0 poles, 1 fastest laps
 
-Confirmed: 132 · one source: 3 · no source: 0 · findings: 11
+Confirmed: 133 · one source: 3 · no source: 0 · findings: 10
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2019 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2019 (Post Race Docs/Full timings/2019/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Chris_Smiley): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2019/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2019.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2020 | Poles | Wrong | 2 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2020 (Post Race Docs/Full timings/2020/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Chris_Smiley): 0 [one a round from the race grids (2 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2020/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2020.json) | driver_careers.json already has 0, only drivers.json needs the fix |
 | 2024 | Poles | Wrong | 1 | 0 | confirmed | drivers.json typed by hand | TSL books: 0 (TSL books 2024 (Post Race Docs/Full timings/2024/))<br>[Wikipedia](https://en.wikipedia.org/wiki/Chris_Smiley): 0 [one a round from the race grids (1 bold cells in all)]<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2024/standings): 0<br>App race rows (season file recount): 0 (src/assets/data/season_2024.json) | driver_careers.json already has 0, only drivers.json needs the fix |
-| bio | Birthplace | Wrong | Larne, Northern Ireland | Carrickfergus, Northern Ireland | confirmed | - | [btcc.net profile](https://btcc.net/driver/chris-smiley/): Carrickfergus, Northern Ireland<br>[Wikipedia](https://en.wikipedia.org/wiki/Chris_Smiley): Carrickfergus, Northern Ireland, UK<br>[DriverDB](https://www.driverdb.com/): Carrickfergus, Northern Ireland | The sources agree with each other and not with the app |
 | career | Fastest laps | Disputed | 2 | 2 | confirmed | - | [btcc.net profile](https://btcc.net/driver/chris-smiley/): 1<br>TSL books 2004-2026 + earlier seasons: 2<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Chris_Smiley): 2 [2 to the end of 2025] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Poles | Wrong | 4 | 0 | confirmed | - | [btcc.net profile](https://btcc.net/driver/chris-smiley/): 0<br>TSL books 2004-2026 + earlier seasons: 0<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Chris_Smiley): 0 [0 to the end of 2025] | btcc.net and the TSL book recount agree; the profile total is off |
 
@@ -2025,13 +1904,7 @@ Confirmed: 67 · one source: 2 · no source: 0 · findings: 2
 
 Seasons in the app: 2010-2017 (7) · [Wikipedia](https://en.wikipedia.org/wiki/Jeff_Smith_%28British_racing_driver%29)
 
-Confirmed: 106 · one source: 3 · no source: 0 · findings: 7
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2013 | Fastest laps | Wrong | 0 | 1 | confirmed | race rows | TSL books: 1 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R2 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Jeff_Smith_%28British_racing_driver%29): 1<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 1<br>App race rows (season file recount): 0 (src/assets/data/season_2013.json) |  |
-
-*Stats tab:* 2013 fastest laps 0 → 1
+Confirmed: 108 · one source: 3 · no source: 0 · findings: 5
 
 *Records screen:* career dnfs 41 → 20; career laps 0 → 1; career points 426 → 419; career poles 0 → 1; career starts 177 → 156
 
@@ -2092,16 +1965,14 @@ Confirmed: 20 · one source: 4 · no source: 1 · findings: 1
 
 Seasons in the app: 2016-2025 (10) · [Wikipedia](https://en.wikipedia.org/wiki/Ashley_Sutton) · [btcc.net](https://btcc.net/driver/ashley-sutton/): 327 races, 56 wins, 134 podiums, 15 poles, 47 fastest laps
 
-Confirmed: 160 · one source: 3 · no source: 0 · findings: 13
+Confirmed: 163 · one source: 3 · no source: 0 · findings: 10
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2025 | Fastest laps | Wrong | 6 | 7 | confirmed | race rows | TSL books: 7 (TSL books 2025 (Post Race Docs/Full timings/2025/)) [R1 Race 1, R3 Race 3, R4 Race 2, R4 Race 3, R5 Race 2, R9 Race 3, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Ashley_Sutton): 7<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2025/standings): 6<br>App race rows (season file recount): 6 (src/assets/data/season_2025.json) |  |
-| 2026 | Fastest laps | Wrong | 12 | 13 | confirmed | race rows | TSL books: 13 (TSL books 2026 (Post Race Docs/Full timings/2026/)) [R1 Race 1, R1 Race 2, R2 Race 1, R2 Race 3, R3 Race 2, R4 Race 2, R5 Race 2, R6 Race 1, R6 Race 2, R8 Race 3, R9 Race 2, R10 Race 2, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Ashley_Sutton): 13<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2026/standings): 11 |  |
-| career | Fastest laps | Wrong | 65 | 67 | confirmed | - | [btcc.net profile](https://btcc.net/driver/ashley-sutton/): 47<br>TSL books 2004-2026 + earlier seasons: 67<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Ashley_Sutton): 67 [54 to the end of 2025, 13 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since; the app total matches neither |
+| career | Fastest laps | Disputed | 67 | 67 | confirmed | - | [btcc.net profile](https://btcc.net/driver/ashley-sutton/): 47<br>TSL books 2004-2026 + earlier seasons: 67<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Ashley_Sutton): 67 [54 to the end of 2025, 13 in 2026 from the book] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Poles | Counting rules | 14 | 14 | confirmed | - | [btcc.net profile](https://btcc.net/driver/ashley-sutton/): 15<br>TSL books 2004-2026 + earlier seasons: 14<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/Ashley_Sutton): 14 [14 to the end of 2025] | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (1 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (0 in 2026). Keep the app value. |
 
-*Stats tab:* 2016 dnfs 5 → 6; 2018 dnfs 1 → 2; 2025 fastest laps 6 → 7
+*Stats tab:* 2016 dnfs 5 → 6; 2018 dnfs 1 → 2
 
 *Records screen:* career dnfs 20 → 19; career laps 62 → 67; career podiums 131 → 134; career points 3728 → 3867; career poles 13 → 14; career starts 325 → 327
 
@@ -2129,15 +2000,13 @@ Confirmed: 28 · one source: 7 · no source: 0 · findings: 6
 
 Seasons in the app: 2011-2025 (12) · [Wikipedia](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith) · [btcc.net](https://btcc.net/driver/aron-taylor-smith/): 356 races, 5 wins, 23 podiums, 1 poles, 5 fastest laps
 
-Confirmed: 189 · one source: 3 · no source: 0 · findings: 15
+Confirmed: 191 · one source: 3 · no source: 0 · findings: 13
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
 | 2011 | Class | Wrong | M | I | confirmed | - | [TSL standings](https://www.tsl-timing.com/file/?f=TOCA/2011/114103ptstrg.pdf (drivers table)): I<br>[TSL Independents Trophy table](https://www.tsl-timing.com/file/?f=TOCA/2011/114103ptstrg.pdf): listed | Both TSL tables give the other class |
 | 2012 | Class | Wrong | M | I | confirmed | - | [TSL standings](https://www.tsl-timing.com/file/?f=TOCA/2012/124203ptstrg.pdf (drivers table)): I<br>[TSL Independents Trophy table](https://www.tsl-timing.com/file/?f=TOCA/2012/124203ptstrg.pdf): listed | Both TSL tables give the other class |
 | 2013 | Class | Wrong | M | I | confirmed | - | TSL standings: I (Post Race Docs/Chapionship points/2013.pdf (drivers table))<br>TSL Independents Trophy table: listed (Post Race Docs/Chapionship points/2013.pdf) | Both TSL tables give the other class |
-| bio | Birthplace | Wrong | Ballymena, Northern Ireland | Dublin, IRL | confirmed | - | [btcc.net profile](https://btcc.net/driver/aron-taylor-smith/): Dublin, IRL<br>[Wikipedia](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith): Dublin, Ireland<br>[DriverDB](https://www.driverdb.com/): Dublin | The sources agree with each other and not with the app |
-| bio | Nationality | Wrong | Northern Irish | Irish | confirmed | - | [btcc.net profile](https://btcc.net/driver/aron-taylor-smith/): Irish<br>[Wikipedia (lead)](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith): an Irish racing driver, born Dublin<br>[Wikipedia (lead)](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith): an Irish racing driver, born Dublin | btcc.net gives the nationality as Irish and Wikipedia opens with "an Irish racing driver". Both give the birthplace as Dublin, which also makes the app's Ballymena birthplace wrong. |
 | career | Fastest laps | Disputed | 6 | 6 | confirmed | - | [btcc.net profile](https://btcc.net/driver/aron-taylor-smith/): 5<br>TSL books 2004-2026 + earlier seasons: 6<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith): 6 [6 to the end of 2025] | btcc.net's figure equals the TSL count to the end of 2024; its counter has not been updated since. Keep the app value. |
 | career | Poles | Counting rules | 2 | 2 | confirmed | - | [btcc.net profile](https://btcc.net/driver/aron-taylor-smith/): 1<br>TSL books 2004-2026 + earlier seasons: 2<br>[Wikipedia (season rows to 2025, plus the 2026 book)](https://en.wikipedia.org/wiki/%C3%81r%C3%B3n_Taylor-Smith): 2 [1 to the end of 2025, 1 in 2026 from the book] | btcc.net's 2026 poles are Race 1 poles, which go to the Qualifying Race winner (0 in 2026 for this driver). The book and the app count qualifying P1, which sets the Qualifying Race grid (1 in 2026). Keep the app value. |
 | career | Records row | App files disagree | Árón Taylor-Smith, Árón Smith, Árón Taylor-smith | Árón Taylor-Smith | confirmed | - | records.json: 3 (data/records.json) | Driver appears in more than one Records row (split by spelling or by the 2004 archive start) |
@@ -2180,14 +2049,7 @@ Confirmed: 35 · one source: 3 · no source: 0 · findings: 3
 
 Seasons in the app: 2010-2019 (7) · [Wikipedia](https://en.wikipedia.org/wiki/Sam_Tordoff)
 
-Confirmed: 103 · one source: 4 · no source: 0 · findings: 9
-
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2013 | Fastest laps | Wrong | 2 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R1 Race 3, R5 Race 3, R6 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Sam_Tordoff): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2013/standings): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2013.json) |  |
-| 2015 | Fastest laps | Wrong | 3 | 5 | confirmed | race rows | TSL books: 5 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R4 Race 2, R5 Race 1, R7 Race 2, R7 Race 3, R10 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Sam_Tordoff): 5<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2015/standings): 5<br>App race rows (season file recount): 3 (src/assets/data/season_2015.json) |  |
-
-*Stats tab:* 2013 fastest laps 2 → 3; 2015 fastest laps 3 → 5
+Confirmed: 107 · one source: 4 · no source: 0 · findings: 5
 
 *Records screen:* career dnfs 24 → 14; career laps 10 → 13; career points 1465 → 1467; career poles 7 → 6; career starts 183 → 173
 
@@ -2195,16 +2057,9 @@ Confirmed: 103 · one source: 4 · no source: 0 · findings: 9
 
 Seasons in the app: 2002-2024 (20) · [Wikipedia](https://en.wikipedia.org/wiki/Colin_Turkington)
 
-Confirmed: 274 · one source: 7 · no source: 0 · findings: 16
+Confirmed: 281 · one source: 7 · no source: 0 · findings: 9
 
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2006 | DNFs | Wrong | 2 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2006 (Post Race Docs/Full timings/2006/)) [R7 Race 1 DNF, R8 Race 3 DNF, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Colin_Turkington): 3<br>App race rows (season file recount): 2 (src/assets/data/season_2006.json) |  |
-| 2007 | Fastest laps | Wrong | 4 | 3 | confirmed | race rows | TSL books: 3 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R4 Race 1, R5 Race 1, R8 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Colin_Turkington): 3<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 3<br>App race rows (season file recount): 4 (src/assets/data/season_2007.json) |  |
-| 2014 | Fastest laps | Wrong | 10 | 11 | confirmed | race rows | TSL books: 11 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R2 Race 3, R4 Race 1, R4 Race 2, R5 Race 1, R5 Race 2, R6 Race 2, R7 Race 1, R7 Race 2, R8 Race 1, R8 Race 2, R10 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Colin_Turkington): 11<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2014/standings): 11<br>App race rows (season file recount): 10 (src/assets/data/season_2014.json) |  |
-| 2020 | Fastest laps | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2020 (Post Race Docs/Full timings/2020/)) [R3 Race 3, R7 Race 3, R8 Race 1, R8 Race 2]<br>[Wikipedia](https://en.wikipedia.org/wiki/Colin_Turkington): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2020/standings): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2020.json) |  |
-
-*Stats tab:* 2006 dnfs 2 → 3; 2007 dnfs 5 → 6; 2007 fastest laps 4 → 3; 2013 dnfs 2 → 3; 2014 fastest laps 10 → 11; 2020 dnfs 2 → 3; 2020 fastest laps 3 → 4
+*Stats tab:* 2006 dnfs 2 → 3; 2007 dnfs 5 → 6; 2013 dnfs 2 → 3; 2020 dnfs 2 → 3
 
 *Records screen:* career dnfs 42 → 40; career laps 72 → 73; career points 5252 → 5261; career poles 31 → 32; career starts 536 → 534
 
@@ -2212,14 +2067,9 @@ Confirmed: 274 · one source: 7 · no source: 0 · findings: 16
 
 Seasons in the app: 2006-2008 (3) · [Wikipedia](https://en.wikipedia.org/wiki/Darren_Turner)
 
-Confirmed: 45 · one source: 2 · no source: 0 · findings: 9
+Confirmed: 49 · one source: 2 · no source: 0 · findings: 5
 
-| Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2007 | Fastest laps | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2007 (Post Race Docs/Full timings/2007/)) [R1 Race 2, R2 Race 2, R4 Race 2, R8 Race 1]<br>[Wikipedia](https://en.wikipedia.org/wiki/Darren_Turner): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2007/standings): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2007.json) |  |
-| 2008 | Fastest laps | Wrong | 3 | 4 | confirmed | race rows | TSL books: 4 (TSL books 2008 (Post Race Docs/Full timings/2008/)) [R1 Race 2, R6 Race 1, R8 Race 2, R8 Race 3]<br>[Wikipedia](https://en.wikipedia.org/wiki/Darren_Turner): 4<br>[DriverDB](https://www.driverdb.com/championships/british-touring-car-championship/2008/standings): 4<br>App race rows (season file recount): 3 (src/assets/data/season_2008.json) |  |
-
-*Stats tab:* 2006 dnfs 6 → 5; 2006 starts 15 → 14; 2007 dnfs 5 → 6; 2007 fastest laps 3 → 4; 2007 starts 29 → 30; 2008 fastest laps 3 → 4
+*Stats tab:* 2006 dnfs 6 → 5; 2006 starts 15 → 14; 2007 dnfs 5 → 6; 2007 starts 29 → 30
 
 *Records screen:* career laps 6 → 8
 
@@ -2269,7 +2119,7 @@ Confirmed: 103 · one source: 2 · no source: 0 · findings: 12
 |---|---|---|---|---|---|---|---|---|
 | 2012 | DNFs | Disputed | 8 | 9 | needs verification | career DNF rule | TSL books: 9 (TSL books 2012 (Post Race Docs/Full timings/2012/)) [R1 Race 3 DNF, R2 Race 2 DNF, R3 Race 1 DNF, R4 Race 3 DNF, R5 Race 1 DNF, R7 Race 2 DNF, R9 Race 1 DNF, R10 Race 2 DNF, R10 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 8<br>App race rows (season file recount): 9 (src/assets/data/season_2012.json) | TSL books gives 9; Wikipedia agree with the app |
 | 2013 | DNFs | Wrong | 7 | 8 | confirmed | career DNF rule | TSL books: 8 (TSL books 2013 (Post Race Docs/Full timings/2013/)) [R2 Race 1 NC, R3 Race 2 DNF, R4 Race 3 DNF, R5 Race 3 DNF, R6 Race 2 DNF, R7 Race 1 DNF, R8 Race 1 DNF, R10 Race 2 NC]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 8<br>App race rows (season file recount): 8 (src/assets/data/season_2013.json) |  |
-| 2014 | DNFs | Wrong | 3 | 9 | confirmed | race rows | TSL books: 9 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R5 Race 3 DNF, R6 Race 1 DNF, R6 Race 2 DNF, R7 Race 1 DNF, R7 Race 2 DNF, R9 Race 1 DQ, R9 Race 2 DQ, R9 Race 3 DQ, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 9<br>App race rows (season file recount): 8 (src/assets/data/season_2014.json) |  |
+| 2014 | DNFs | Wrong | 4 | 9 | confirmed | career DNF rule | TSL books: 9 (TSL books 2014 (Post Race Docs/Full timings/2014/)) [R5 Race 3 DNF, R6 Race 1 DNF, R6 Race 2 DNF, R7 Race 1 DNF, R7 Race 2 DNF, R9 Race 1 DQ, R9 Race 2 DQ, R9 Race 3 DQ, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 9<br>App race rows (season file recount): 9 (src/assets/data/season_2014.json) |  |
 | 2015 | DNFs | Wrong | 2 | 6 | confirmed | career DNF rule | TSL books: 6 (TSL books 2015 (Post Race Docs/Full timings/2015/)) [R2 Race 1 DNF, R2 Race 2 DNF, R8 Race 3 DNF, R9 Race 3 DNF, R10 Race 1 DNF, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 6<br>App race rows (season file recount): 6 (src/assets/data/season_2015.json) |  |
 | 2016 | DNFs | Wrong | 7 | 10 | confirmed | career DNF rule | TSL books: 10 (TSL books 2016 (Post Race Docs/Full timings/2016/)) [R2 Race 1 DNF, R2 Race 2 DNF, R3 Race 3 DNF, R5 Race 1 DNF, R5 Race 2 DNF, R6 Race 2 DNF, R8 Race 1 DNF, R8 Race 2 DNF, R8 Race 3 DNF, R10 Race 3 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Daniel_Welch_%28racing_driver%29): 10<br>App race rows (season file recount): 10 (src/assets/data/season_2016.json) |  |
 | career | Records row | App files disagree | Daniel Welch, Dan Welch | Daniel Welch | confirmed | - | records.json: 2 (data/records.json) | Driver appears in more than one Records row (split by spelling or by the 2004 archive start) |
@@ -2304,7 +2154,7 @@ Confirmed: 19 · one source: 2 · no source: 0 · findings: 5
 
 | Year | Field | Verdict | App | Proposed | Confidence | Cause | Sources | Note |
 |---|---|---|---|---|---|---|---|---|
-| 2005 | DNFs | Wrong | 8 | 7 | confirmed | race rows | TSL books: 7 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R1 Race 1 NC, R3 Race 1 DNF, R4 Race 3 DNF, R5 Race 3 DNF, R8 Race 2 DNF, R9 Race 3 DNF, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Richard_Williams_%28racing_driver%29): 7<br>App race rows (season file recount): 8 (src/assets/data/season_2005.json) |  |
+| 2005 | DNFs | Wrong | 9 | 7 | confirmed | race rows | TSL books: 7 (TSL books 2005 (Post Race Docs/Full timings/2005/)) [R1 Race 1 NC, R3 Race 1 DNF, R4 Race 3 DNF, R5 Race 3 DNF, R8 Race 2 DNF, R9 Race 3 DNF, R10 Race 2 DNF]<br>[Wikipedia](https://en.wikipedia.org/wiki/Richard_Williams_%28racing_driver%29): 7<br>App race rows (season file recount): 9 (src/assets/data/season_2005.json) |  |
 
 *Stats tab:* 2005 dnfs 9 → 7; 2005 starts 26 → 24
 

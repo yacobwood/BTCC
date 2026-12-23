@@ -10,6 +10,16 @@ import collections
 
 from common import OUT, SRC, TODAY, key, load_json, save_json
 
+
+def data_commit():
+    """Short hash of the last commit that changed the app data."""
+    import subprocess
+    try:
+        return subprocess.check_output(["git", "log", "-1", "--format=%h", "--", "data", "src/assets/data"],
+                                       cwd=OUT.parents[1], text=True).strip() or "unknown"
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
 VERDICT_ORDER = ["WRONG", "MISSING", "INTERNAL", "DISPUTED", "DEFINITIONAL", "CONFIRMED_SINGLE", "CONFIRMED", "UNCHECKED"]
 LABEL = {
     "CONFIRMED": "Confirmed", "CONFIRMED_SINGLE": "Confirmed (one source)", "WRONG": "Wrong", "DISPUTED": "Disputed",
@@ -115,9 +125,12 @@ def main():
     w = L.append
     w("# Driver stats audit")
     w("")
-    w(f"Generated {TODAY} from the app data on origin/main (data unchanged since `f23a3bfa`). Nothing in the app was "
-      "changed. This report is the input for the fix stage. Every finding below is also in `findings.json` with "
-      "the app file and field to change. `status.json` records the grade of every value that was checked.")
+    w(f"Generated {TODAY} from the app data at `{data_commit()}`, the last commit to change `data/` or "
+      "`src/assets/data/`. The first run read origin/main as of `f23a3bfa`. Since then the race rows and bio "
+      "facts were corrected along with their derived copies (phase 1 of the single stats table, every change in "
+      "`corrections_log.json`). This report is the input for the fix stage. Every finding below is also in "
+      "`findings.json` with the app file and field to change. `status.json` records the grade of every value "
+      "that was checked.")
     w("")
     w("## 1. Summary")
     w("")
