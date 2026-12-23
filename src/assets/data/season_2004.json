@@ -11602,6 +11602,21 @@
               "fl": true,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Charlie Butler-Henderson",
+              "team": "Team Sureterm",
+              "laps": 19,
+              "time": "",
+              "gap": "+5 Laps",
+              "bestLap": "0:50.169",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
             }
           ]
         ,
@@ -37043,7 +37058,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -73436,7 +73452,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -86038,12 +86055,12 @@
     {
       "driver": "Shaun Watson-Smith",
       "team": "Team PSP",
-      "races": 30,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 2,
-      "dnfs": 8
+      "dnfs": 7
     },
     {
       "driver": "Carl Breeze",
@@ -86078,12 +86095,12 @@
     {
       "driver": "Stefan Hodgetts",
       "team": "Team Sureterm",
-      "races": 12,
+      "races": 13,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 9
+      "dnfs": 10
     },
     {
       "driver": "Gavin Smith",
@@ -86118,12 +86135,12 @@
     {
       "driver": "Charlie Butler-Henderson",
       "team": "Team Sureterm",
-      "races": 5,
+      "races": 15,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 3
+      "dnfs": 8
     },
     {
       "driver": "Farique Hairuman",

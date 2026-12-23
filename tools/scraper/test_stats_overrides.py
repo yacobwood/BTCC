@@ -15,7 +15,7 @@ SEASONS = ROOT / "src" / "assets" / "data"
 
 
 def key(name):
-    """Spelling-insensitive identity, as build_driver_careers.name_key."""
+    """Spelling-insensitive identity, as build_driver_stats.name_key."""
     folded = unicodedata.normalize("NFD", name or "").encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]", "", folded.lower())
 
@@ -27,11 +27,13 @@ def season(year):
 
 class TestShape(unittest.TestCase):
     def test_top_level_keys(self):
-        self.assertEqual(list(OVERRIDES), ["about", "aliases", "official", "guestEntries", "extraSeasons"])
+        self.assertEqual(list(OVERRIDES), ["about", "aliases", "official", "guestEntries", "extraSeasons",
+                                           "seasonDetails"])
 
     def test_every_entry_cites_a_source(self):
         entries = OVERRIDES["aliases"] + OVERRIDES["guestEntries"] + OVERRIDES["extraSeasons"] \
-            + OVERRIDES["official"]["staleWins"]
+            + OVERRIDES["official"]["staleWins"] + OVERRIDES["seasonDetails"]["corrections"] \
+            + [OVERRIDES["seasonDetails"]]
         for e in entries:
             self.assertTrue((e.get("source") or "").strip(), e)
         self.assertTrue(OVERRIDES["official"]["source"]["wins"].startswith("https://btcc.net/"))
@@ -109,6 +111,44 @@ class TestExtraSeasons(unittest.TestCase):
             self.assertLess(e["year"], 2004, e)
             held = {s["year"] for s in pre.get(e["driver"], [])}
             self.assertNotIn(e["year"], held, f"{e['driver']} {e['year']} is already in pre_archive_seasons.json")
+
+
+class TestSeasonDetails(unittest.TestCase):
+    """Car and team details kept by hand. The generator adds them to the
+    season rows it builds and fails on a season it does not hold."""
+
+    def setUp(self):
+        self.drivers = OVERRIDES["seasonDetails"]["drivers"]
+
+    def test_keys_and_types(self):
+        for name, years in self.drivers.items():
+            for y, d in years.items():
+                self.assertRegex(y, r"^\d{4}$", name)
+                self.assertTrue(set(d) <= {"car", "team", "teams"}, (name, y, d))
+                for k in ("car", "team"):
+                    if k in d:
+                        self.assertTrue(isinstance(d[k], str) and d[k].strip() == d[k] and d[k], (name, y, k))
+                for t in d.get("teams", []):
+                    self.assertEqual(set(t), {"name", "car", "races"}, (name, y))
+                    self.assertGreater(t["races"], 0, (name, y))
+
+    def test_names_use_the_canonical_spelling(self):
+        variants = {v for a in OVERRIDES["aliases"] for v in a["variants"]}
+        self.assertFalse(set(self.drivers) & variants)
+
+    def test_a_split_season_names_one_of_its_teams(self):
+        for name, years in self.drivers.items():
+            for y, d in years.items():
+                if "teams" in d and "car" in d:
+                    cars = {t["car"] for t in d["teams"]}
+                    for part in d["car"].split(" / "):
+                        self.assertTrue(any(c.startswith(part) or part.startswith(c) for c in cars),
+                                        (name, y, part, cars))
+
+    def test_corrections_record_the_value_now_held(self):
+        for c in OVERRIDES["seasonDetails"]["corrections"]:
+            self.assertEqual(self.drivers[c["driver"]][str(c["year"])][c["field"]], c["to"], c)
+            self.assertNotEqual(c["from"], c["to"], c)
 
 
 if __name__ == "__main__":

@@ -12625,14 +12625,15 @@
               "no": 77,
               "driver": "Richard Williams",
               "team": "HPI Racing with Friends Reunited",
-              "laps": 6,
+              "laps": 0,
               "time": "",
-              "gap": "+8 Laps",
-              "bestLap": "1:36.666",
+              "gap": "+14 Laps",
+              "bestLap": "",
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -12646,7 +12647,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -19737,7 +19739,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -19751,7 +19754,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -39732,7 +39736,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,
@@ -64370,7 +64375,7 @@
       "podiums": 9,
       "poles": 2,
       "fastestLaps": 2,
-      "dnfs": 1
+      "dnfs": 2
     },
     {
       "driver": "Colin Turkington",
@@ -64425,12 +64430,12 @@
     {
       "driver": "James Kaye",
       "team": "Synchro Motorsport",
-      "races": 26,
+      "races": 29,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 8
+      "dnfs": 11
     },
     {
       "driver": "Gareth Howell",
@@ -64455,22 +64460,22 @@
     {
       "driver": "Richard Williams",
       "team": "HPI Racing with Friends Reunited",
-      "races": 26,
+      "races": 24,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 7
+    },
+    {
+      "driver": "Mark Proctor",
+      "team": "Fast-Tec Motorsport Ltd",
+      "races": 24,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
       "dnfs": 9
-    },
-    {
-      "driver": "Mark Proctor",
-      "team": "Fast-Tec Motorsport Ltd",
-      "races": 26,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "fastestLaps": 0,
-      "dnfs": 11
     },
     {
       "driver": "Fiona Leggate",
@@ -64485,12 +64490,12 @@
     {
       "driver": "Ian Curley",
       "team": "HPI Racing with Friends Reunited",
-      "races": 22,
+      "races": 20,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 7
+      "dnfs": 5
     },
     {
       "driver": "Andy Neate",

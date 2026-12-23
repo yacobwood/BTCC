@@ -59,7 +59,7 @@ DRIVER_NAME_ALIASES = {
     "Árón Smith": "Árón Taylor-Smith",  # season_2014/2015/2016.json - pre-"Taylor-" era
 }
 
-# Independently-curated champions list, duplicated from compute_records.py on
+# Independently-curated champions list, kept apart from build_driver_stats.py on
 # purpose (used here only to self-verify this module's tiebreak logic against
 # a second source - not imported, to keep both scripts independently runnable).
 CHAMPIONS = {
@@ -178,8 +178,8 @@ def compute_year_standings(rounds, year=None):
                     s["fastestLaps"] += 1
 
     # Pass 2: poles - one per round, credited to whoever has the flag set in
-    # any podium session of that round (matches compute_records.py's
-    # approach; guards against double-counting if the flag were ever
+    # any podium session of that round (the approach compute_records.py took,
+    # now build_driver_stats.py's; guards against double-counting if the flag were ever
     # redundantly set on more than one entry in the same round).
     for rnd in rounds:
         pole_driver = None

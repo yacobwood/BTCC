@@ -98,7 +98,7 @@
       "seconds": 1,
       "thirds": 3,
       "car": "",
-      "cls": "M"
+      "cls": "I"
     },
     {
       "position": 10,
@@ -406,7 +406,7 @@
       "seconds": 0,
       "thirds": 0,
       "car": "",
-      "cls": "M"
+      "cls": "I"
     },
     {
       "position": 38,
@@ -117816,7 +117816,7 @@
       "podiums": 10,
       "poles": 1,
       "fastestLaps": 3,
-      "dnfs": 2
+      "dnfs": 3
     },
     {
       "driver": "Sam Tordoff",
@@ -117861,12 +117861,12 @@
     {
       "driver": "Dave Newsham",
       "team": "Speedworks Motorsport",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 5
+      "dnfs": 6
     },
     {
       "driver": "Rob Austin",
@@ -117891,12 +117891,12 @@
     {
       "driver": "Rob Collard",
       "team": "eBay Motors",
-      "races": 27,
+      "races": 30,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 5
+      "dnfs": 8
     },
     {
       "driver": "Jeff Smith",
@@ -117911,12 +117911,12 @@
     {
       "driver": "Nick Foster",
       "team": "eBay Motors",
-      "races": 29,
+      "races": 30,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 2
+      "dnfs": 3
     },
     {
       "driver": "Frank Wrathall",
@@ -117971,12 +117971,12 @@
     {
       "driver": "James Cole",
       "team": "RCIB Insurance Racing",
-      "races": 14,
+      "races": 15,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 2
+      "dnfs": 3
     },
     {
       "driver": "Michael Caine",
@@ -118006,7 +118006,7 @@
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 5
+      "dnfs": 4
     },
     {
       "driver": "Howard Fuller",

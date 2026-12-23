@@ -137610,12 +137610,12 @@
     {
       "driver": "Matt Neal",
       "team": "Honda Yuasa Racing",
-      "races": 27,
+      "races": 28,
       "wins": 1,
       "podiums": 6,
       "poles": 0,
       "fastestLaps": 3,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "driver": "Árón Smith",
@@ -137640,12 +137640,12 @@
     {
       "driver": "Alain Menu",
       "team": "CHROME Edition Restart Racing",
-      "races": 28,
+      "races": 29,
       "wins": 0,
       "podiums": 2,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "driver": "Rob Austin",
@@ -137675,7 +137675,7 @@
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 7
+      "dnfs": 8
     },
     {
       "driver": "Jack Goff",
@@ -137750,12 +137750,12 @@
     {
       "driver": "Glynn Geddie",
       "team": "United Autosports",
-      "races": 30,
+      "races": 24,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 12
+      "dnfs": 6
     },
     {
       "driver": "Martin Depper",
@@ -137820,12 +137820,12 @@
     {
       "driver": "Luke Hines",
       "team": "United Autosports",
-      "races": 30,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 27
+      "dnfs": 3
     },
     {
       "driver": "Chris Stockton",
@@ -137850,12 +137850,12 @@
     {
       "driver": "Daniel Welch",
       "team": "STP Racing with Sopp & Sopp",
-      "races": 24,
+      "races": 25,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 8
+      "dnfs": 9
     }
   ],
   "progression": [

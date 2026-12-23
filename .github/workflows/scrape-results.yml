@@ -94,6 +94,19 @@ jobs:
           steps.raceday.outputs.in_session_window == 'true'
         run: git pull --rebase --autostash origin main
 
+      # Every driver stats file comes from this one build (see
+      # tools/scraper/build_driver_stats.py). It runs after the pull so it
+      # reads the freshest inputs, drivers.json included. continue-on-error:
+      # a stats failure must never hold back the race results themselves, so
+      # they commit first and the job fails afterwards (step below).
+      - name: Rebuild driver stats
+        id: stats
+        continue-on-error: true
+        if: |
+          github.event_name == 'workflow_dispatch' ||
+          steps.raceday.outputs.in_session_window == 'true'
+        run: python tools/scraper/build_driver_stats.py
+
       - name: Commit updated data
         id: commit
         if: |
@@ -102,19 +115,16 @@ jobs:
         uses: ./.github/actions/commit-and-push
         with:
           commit_message: "chore: update ${{ github.event.inputs.year || '2026' }} results [skip ci]"
-          # records.json is deliberately excluded here even though scrape_tsl.py
-          # calls compute_records.py on every tick: that recompute undercounts
-          # wins/championships for any driver whose career spans pre-2004 (no
-          # season JSON exists to see those), relying on scrape_btcc_stats.py's
-          # separate daily run to patch the correct official totals back in
-          # afterward. Committing the raw per-tick output would ship wrong
-          # legendary-driver stats (confirmed: a test run dropped Jason Plato's
-          # wins from 97 to 83) until the next daily override run corrected it.
+          # The driver stats files are build_driver_stats.py's outputs: every
+          # stats screen and the website read them. records.json's
+          # wins and titles stay btcc.net's (data/stats_overrides.json), so
+          # a rebuild can no longer drop Jason Plato's 97 to the 83 the
+          # 2004+ seasons hold.
           # data/analysis: per-session lap/tyre/top-speed/stats files written by
           # write_session_analysis - without it a race weekend's Lap Times,
           # Tyres, Top 5 Average and Session Stats tabs would point at files
           # that were never pushed.
-          file_pattern: "data/results*.json data/standings.json data/calendar.json data/analysis"
+          file_pattern: "data/results*.json data/standings.json data/calendar.json data/analysis data/driver_stats.json data/records.json data/driver_careers.json data/drivers.json"
 
       - name: Notify app clients to refresh results cache
         if: steps.commit.outputs.changes_detected == 'true'
@@ -128,13 +138,19 @@ jobs:
             -d "{\"year\":\"${YEAR}\"}" \
             "https://us-central1-btcchub-af77a.cloudfunctions.net/notifyResultsUpdate" || echo "Notify failed (non-fatal)"
 
-      # scrape_tsl.py already writes results/standings before compute_records or
-      # team-stats can fail, so the commit step above still runs and saves the
-      # good data even when the scrape step below reports failure. This step
-      # makes sure that failure is still reported and the job/run itself
-      # shows red, instead of the whole thing silently looking green.
+      # scrape_tsl.py writes results/standings before any later part of it
+      # can fail, so the commit step above still runs and saves the good data
+      # even when the scrape step reports failure. This step makes sure that
+      # failure is still reported and the job/run itself shows red, instead
+      # of the whole thing silently looking green.
       - name: Fail job if scrape step failed
         if: steps.scrape.outcome == 'failure'
+        run: exit 1
+
+      # The same for the driver stats build: the results above are already
+      # committed, but a failed build must still show red.
+      - name: Fail job if the driver stats build failed
+        if: steps.stats.outcome == 'failure'
         run: exit 1
 
       # Added 2026-09-05: the commit step above can fail on a genuine, ordinary

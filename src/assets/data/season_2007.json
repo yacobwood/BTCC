@@ -82590,12 +82590,12 @@
     {
       "driver": "Matt Neal",
       "team": "Team Halfords",
-      "races": 28,
+      "races": 27,
       "wins": 1,
       "podiums": 10,
       "poles": 0,
       "fastestLaps": 4,
-      "dnfs": 4
+      "dnfs": 3
     },
     {
       "driver": "Colin Turkington",
@@ -82605,17 +82605,17 @@
       "podiums": 8,
       "poles": 4,
       "fastestLaps": 3,
-      "dnfs": 5
+      "dnfs": 6
     },
     {
       "driver": "Darren Turner",
       "team": "SEAT Sport UK",
-      "races": 29,
+      "races": 30,
       "wins": 3,
       "podiums": 7,
       "poles": 2,
       "fastestLaps": 4,
-      "dnfs": 5
+      "dnfs": 6
     },
     {
       "driver": "Mat Jackson",
@@ -82710,12 +82710,12 @@
     {
       "driver": "Jason Hughes",
       "team": "Kartworld Racing",
-      "races": 29,
+      "races": 28,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 10
+      "dnfs": 9
     },
     {
       "driver": "Tom Coronel",
@@ -82730,32 +82730,32 @@
     {
       "driver": "Eoin Murray",
       "team": "Quest Racing",
-      "races": 18,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "fastestLaps": 0,
-      "dnfs": 12
-    },
-    {
-      "driver": "John George",
-      "team": "TH Motorsport",
-      "races": 29,
-      "wins": 0,
-      "podiums": 0,
-      "poles": 0,
-      "fastestLaps": 0,
-      "dnfs": 9
-    },
-    {
-      "driver": "David Pinkney",
-      "team": "A-Tech",
-      "races": 24,
+      "races": 17,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
       "dnfs": 11
+    },
+    {
+      "driver": "John George",
+      "team": "TH Motorsport",
+      "races": 28,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 8
+    },
+    {
+      "driver": "David Pinkney",
+      "team": "A-Tech",
+      "races": 23,
+      "wins": 0,
+      "podiums": 0,
+      "poles": 0,
+      "fastestLaps": 0,
+      "dnfs": 10
     },
     {
       "driver": "Martyn Bell",
@@ -82770,12 +82770,12 @@
     {
       "driver": "Tom Ferrier",
       "team": "Motorbase Performance",
-      "races": 7,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 3
+      "dnfs": 2
     },
     {
       "driver": "Chris Stockton",
@@ -82830,22 +82830,22 @@
     {
       "driver": "Fiona Leggate",
       "team": "Boston Bowl/Kartworld",
-      "races": 25,
+      "races": 24,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 11
+      "dnfs": 10
     },
     {
       "driver": "Rick Kerry",
       "team": "Team AFM Racing",
-      "races": 17,
+      "races": 16,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 5
+      "dnfs": 4
     },
     {
       "driver": "Nick Leason",

@@ -84112,7 +84112,7 @@
       "podiums": 14,
       "poles": 0,
       "fastestLaps": 5,
-      "dnfs": 2
+      "dnfs": 3
     },
     {
       "driver": "Gordon Shedden",
@@ -84122,7 +84122,7 @@
       "podiums": 10,
       "poles": 2,
       "fastestLaps": 9,
-      "dnfs": 6
+      "dnfs": 7
     },
     {
       "driver": "Fabrizio Giovanardi",
@@ -84172,7 +84172,7 @@
       "podiums": 1,
       "poles": 0,
       "fastestLaps": 2,
-      "dnfs": 7
+      "dnfs": 8
     },
     {
       "driver": "Mike Jordan",
@@ -84217,12 +84217,12 @@
     {
       "driver": "Darren Turner",
       "team": "SEAT Sport UK",
-      "races": 15,
+      "races": 14,
       "wins": 0,
       "podiums": 1,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 6
+      "dnfs": 5
     },
     {
       "driver": "Jason Hughes",
@@ -84307,7 +84307,7 @@
     {
       "driver": "Nick Leason",
       "team": "Team NJL Racing",
-      "races": 2,
+      "races": 3,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
@@ -84317,7 +84317,7 @@
     {
       "driver": "Darren Dowling",
       "team": "BTC Racing",
-      "races": 5,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
@@ -84327,7 +84327,7 @@
     {
       "driver": "Chris Stockton",
       "team": "BTC Racing",
-      "races": 5,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
@@ -84337,7 +84337,7 @@
     {
       "driver": "Richard Marsh",
       "team": "Team Farécla",
-      "races": 6,
+      "races": 7,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
@@ -84347,12 +84347,12 @@
     {
       "driver": "Mark Jones",
       "team": "Team Forward Racing",
-      "races": 5,
+      "races": 6,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "driver": "Erkut Kizilirmak",
@@ -84367,7 +84367,7 @@
     {
       "driver": "Mark Smith",
       "team": "InFront Motorsport",
-      "races": 22,
+      "races": 23,
       "wins": 0,
       "podiums": 0,
       "poles": 0,

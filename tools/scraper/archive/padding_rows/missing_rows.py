@@ -33,7 +33,7 @@ driver's rows now agree with the book on every race, else the stored values.
 A driver new to the season gets an entry. The website copy takes the same
 rows (copying the bundled row where it has one, unless that row's place
 differs from the book or it carries points). Run car_numbers.py afterwards
-to name the lap chart cars, then build_driver_careers.py.
+to name the lap chart cars, then build_driver_stats.py.
 
 Usage: BTCC_BOOKS=".../Post Race Docs/Full timings" python3 -I missing_rows.py [YEAR ...] [--write]
 """

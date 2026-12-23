@@ -168,7 +168,7 @@ export default function DriverDetailScreen({route, navigation}) {
   const totalPoints = history.reduce((s, h) => s + h.points, 0) + (live?.points || 0);
   const totalDNFs = history.reduce((s, h) => s + (h.dnfs || 0), 0) + (live?.dnfs || 0);
   const seasonTitles = history.filter(h => h.isChampion).length;
-  // A former driver's history covers the whole career: build_driver_careers.py
+  // A former driver's history covers the whole career: build_driver_stats.py
   // merges in the seasons before the 2004 archive. Every such career adds
   // up to btcc.net's wins and titles (Plato 97 and 2). allTime
   // is only there if btcc.net's count ever runs higher than the seasons. It

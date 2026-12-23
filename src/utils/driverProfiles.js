@@ -3,7 +3,7 @@ import {parseGrid, parseDriverHistory} from '../api/parsers';
 import {fetchDrivers, fetchDriverCareers} from '../api/client';
 
 const BUNDLED_DRIVERS = require('../../data/drivers.json');
-// Built by tools/scraper/build_driver_careers.py from the bundled season
+// Built by tools/scraper/build_driver_stats.py from the bundled season
 // archives: every driver in a season's official standings, one row per
 // season. data/drivers.json only carries the current grid, so this is what
 // gives a former driver (Jason Plato, Jake Hill, ...) a profile at all.
@@ -35,7 +35,7 @@ export function driverKey(name) {
 
 // URL slug for share links and the website's /drivers/<slug> pages:
 // accents folded, punctuation dropped, spaces to hyphens ("Paul O'Neill" ->
-// "paul-oneill"). build_driver_careers.py and the website's slugify() build
+// "paul-oneill"). build_driver_stats.py and the website's slugify() build
 // the same slug. Lookups never compare slugs directly (see findProfileBySlug),
 // so links shared before this was URL-clean still resolve.
 export function driverSlug(name) {

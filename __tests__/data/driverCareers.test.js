@@ -1,9 +1,10 @@
-// data/driver_careers.json (tools/scraper/build_driver_careers.py) against the
-// files it is built from. If a season file or data/drivers.json is corrected
-// and the careers file isn't rebuilt, these fail: rerun
-//   python tools/scraper/build_driver_careers.py
-// The Python tests (test_build_driver_careers.py) cover the computed fields
-// row by row; these run in the Gradle build's jest step.
+// data/driver_careers.json against the files it is built from. It is one of
+// the outputs of tools/scraper/build_driver_stats.py: if a season file or
+// data/drivers.json is corrected and the outputs aren't rebuilt, these fail:
+// rerun
+//   python tools/scraper/build_driver_stats.py
+// The Python tests (test_build_driver_stats.py) cover each counting rule;
+// these run in the Gradle build's jest step.
 import {driverSlug} from '../../src/utils/driverProfiles';
 
 jest.mock('../../src/api/client', () => ({fetchDrivers: jest.fn(), fetchDriverCareers: jest.fn()}));
@@ -20,6 +21,11 @@ const getSeasonData = y => (fs.existsSync(seasonPath(y)) ? JSON.parse(fs.readFil
 const [FIRST, LAST] = CAREERS.years;
 const YEARS = [];
 for (let y = FIRST; y <= LAST; y++) YEARS.push(y);
+// Seasons held in the bundle; any later year is a live season
+// (data/results{year}.json and data/standings.json).
+const BUNDLED = YEARS.filter(y => getSeasonData(y));
+// Car and team names kept by hand, which the generator puts on a season row.
+const DETAILS = require('../../data/stats_overrides.json').seasonDetails.drivers;
 
 // Every spelling a career was recorded under -> that career.
 const BY_NAME = new Map();
@@ -28,9 +34,12 @@ for (const c of CAREERS.drivers) {
 }
 
 describe('driver_careers.json shape', () => {
-  it('covers every bundled season', () => {
+  it('covers every bundled season and the live seasons after them', () => {
     expect(FIRST).toBe(2004);
-    for (const y of YEARS) expect(getSeasonData(y)).toBeTruthy();
+    expect(BUNDLED).toEqual(YEARS.slice(0, BUNDLED.length));
+    for (const y of YEARS.slice(BUNDLED.length)) {
+      expect(fs.existsSync(path.join(__dirname, `../../data/results${y}.json`))).toBe(true);
+    }
     expect(getSeasonData(LAST + 1)).toBeNull();
   });
 
@@ -51,35 +60,42 @@ describe('driver_careers.json shape', () => {
       const years = c.history.map(h => h.year);
       expect(years).toEqual([...years].sort((a, b) => a - b));
       expect(new Set(years).size).toBe(years.length);
-      for (const h of c.history) expect(h.team.trim()).not.toBe('');
+      // A season before the archive can come from a standings line alone,
+      // which prints no team (Danny Buxton 2003).
+      for (const h of c.history.filter(e => e.year >= FIRST)) expect(h.team.trim()).not.toBe('');
     }
   });
 });
 
 describe('driver_careers.json vs the season standings', () => {
-  YEARS.forEach(year => {
+  BUNDLED.forEach(year => {
     it(`${year}: matches the official standings row for every driver`, () => {
       const season = getSeasonData(year);
+      const held = new Set();
       for (const row of season.drivers) {
         const career = BY_NAME.get(row.name.trim());
         expect({year, name: row.name, found: !!career}).toEqual({year, name: row.name, found: true});
         const h = career.history.find(e => e.year === year);
+        const team = DETAILS[career.name]?.[year]?.team || row.team.trim();
         expect({name: row.name, pos: h.pos, points: h.points, wins: h.wins, team: h.team})
-          .toEqual({name: row.name, pos: row.position, points: row.points, wins: row.wins || 0, team: row.team.trim()});
+          .toEqual({name: row.name, pos: row.position, points: row.points, wins: row.wins || 0, team});
         expect(!!h.champion).toBe(row.position === 1);
+        held.add(career.name);
       }
-      const rows = CAREERS.drivers.filter(c => c.history.some(e => e.year === year)).length;
-      expect(rows).toBe(season.drivers.length);
+      // Anyone else that season raced without a table row (a guest or an
+      // unclassified starter): no place and no points.
+      for (const c of CAREERS.drivers.filter(d => !held.has(d.name))) {
+        const h = c.history.find(e => e.year === year);
+        if (h) expect({name: c.name, pos: h.pos, points: h.points}).toEqual({name: c.name, pos: 0, points: 0});
+      }
     });
   });
 });
 
 describe('driver_careers.json vs data/drivers.json history', () => {
-  // Both come from tools/scraper/career_stats.py, so wins, podiums, fastest
-  // laps and DNFs must agree. Both take place and points from the official
-  // standings table for every archived year. drivers.json poles were
-  // corrected by hand, so poles are not compared.
-  it('agrees on wins, podiums, fastest laps, DNFs, pos and points for current drivers', () => {
+  // Both are written by tools/scraper/build_driver_stats.py from the same
+  // season rows, so every figure must agree.
+  it('agrees on every figure for current drivers', () => {
     const mismatches = [];
     for (const d of DRIVERS) {
       for (const h of d.history || []) {
@@ -87,7 +103,7 @@ describe('driver_careers.json vs data/drivers.json history', () => {
         const career = BY_NAME.get(d.name);
         const c = career?.history.find(e => e.year === h.year);
         if (!c) { mismatches.push(`${d.name} ${h.year}: missing`); continue; }
-        const fields = ['wins', 'podiums', 'fastestLaps', 'dnfs', 'pos', 'points'];
+        const fields = ['wins', 'podiums', 'poles', 'fastestLaps', 'dnfs', 'pos', 'points'];
         for (const k of fields) {
           if ((h[k] || 0) !== c[k]) mismatches.push(`${d.name} ${h.year} ${k}: drivers.json ${h[k]} vs careers ${c[k]}`);
         }
@@ -98,7 +114,7 @@ describe('driver_careers.json vs data/drivers.json history', () => {
 });
 
 describe('driver_careers.json seasons before the archive', () => {
-  // tools/scraper/pre_archive_seasons.json, merged in first by the builder.
+  // tools/scraper/pre_archive_seasons.json, merged in first by the generator.
   it('labels a class season instead of giving it an overall place', () => {
     for (const c of CAREERS.drivers) {
       for (const h of c.history.filter(e => e.year < FIRST)) {

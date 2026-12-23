@@ -116259,7 +116259,7 @@
       "podiums": 13,
       "poles": 2,
       "fastestLaps": 4,
-      "dnfs": 2
+      "dnfs": 3
     },
     {
       "driver": "Dan Cammish",
@@ -116329,7 +116329,7 @@
       "podiums": 4,
       "poles": 1,
       "fastestLaps": 4,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "driver": "Tom Chilton",
@@ -116389,7 +116389,7 @@
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 1
+      "dnfs": 2
     },
     {
       "driver": "Stephen Jelley",
@@ -116574,12 +116574,12 @@
     {
       "driver": "Jac Constable",
       "team": "Power Maxed Car Care Racing",
-      "races": 1,
+      "races": 0,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 1
+      "dnfs": 0
     },
     {
       "driver": "Jessica Hawkins",

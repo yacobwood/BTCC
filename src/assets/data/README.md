@@ -38,3 +38,10 @@ been deleted. As of this date there is no known live script that performs
 the results→season promotion - whoever closes out the 2026 archive will
 need to write one or do it by hand. Flagging this plainly rather than
 leaving the wrong pointer in place.
+
+Update (2026-12-23): `compute_records.py` is gone. Its replacement,
+`tools/scraper/build_driver_stats.py`, edits only the `driverStats` block
+of existing `season_*.json` files and still never creates one. Once a
+`season_2026.json` exists the generator reads it in place of
+`results2026.json`, since it treats only years after the last season file
+as live.

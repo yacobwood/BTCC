@@ -2799,32 +2799,15 @@ def main():
     print("\n[track records]")
     update_calendar_records(output_rounds, YEAR)
 
-    sub_step_failed = False
-
-    print("\n[all-time records]")
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "compute_records", Path(__file__).parent / "compute_records.py"
-        )
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.main()
-    except Exception as e:
-        print(f"  ERROR: compute_records failed: {e}", file=sys.stderr)
-        sub_step_failed = True
+    # Driver stats (records.json, driver_stats.json and the rest) are not
+    # rebuilt here: scrape-results.yml runs build_driver_stats.py after it
+    # pulls, so the build reads the freshest inputs from every workflow.
 
     # Team stats (totalRaces/totalWins in drivers.json) used to be scraped here
     # too, but that meant launching a headless browser on every 2-minute
     # results-scrape tick during a live race weekend (see scrape_team_stats.py
     # docstring for why it now needs one). Split into its own periodic
     # scrape-team-stats.yml workflow instead.
-
-    # results.json/standings.json are already written above - fail only now,
-    # after the good data is safely on disk, so CI still commits it while
-    # still reporting the run as failed (and emailing) for the broken sub-step.
-    if sub_step_failed:
-        sys.exit(1)
 
 
 if __name__ == "__main__":

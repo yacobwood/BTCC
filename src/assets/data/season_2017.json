@@ -142407,17 +142407,17 @@
       "podiums": 8,
       "poles": 0,
       "fastestLaps": 3,
-      "dnfs": 1
+      "dnfs": 2
     },
     {
       "driver": "Rob Collard",
       "team": "Team BMW",
-      "races": 24,
+      "races": 25,
       "wins": 1,
       "podiums": 7,
       "poles": 0,
       "fastestLaps": 1,
-      "dnfs": 1
+      "dnfs": 2
     },
     {
       "driver": "Jack Goff",
@@ -142567,7 +142567,7 @@
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 6
+      "dnfs": 7
     },
     {
       "driver": "Chris Smiley",
@@ -142712,12 +142712,12 @@
     {
       "driver": "Will Burns",
       "team": "Autoaid/RCIB Insurance Racing",
-      "races": 24,
+      "races": 25,
       "wins": 0,
       "podiums": 0,
       "poles": 0,
       "fastestLaps": 0,
-      "dnfs": 5
+      "dnfs": 6
     },
     {
       "driver": "Stewart Lines",

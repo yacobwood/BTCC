@@ -2,71 +2,40 @@
 """
 BTCC Official Statistics Scraper
 
-Fetches all-time wins and championship counts from btcc.net and updates
-data/records.json.  Runs daily via GitHub Actions so the Wins and Titles
-tabs on the RecordsScreen always reflect the official numbers.
+Fetches all-time wins and championship counts from btcc.net into the
+"official" snapshot of data/stats_overrides.json, then runs
+build_driver_stats.py so every stats file (records.json among them) picks
+them up. Runs weekly via GitHub Actions: the Wins and Titles tabs on the
+Records screen show these official numbers.
 
 Sources:
   https://btcc.net/history/statistics/drivers/  (wins per driver)
   https://btcc.net/history/champions/btcc-titles/  (championship counts)
+
+btcc.net spellings are stored in the generator's spelling (the aliases in
+stats_overrides.json). Win counts btcc.net has not caught up with stay as
+btcc.net shows them: the overrides' staleWins entries correct them at build
+time, only while btcc.net still shows the stale value.
 
 Usage:
     python scrape_btcc_stats.py [--dry-run]
 """
 
 import argparse
+import datetime
 import json
-import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
 from scrapfly_fallback import fetch_via_scrapfly
 
+import build_driver_stats
+
 WINS_URL   = "https://btcc.net/history/statistics/drivers/"
 TITLES_URL = "https://btcc.net/history/champions/btcc-titles/"
 DATA_DIR   = Path(__file__).resolve().parent.parent.parent / "data"
-RECORDS    = DATA_DIR / "records.json"
-
-# Names on btcc.net that differ from the canonical form in records.json.
-# Covers short-form names, btcc.net typos, and double-encoded characters.
-NAME_ALIASES = {
-    "Dan Rowbottom":        "Daniel Rowbottom",
-    "Dan Lloyd":            "Daniel Lloyd",
-    "Aron Taylor-Smith":    "Árón Taylor-Smith",
-    "John Whitmore":        "Sir John Whitmore",
-    "Fabrizio Giovianardi": "Fabrizio Giovanardi",   # typo on btcc.net titles page
-    "Laurent AÃ¯ello":     "Laurent Aiello",          # double-encoded ï on titles page
-}
-
-
-# Official win counts btcc.net hasn't caught up with yet, as
-# {driver: (stale_value_btcc_net_shows, corrected_value)}. Only applied while
-# btcc.net still shows exactly the stale value, so once the site is fixed the
-# entry stops mattering on its own (and can be deleted).
-#
-# 2026 Brands Hatch GP Race 3 (Round 30) was amended after the race: Ricky
-# Collard 5s penalty (breach of safety car restart procedure), P1 -> P8, Dan
-# Cammish inherits the win (TSL "ROUND 30 - CLASSIFICATION - AMENDED"). On
-# 2026-10-11 btcc.net's statistics page still credited Collard (0 -> 1) and
-# not Cammish (18).
-STALE_OFFICIAL_WINS = {
-    "Ricky Collard": (1, 0),
-    "Dan Cammish":   (18, 19),
-}
-
-
-def correct_stale_wins(wins: dict[str, int]) -> tuple[dict[str, int], list[str]]:
-    """Apply STALE_OFFICIAL_WINS to wins parsed from btcc.net (keyed by the
-    canonical name). Returns (wins, notes)."""
-    wins = dict(wins)
-    notes = []
-    for name, (stale, fixed) in STALE_OFFICIAL_WINS.items():
-        key = next((k for k in wins if canonical_name(k) == name), None)
-        if key is not None and wins[key] == stale:
-            wins[key] = fixed
-            notes.append(f"corrected stale btcc.net wins  {name}: {stale} -> {fixed}")
-    return wins, notes
+OVERRIDES  = DATA_DIR / "stats_overrides.json"
 
 # ── HTML helpers ─────────────────────────────────────────────────────────────
 
@@ -153,73 +122,46 @@ def parse_titles(html: str) -> dict[str, int]:
     return titles
 
 
-# ── Records update logic ──────────────────────────────────────────────────────
+# ── Snapshot update logic ─────────────────────────────────────────────────────
 
-def _blank_historical(name: str) -> dict:
-    return {
-        "driver": name, "starts": 0, "wins": 0, "podiums": 0, "poles": 0,
-        "fastestLaps": 0, "dnfs": 0, "points": 0, "seasons": 0, "championships": 0,
-        "bestSeasonWins": 0, "bestSeasonPodiums": 0, "bestSeasonPoles": 0,
-        "winStreak": 0, "podiumStreak": 0, "poleStreak": 0,
-        "consecutive": 0, "consecutivePoints": 0, "racesLed": 0, "hatTricks": 0,
-        "winPct": 0.0, "podiumPct": 0.0, "pointsPerStart": 0.0, "dnfPct": 0.0,
-        "historical": True,
-    }
+def canonical_names(aliases: list[dict]):
+    """A function giving the generator's spelling of a btcc.net name."""
+    canon = {}
+    for a in aliases:
+        for v in [a["name"], *a["variants"]]:
+            canon[build_driver_stats.name_key(v)] = a["name"]
+    return lambda name: canon.get(build_driver_stats.name_key(name), name.strip())
 
 
-def canonical_name(name: str) -> str:
-    return NAME_ALIASES.get(name, name)
-
-
-def apply_updates(
-    drivers: list[dict],
-    wins: dict[str, int],
-    titles: dict[str, int],
-) -> tuple[list[dict], list[str]]:
-    """
-    Apply official wins and title counts to the driver list.
-    Adds new historical=True entries for drivers not yet in the list.
-    Returns (updated_drivers, change_log).
-    """
-    lookup = {d["driver"]: d for d in drivers}
+def merge_counts(current: dict[str, int], fetched: dict[str, int], canonical, label: str):
+    """Fold one fetched btcc.net table into the snapshot. A driver missing
+    from the page keeps the figure held, so a page that renders part of its
+    table can never drop anyone. Sorted by count, then name.
+    Returns (counts, change_log)."""
+    merged = dict(current)
     changes = []
+    for name, n in fetched.items():
+        ours = canonical(name)
+        if ours not in merged:
+            changes.append(f"added ({label})  {ours}: {n}")
+        elif merged[ours] != n:
+            changes.append(f"{label}  {ours}: {merged[ours]} -> {n}")
+        merged[ours] = n
+    return dict(sorted(merged.items(), key=lambda kv: (-kv[1], kv[0]))), changes
 
-    all_official = {canonical_name(n): v for n, v in wins.items()}
-    all_official_titles = {canonical_name(n): v for n, v in titles.items()}
 
-    # Update or insert wins
-    for official_name, w in wins.items():
-        our_name = canonical_name(official_name)
-        if our_name in lookup:
-            d = lookup[our_name]
-            if d["wins"] != w:
-                changes.append(f"wins  {our_name}: {d['wins']} -> {w}")
-                d["wins"] = w
-                if d["starts"] > 0 and not d.get("historical"):
-                    d["winPct"] = w / d["starts"]
-        else:
-            d = _blank_historical(our_name)
-            d["wins"] = w
-            lookup[our_name] = d
-            drivers.append(d)
-            changes.append(f"added (wins)  {our_name}: {w}")
-
-    # Update or insert titles
-    for official_name, t in titles.items():
-        our_name = canonical_name(official_name)
-        if our_name in lookup:
-            d = lookup[our_name]
-            if d["championships"] != t:
-                changes.append(f"champ {our_name}: {d['championships']} -> {t}")
-                d["championships"] = t
-        else:
-            d = _blank_historical(our_name)
-            d["championships"] = t
-            lookup[our_name] = d
-            drivers.append(d)
-            changes.append(f"added (titles) {our_name}: {t}")
-
-    return drivers, changes
+def update_snapshot(overrides: dict, wins: dict[str, int], titles: dict[str, int], today: str):
+    """Apply fetched wins and titles to overrides["official"]. retrieved
+    moves to today only when a figure changed, so a quiet week writes
+    nothing. Returns (overrides, change_log)."""
+    official = overrides["official"]
+    canonical = canonical_names(overrides.get("aliases", []))
+    official["wins"], win_changes = merge_counts(official["wins"], wins, canonical, "wins")
+    official["titles"], title_changes = merge_counts(official["titles"], titles, canonical, "titles")
+    changes = win_changes + title_changes
+    if changes:
+        official["retrieved"] = today
+    return overrides, changes
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
@@ -261,31 +203,24 @@ def main():
         print("ERROR: fetched a page but parsed no rows - structure may have changed", file=sys.stderr)
         sys.exit(1)
 
-    data    = json.loads(RECORDS.read_text())
-    drivers = data["drivers"]
-    print(f"  Loaded {len(drivers)} drivers from records.json")
+    overrides = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    today = datetime.date.today().isoformat()
+    overrides, changes = update_snapshot(overrides, wins, titles, today)
 
-    wins, notes = correct_stale_wins(wins)
-    for n in notes:
-        print(" ", n)
-
-    drivers, changes = apply_updates(drivers, wins, titles)
-
-    if not changes:
-        print("No changes detected.")
-        return
-
-    print(f"\n{len(changes)} change(s):")
+    print(f"\n{len(changes)} change(s):" if changes else "No changes to the official figures.")
     for c in changes:
         print(" ", c)
 
     if args.dry_run:
-        print("\n[dry-run] records.json not written.")
+        print("\n[dry-run] nothing written.")
         return
 
-    data["drivers"] = drivers
-    RECORDS.write_text(json.dumps(data, indent=2, ensure_ascii=False))
-    print(f"\nWrote {RECORDS}  ({len(drivers)} drivers)")
+    if changes:
+        OVERRIDES.write_text(json.dumps(overrides, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Wrote {OVERRIDES}")
+    # Always rebuild: it also picks up any other input that changed since
+    # the last build (a new driver on the grid, say).
+    sys.exit(build_driver_stats.main([]))
 
 
 if __name__ == "__main__":

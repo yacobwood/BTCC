@@ -1,5 +1,5 @@
 {
-  "about": "Hand-curated inputs for tools/scraper/build_driver_stats.py, the one generator of the driver stats files. Every entry cites its source. Edit this file, never the generated files. official is the btcc.net snapshot (scrape_btcc_stats.py keeps it current): Totals on the Records screen use it.",
+  "about": "Hand-curated inputs for tools/scraper/build_driver_stats.py, the one generator of the driver stats files. Every entry cites its source. Edit this file, never the generated files. official is the btcc.net snapshot (scrape_btcc_stats.py keeps it current): Totals on the Records screen use it. seasonDetails holds the car and team names typed by hand, which the profiles show.",
   "aliases": [
     {
       "name": "Árón Taylor-Smith",
@@ -380,5 +380,617 @@
       "source": "Post Race Docs/Chapionship points/2003.pdf (1 point at round 16; 38 in the independents' table)",
       "note": "Race-level figures come from the 2003 books in phase 5a"
     }
-  ]
+  ],
+  "seasonDetails": {
+    "source": "Moved 2026-12-23 from data/drivers.json history, where they were typed by hand: the car a driver raced each season, the teams list of a season split between teams, and the team where the profile names it differently from the official table. The generator adds these to the season rows it builds.",
+    "corrections": [
+      {
+        "driver": "Gordon Shedden",
+        "year": 2009,
+        "field": "car",
+        "from": "Mercedes-Benz A-Class / Infiniti Q50",
+        "to": "Honda Civic / SEAT León",
+        "source": "The same row's teams list: Team Dynamics (Honda Civic), then Cartridge World Carbon Zero Racing and Club SEAT (SEAT León). The old value was Aiden Moffat's 2019 cars."
+      }
+    ],
+    "drivers": {
+      "Adam Morgan": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2024": {
+          "car": "BMW 330e M Sport"
+        },
+        "2023": {
+          "car": "BMW 330e M Sport"
+        },
+        "2022": {
+          "car": "BMW 330e M Sport"
+        },
+        "2021": {
+          "car": "BMW 330i M Sport"
+        },
+        "2020": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2019": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2018": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2017": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2016": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2015": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2014": {
+          "car": "Mercedes-Benz A-Class"
+        }
+      },
+      "Aiden Moffat": {
+        "2025": {
+          "car": "BMW 330e M Sport"
+        },
+        "2024": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2023": {
+          "car": "Honda Civic Type R"
+        },
+        "2022": {
+          "car": "Infiniti Q50"
+        },
+        "2021": {
+          "car": "Infiniti Q50"
+        },
+        "2020": {
+          "car": "Infiniti Q50"
+        },
+        "2019": {
+          "car": "Mercedes-Benz A-Class / Infiniti Q50",
+          "teams": [
+            {
+              "name": "Laser Tools Racing",
+              "car": "Mercedes-Benz A-Class",
+              "races": 15
+            },
+            {
+              "name": "Laser Tools Racing",
+              "car": "Infiniti Q50",
+              "races": 15
+            }
+          ]
+        },
+        "2018": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2017": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2016": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2015": {
+          "car": "Mercedes-Benz A-Class"
+        },
+        "2014": {
+          "car": "Chevrolet Cruze 4dr"
+        },
+        "2013": {
+          "car": "Chevrolet Cruze LT / Volkswagen CC",
+          "teams": [
+            {
+              "name": "Finesse Motorsport",
+              "car": "Chevrolet Cruze LT",
+              "races": 24
+            },
+            {
+              "name": "PPCGB/Kraftwerk Racing",
+              "car": "Volkswagen CC",
+              "races": 6
+            }
+          ]
+        }
+      },
+      "Árón Taylor-Smith": {
+        "2025": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2024": {
+          "car": "Vauxhall Astra"
+        },
+        "2023": {
+          "car": "Vauxhall Astra"
+        },
+        "2022": {
+          "car": "Cupra León"
+        },
+        "2021": {
+          "car": "Cupra León"
+        },
+        "2017": {
+          "car": "MG6 GT"
+        },
+        "2016": {
+          "car": "Volkswagen CC"
+        },
+        "2015": {
+          "car": "Volkswagen CC"
+        },
+        "2014": {
+          "car": "Volkswagen CC"
+        }
+      },
+      "Ashley Sutton": {
+        "2025": {
+          "car": "Ford Focus ST"
+        },
+        "2024": {
+          "car": "Ford Focus ST"
+        },
+        "2023": {
+          "car": "Ford Focus ST"
+        },
+        "2022": {
+          "car": "Ford Focus ST"
+        },
+        "2021": {
+          "car": "Infiniti Q50"
+        },
+        "2020": {
+          "car": "Infiniti Q50"
+        },
+        "2019": {
+          "car": "Subaru Levorg GT"
+        },
+        "2018": {
+          "car": "Subaru Levorg GT"
+        },
+        "2017": {
+          "car": "Subaru Levorg GT"
+        },
+        "2016": {
+          "car": "MG6 GT"
+        }
+      },
+      "Charles Rainford": {
+        "2025": {
+          "car": "BMW 330e M Sport"
+        }
+      },
+      "Chris Smiley": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2024": {
+          "car": "Cupra León"
+        },
+        "2021": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2020": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2019": {
+          "car": "Honda Civic Type R"
+        },
+        "2018": {
+          "car": "Honda Civic Type R"
+        },
+        "2017": {
+          "car": "Chevrolet Cruze"
+        },
+        "2016": {
+          "car": "Toyota Avensis"
+        }
+      },
+      "Dan Cammish": {
+        "2025": {
+          "car": "Ford Focus ST"
+        },
+        "2024": {
+          "car": "Ford Focus ST"
+        },
+        "2023": {
+          "car": "Ford Focus ST"
+        },
+        "2022": {
+          "car": "Ford Focus ST"
+        },
+        "2021": {
+          "car": "Honda Civic Type R"
+        },
+        "2020": {
+          "car": "Honda Civic Type R"
+        },
+        "2019": {
+          "car": "Honda Civic Type R"
+        },
+        "2018": {
+          "car": "Honda Civic Type R"
+        }
+      },
+      "Daniel Lloyd": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2023": {
+          "car": "Cupra León"
+        },
+        "2022": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2021": {
+          "car": "Vauxhall Astra"
+        },
+        "2018": {
+          "car": "Honda Civic Type R"
+        },
+        "2017": {
+          "car": "MG6 GT"
+        },
+        "2016": {
+          "car": "Honda Civic Type R"
+        },
+        "2010": {
+          "car": "Vauxhall Vectra"
+        }
+      },
+      "Daniel Rowbottom": {
+        "2025": {
+          "car": "Ford Focus ST"
+        },
+        "2024": {
+          "car": "Ford Focus ST"
+        },
+        "2023": {
+          "car": "Ford Focus ST"
+        },
+        "2022": {
+          "car": "Honda Civic Type R"
+        },
+        "2021": {
+          "car": "Honda Civic Type R"
+        },
+        "2019": {
+          "car": "Mercedes-Benz A-Class"
+        }
+      },
+      "Daryl De Leon": {
+        "2025": {
+          "car": "BMW 330e M Sport",
+          "team": "West Surrey Racing"
+        }
+      },
+      "Dexter Patterson": {
+        "2025": {
+          "car": "Cupra León"
+        },
+        "2023": {
+          "car": "Cupra León"
+        },
+        "2022": {
+          "car": "Infiniti Q50"
+        }
+      },
+      "Gordon Shedden": {
+        "2025": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2022": {
+          "car": "Honda Civic Type R"
+        },
+        "2021": {
+          "car": "Honda Civic Type R"
+        },
+        "2017": {
+          "car": "Honda Civic Type R"
+        },
+        "2016": {
+          "car": "Honda Civic Type R"
+        },
+        "2015": {
+          "car": "Honda Civic Type R"
+        },
+        "2014": {
+          "car": "Honda Civic Tourer"
+        },
+        "2013": {
+          "car": "Honda Civic"
+        },
+        "2012": {
+          "car": "Honda Civic"
+        },
+        "2011": {
+          "car": "Honda Civic"
+        },
+        "2010": {
+          "car": "Honda Civic"
+        },
+        "2009": {
+          "car": "Honda Civic / SEAT León",
+          "team": "Club Seat",
+          "teams": [
+            {
+              "name": "Team Dynamics",
+              "car": "Honda Civic",
+              "races": 15
+            },
+            {
+              "name": "Cartridge World Carbon Zero Racing",
+              "car": "SEAT León",
+              "races": 9
+            },
+            {
+              "name": "Club SEAT",
+              "car": "SEAT León",
+              "races": 6
+            }
+          ]
+        },
+        "2008": {
+          "car": "Honda Civic"
+        },
+        "2007": {
+          "car": "Honda Civic"
+        },
+        "2006": {
+          "car": "Honda Integra Type-R"
+        },
+        "2001": {
+          "car": "Ford Focus"
+        }
+      },
+      "James Dorlin": {
+        "2025": {
+          "car": "Toyota Corolla GR Sport"
+        }
+      },
+      "Josh Cook": {
+        "2025": {
+          "car": "Honda Civic / Toyota Corolla",
+          "teams": [
+            {
+              "name": "One Motorsport",
+              "car": "Honda Civic Type R",
+              "races": 21
+            },
+            {
+              "name": "Toyota Gazoo Racing UK",
+              "car": "Toyota Corolla GR Sport",
+              "races": 9
+            }
+          ]
+        },
+        "2024": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2023": {
+          "car": "Honda Civic Type R"
+        },
+        "2022": {
+          "car": "Honda Civic Type R"
+        },
+        "2021": {
+          "car": "Honda Civic Type R"
+        },
+        "2020": {
+          "car": "Honda Civic Type R"
+        },
+        "2019": {
+          "car": "Honda Civic Type R"
+        },
+        "2018": {
+          "car": "Vauxhall Astra"
+        },
+        "2017": {
+          "car": "Ford Focus ST / MG 6 GT",
+          "team": "Team Parker Racing with Maximum Motorsport",
+          "teams": [
+            {
+              "name": "Team Parker Racing",
+              "car": "Ford Focus ST",
+              "races": 12
+            },
+            {
+              "name": "MG Racing RCIB Insurance",
+              "car": "MG 6 GT",
+              "races": 18
+            }
+          ]
+        },
+        "2016": {
+          "car": "MG6 GT"
+        },
+        "2015": {
+          "car": "Chevrolet Cruze"
+        }
+      },
+      "Max Buxton": {
+        "2025": {
+          "car": "Toyota Corolla GR Sport"
+        }
+      },
+      "Mikey Doble": {
+        "2025": {
+          "car": "Vauxhall Astra / Cupra León",
+          "teams": [
+            {
+              "name": "Motor Parts Direct with Power Maxed Racing",
+              "car": "Vauxhall Astra",
+              "races": 18
+            },
+            {
+              "name": "Motor Parts Direct with Power Maxed Racing",
+              "car": "Cupra León",
+              "races": 12
+            }
+          ]
+        },
+        "2024": {
+          "car": "Vauxhall Astra"
+        },
+        "2023": {
+          "car": "Vauxhall Astra"
+        }
+      },
+      "Nick Halstead": {
+        "2025": {
+          "car": "Vauxhall Astra / Cupra León",
+          "teams": [
+            {
+              "name": "Motor Parts Direct with Power Maxed Racing",
+              "car": "Vauxhall Astra",
+              "races": 11
+            },
+            {
+              "name": "Motor Parts Direct with Power Maxed Racing",
+              "car": "Cupra León",
+              "races": 12
+            }
+          ]
+        },
+        "2024": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2023": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2021": {
+          "car": "Hyundai i30 Fastback N"
+        }
+      },
+      "Nicolas Hamilton": {
+        "2025": {
+          "car": "CUPRA Leon"
+        },
+        "2023": {
+          "car": "CUPRA Leon"
+        },
+        "2022": {
+          "car": "CUPRA Leon"
+        },
+        "2021": {
+          "car": "CUPRA Leon"
+        },
+        "2020": {
+          "car": "Volkswagen CC"
+        },
+        "2019": {
+          "car": "Ford Focus ST"
+        }
+      },
+      "Ricky Collard": {
+        "2023": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2022": {
+          "car": "Toyota Corolla GR Sport"
+        },
+        "2018": {
+          "car": "BMW 125i M Sport"
+        }
+      },
+      "Ryan Bensley": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        }
+      },
+      "Sam Osborne": {
+        "2025": {
+          "car": "Ford Focus ST"
+        },
+        "2024": {
+          "car": "Ford Focus ST"
+        },
+        "2023": {
+          "car": "Ford Focus ST"
+        },
+        "2022": {
+          "car": "Ford Focus ST"
+        },
+        "2021": {
+          "car": "Ford Focus ST"
+        },
+        "2020": {
+          "car": "Honda Civic Type R"
+        },
+        "2019": {
+          "car": "MG6 GT"
+        }
+      },
+      "Tom Chilton": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2024": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2023": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2022": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2021": {
+          "car": "BMW 330i M Sport"
+        },
+        "2020": {
+          "car": "Honda Civic Type R"
+        },
+        "2019": {
+          "car": "Ford Focus RS"
+        },
+        "2018": {
+          "car": "Ford Focus RS"
+        },
+        "2017": {
+          "car": "Vauxhall Astra"
+        }
+      },
+      "Tom Ingram": {
+        "2025": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2024": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2023": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2022": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2021": {
+          "car": "Hyundai i30 Fastback N"
+        },
+        "2020": {
+          "car": "Toyota Corolla"
+        },
+        "2019": {
+          "car": "Toyota Corolla"
+        },
+        "2018": {
+          "car": "Toyota Avensis"
+        },
+        "2017": {
+          "car": "Toyota Avensis"
+        },
+        "2016": {
+          "car": "Toyota Avensis"
+        },
+        "2015": {
+          "car": "Toyota Avensis"
+        },
+        "2014": {
+          "car": "Toyota Avensis"
+        }
+      }
+    }
+  }
 }

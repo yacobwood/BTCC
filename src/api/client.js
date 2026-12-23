@@ -194,7 +194,7 @@ export async function fetchMerchStores() {
   }
 }
 
-// Former-driver careers (tools/scraper/build_driver_careers.py). Past seasons
+// Former-driver careers (tools/scraper/build_driver_stats.py). Past seasons
 // rarely change, so a day-old cache is fine; the bundled copy covers a cold
 // install with no network.
 export async function fetchDriverCareers() {

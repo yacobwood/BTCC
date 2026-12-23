@@ -11221,6 +11221,21 @@
               "fl": true,
               "p": false,
               "avgLapSpeed": ""
+            },
+            {
+              "pos": 0,
+              "no": 22,
+              "driver": "Charlie Butler-Henderson",
+              "team": "Team Sureterm",
+              "laps": 19,
+              "time": "",
+              "gap": "+5 Laps",
+              "bestLap": "0:50.169",
+              "points": 0,
+              "fl": false,
+              "p": false,
+              "avgLapSpeed": "",
+              "status": "DNF"
             }
           ]
         ,
@@ -36677,7 +36692,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             },
             {
               "pos": 0,
@@ -73090,7 +73106,8 @@
               "points": 0,
               "fl": false,
               "p": false,
-              "avgLapSpeed": ""
+              "avgLapSpeed": "",
+              "status": "DNS"
             }
           ]
         ,

@@ -770,21 +770,17 @@ function aliasedName(rawName) {
 }
 
 const BUNDLE_YEARS = Array.from({length: 2025 - 2004 + 1}, (_, i) => 2004 + i);
+const NON_STARTS = new Set(['DNS', 'NS', 'WD']);
 
-// ── 10c. Driver history wins/podiums/fastestLaps/dnfs <-> season bundle ────────
-// Ports tools/scraper/career_stats.py's computation into JS so the same
-// invariants are enforced in CI, not just when someone remembers to re-run the
-// Python tool. Keep the two implementations in sync if either changes.
-//
-// poles is checked as a floor (stored >= computed), not an exact match: pole
-// flags are confirmed missing for a large fraction of historical driver-years
-// (e.g. Tom Chilton's 2004 season has zero pole flags set anywhere in the raw
-// data despite being on record elsewhere as a 2-pole season), so the computed
-// figure only ever undercounts, never overcounts - see project memory
-// (project_history_points_consistency_fix.md) for the Wikipedia cross-check
-// that filled in the gaps this floor check can't catch on its own.
+// ── 10c. Driver history wins/podiums/poles/fastestLaps/dnfs <-> season bundle ─
+// Ports tools/scraper/build_driver_stats.py's counting rules into JS so the
+// same invariants are enforced in CI, not just when someone remembers to
+// re-run the Python tool. Keep the two implementations in sync if either
+// changes: a start is any Race 1-3 row whose status is not in NON_STARTS; a
+// DNF is a start with no classified place; one pole a round, the first
+// flagged row of Race 1-3.
 
-describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle', () => {
+describe('drivers.json history wins/podiums/poles/fastestLaps/dnfs <-> season bundle', () => {
 
   function buildYearStandings(year) {
     const data = require(`../../src/assets/data/season_${year}.json`);
@@ -811,7 +807,7 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle',
       }
     }
 
-    // Poles: one per round, first flagged entry found across podium sessions.
+    // Poles: one a round, the first flagged entry of Race 1-3.
     for (const rnd of rounds) {
       let poleDriver = null;
       for (const race of rnd.races || []) {
@@ -824,24 +820,13 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle',
       if (poleDriver) get(poleDriver).poles++;
     }
 
-    // DNFs: whole-round-blank heuristic (see career_stats.py docstring - a
-    // driver who left the series mid-season can have dozens of placeholder
-    // pos=0/laps=0 entries for rounds never actually entered).
+    // DNFs: a start with no classified place. A non-starter is no start.
     for (const rnd of rounds) {
-      const entriesByDriver = {};
       for (const race of rnd.races || []) {
         if (!SCORING_RACES.has(race.label)) continue;
         for (const e of race.results || []) {
-          if (!e.driver) continue;
-          const name = aliasedName(e.driver);
-          (entriesByDriver[name] = entriesByDriver[name] || []).push(e);
-        }
-      }
-      for (const [name, entries] of Object.entries(entriesByDriver)) {
-        const wholeRoundBlank = entries.every(e => (e.pos ?? 0) === 0 && (e.laps || 0) === 0);
-        if (wholeRoundBlank) continue;
-        for (const e of entries) {
-          if ((e.pos ?? 0) === 0) get(name).dnfs++;
+          if (!e.driver || NON_STARTS.has(String(e.status || '').toUpperCase())) continue;
+          if ((e.pos ?? 0) === 0) get(aliasedName(e.driver)).dnfs++;
         }
       }
     }
@@ -852,7 +837,7 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle',
   for (const year of BUNDLE_YEARS) {
     const standings = buildYearStandings(year);
     // pos and points are checked against the official standings in 10e.
-    const fields = ['wins', 'podiums', 'fastestLaps', 'dnfs'];
+    const fields = ['wins', 'podiums', 'poles', 'fastestLaps', 'dnfs'];
 
     it(`${year}: driver history ${fields.join('/')} match the season bundle`, () => {
       const mismatches = [];
@@ -870,19 +855,6 @@ describe('drivers.json history wins/podiums/fastestLaps/dnfs <-> season bundle',
       expect(mismatches).toEqual([]);
     });
 
-    it(`${year}: driver history poles is never less than the season bundle can prove (known-incomplete floor)`, () => {
-      const mismatches = [];
-      for (const d of DRIVERS) {
-        const h = (d.history || []).find(e => e.year === year);
-        if (!h) continue;
-        const computed = standings[aliasedName(d.name)];
-        if (!computed) continue;
-        if ((h.poles || 0) < computed.poles) {
-          mismatches.push(`${d.name}: history_poles=${h.poles || 0} < season_bundle_floor=${computed.poles}`);
-        }
-      }
-      expect(mismatches).toEqual([]);
-    });
   }
 });
 
@@ -950,7 +922,8 @@ describe('drivers.json history pos/points <-> official standings (2004-2025)', (
         if (!h) continue;
         const official = table[aliasedName(d.name)];
         if (!official) {
-          mismatches.push(`${d.name}: no row in the ${year} standings table`);
+          // A guest or unclassified starter: raced, holds no place.
+          if (h.pos !== 0 || h.points !== 0) mismatches.push(`${d.name}: no row in the ${year} standings table`);
         } else if (h.pos !== official.pos || h.points !== official.points) {
           mismatches.push(`${d.name}: history P${h.pos} ${h.points}pts, official P${official.pos} ${official.points}pts`);
         }

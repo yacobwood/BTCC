@@ -219,7 +219,7 @@ field replaced.
 |---|---|---|
 | `scrape_schedule.py` | Pure local transform of `calendar.json`'s already-scraped `fullTimetable` into the app's session-schedule shape | `data/schedule.json` |
 | `merge_schedule.py` | Merges `schedule.json` sessions into `data/calendar.json` | `data/calendar.json` |
-| `compute_records.py` | Computes all-time driver records from bundled `season_*.json` + `results{year}.json` | `data/records.json` |
+| `build_driver_stats.py` | The single driver stats generator (see below). Counts every season from the race rows and official tables with one set of rules; `--check` exits 1 if an output is stale | `data/driver_stats.json`, `data/records.json`, `data/driver_careers.json`, `drivers.json` history, `driverStats` in the season files |
 | `compute_awards.py` | BTCC Hub end-of-season awards. Championship awards from official `standings.json`; win/podium/fastest-lap/DNF counts use Races 1-3 only (matching official figures, fastest lap from the results `fastestLap` flag); Perfect Lap uses the season median; lap-by-lap awards read `data/analysis/{year}`. Run manually after the final race (`--provisional` to run earlier, `--out` to write elsewhere). Writes `published: false` | `data/awards{year}.json` |
 | `career_stats.py` | Computes per-driver per-year career stats from the same local archives; has a `--verify-champions` self-check mode | stdout only |
 
@@ -256,12 +256,14 @@ nothing. Parser tests: `python -m pytest audit/test_audit_parsers.py`.
 
 ## Race-row corrections (`apply_book_corrections.py`, one-off)
 
-Phase 1 of the single driver stats table. It writes the audit's book findings into the race
-rows: fastest-lap flags as settled in `sources/race_votes.json`, places from the amended
-classification, a `status` of DNS or DQ on rows the app showed as plain retirements and the 16
-rows the books print but the app lacked. It then moves each copy derived from those rows by
-exactly what changed: the standings' countback figures, `driverStats`, `drivers.json` history
-and the website copies (`data/results{year}.json`). Run `build_driver_careers.py` after it.
+Phases 1 and 2 of the single driver stats table. It writes the audit's book findings into the
+race rows: fastest-lap flags as settled in `sources/race_votes.json`, places from the amended
+classification, a `status` of DNS or DQ on rows the app showed as plain retirements and the 17
+rows the books print but the app lacked (`ADDED_ROWS`). `NOT_STARTED` marks DNS on cars the book
+leaves out of a race altogether. `TABLE_FIXES` corrects class letters and team names in the
+official tables where the TSL standings print otherwise. It then moves the website copies
+(`data/results{year}.json`) by exactly what changed. Run `build_driver_stats.py` after it, which
+rebuilds every derived count from the corrected rows.
 
 - A dry run prints every change. `--write` writes the files and
   `docs/driver-stats-audit/corrections_log.json`, each change with its source PDF. A second run
@@ -276,17 +278,36 @@ The hand-curated input of the driver stats generator (phase 2 of the single stat
 Every entry cites its source.
 
 - `aliases`: one canonical spelling a person with every variant seen in the books, the
-  standings, the race results and on btcc.net. It replaces the four maps in
-  `career_stats.py`, `build_driver_careers.py`, `scrape_btcc_stats.py` and `audit/resolve.py`
-  once the generator lands.
+  standings, the race results and on btcc.net. The generator and `scrape_btcc_stats.py` read
+  it. `career_stats.py` and `audit/resolve.py` still keep maps of their own.
 - `official`: btcc.net's all-time wins and titles as shown, plus `staleWins` (an amended
   result btcc.net hasn't caught up with, applied only while it still shows the stale figure).
 - `guestEntries`: seasons raced as a guest, with no championship place.
 - `extraSeasons`: official seasons with no race rows held yet (Danny Buxton 2003).
+- `seasonDetails`: the car and team names typed by hand that profiles show, by driver and year
+  (153 seasons for 23 drivers). A team is kept only where the official table's name is wrong
+  for that car. `corrections` records each value changed on the way in from the old
+  `drivers.json` history (Gordon Shedden's 2009 car had been copied from another season).
 
 `test_stats_overrides.py` holds its rules: every entry cites a source, a variant belongs to
 one person only, official names use the canonical spelling and each guest season has race
-rows but no standings row.
+rows but no standings row. A split season's car names one car per team.
+
+## Driver stats generator (`build_driver_stats.py`)
+
+Phase 2 of the single driver stats table. One run reads the season files, the live results,
+`pre_archive_seasons.json` and `stats_overrides.json`, then writes `data/driver_stats.json` plus
+the four files installed builds read today. Its counting rules and the Records split are in the
+root README's §20. It runs in two places:
+
+- `scrape-results.yml`, as the step "Rebuild driver stats" after the pull, with its outputs in
+  the commit's `file_pattern`. The step continues on error so the scraped results are still
+  committed, then a later step fails the job.
+- `scrape_btcc_stats.py`, which ends by calling it, so a new btcc.net figure reaches
+  `records.json` in the same commit.
+
+`python build_driver_stats.py --check` exits 1 when a committed output differs from a fresh
+build; `test_build_driver_stats.py` runs the same check.
 
 ## Testing
 

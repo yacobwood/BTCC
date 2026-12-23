@@ -59,12 +59,15 @@ jobs:
           fi
           python3 scrape_btcc_stats.py $ARGS
 
+      # scrape_btcc_stats.py updates the official snapshot in
+      # stats_overrides.json, then runs build_driver_stats.py, which writes
+      # every driver stats file from it.
       - name: Commit updated records
         if: github.event.inputs.dry_run != 'true'
         uses: ./.github/actions/commit-and-push
         with:
           commit_message: "chore: update all-time records from btcc.net [skip ci]"
-          file_pattern: "data/records.json"
+          file_pattern: "data/stats_overrides.json data/driver_stats.json data/records.json data/driver_careers.json data/drivers.json"
 
       # Covers a genuine script failure() as well as cancelled(). This only
       # runs weekly, so a failure here would otherwise wait a full week for

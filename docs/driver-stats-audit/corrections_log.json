@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-23",
- "note": "Race-row corrections applied by tools/scraper/apply_book_corrections.py from the audit's book extract and race votes. \"derived\" lists the copies moved to match (standings countback, driverStats, drivers.json history, website copies).",
+ "note": "Race-row and official table corrections applied by tools/scraper/apply_book_corrections.py from the audit's book extract and race votes (table changes carry race \"table\"). \"derived\" lists the copies moved to match (standings countback, driverStats, drivers.json history, website copies). Since phase 2 build_driver_stats.py rebuilds driverStats and drivers.json history from the rows after every run.",
  "changes": [
   {
    "year": 2004,
@@ -1171,6 +1171,196 @@
    "from": false,
    "to": true,
    "source": "Post Race Docs/Full timings/2026/8 Croft.pdf + race vote"
+  },
+  {
+   "year": 2004,
+   "round": 5,
+   "race": "Race 2",
+   "driver": "Shaun Watson-Smith",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2004/5 Mondello.pdf (not in the classification)"
+  },
+  {
+   "year": 2004,
+   "round": 9,
+   "race": "Race 2",
+   "driver": "Stefan Hodgetts",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2004/9 Snetterton.pdf (not in the classification)"
+  },
+  {
+   "year": 2005,
+   "round": 3,
+   "race": "Race 2",
+   "driver": "Mark Proctor",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2005/3 Brands Hatch Indy.pdf (not in the classification)"
+  },
+  {
+   "year": 2005,
+   "round": 3,
+   "race": "Race 2",
+   "driver": "Richard Williams",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2005/3 Brands Hatch Indy.pdf (not in the classification)"
+  },
+  {
+   "year": 2005,
+   "round": 3,
+   "race": "Race 2",
+   "driver": "Richard Williams",
+   "change": "laps",
+   "from": 6,
+   "to": 0,
+   "source": "Post Race Docs/Full timings/2005/3 Brands Hatch Indy.pdf (no lap in the sector analysis)"
+  },
+  {
+   "year": 2005,
+   "round": 4,
+   "race": "Race 2",
+   "driver": "Ian Curley",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2005/4 Oulton.pdf (not in the classification)"
+  },
+  {
+   "year": 2005,
+   "round": 4,
+   "race": "Race 2",
+   "driver": "James Kaye",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2005/4 Oulton.pdf (not in the classification)"
+  },
+  {
+   "year": 2005,
+   "round": 8,
+   "race": "Race 1",
+   "driver": "Richard Williams",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2005/8 Knockhill.pdf (not in the classification)"
+  },
+  {
+   "year": 2024,
+   "round": 10,
+   "race": "Race 2",
+   "driver": "Adam Morgan",
+   "change": "status",
+   "from": null,
+   "to": "DNS",
+   "source": "Post Race Docs/Full timings/2024/10 Brands Hatch GP.pdf"
+  },
+  {
+   "year": 2004,
+   "round": 2,
+   "race": "Race 2",
+   "driver": "Charlie Butler-Henderson",
+   "change": "row added",
+   "from": null,
+   "to": "DNF",
+   "source": "Post Race Docs/Full timings/2004/2 Brands Hatch Indy.pdf"
+  },
+  {
+   "year": 2010,
+   "round": null,
+   "race": "table",
+   "driver": "Philip Glew",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "Post Race Docs/Chapionship points/2010.pdf (Independents Trophy)"
+  },
+  {
+   "year": 2010,
+   "round": null,
+   "race": "table",
+   "driver": "Matthew Hamilton",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "Post Race Docs/Chapionship points/2010.pdf (Independents Trophy)"
+  },
+  {
+   "year": 2011,
+   "round": null,
+   "race": "table",
+   "driver": "Árón Taylor-Smith",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "https://www.tsl-timing.com/file/?f=TOCA/2011/114103ptstrg.pdf (drivers table + Independents Trophy)"
+  },
+  {
+   "year": 2012,
+   "round": null,
+   "race": "table",
+   "driver": "Árón Taylor-Smith",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "https://www.tsl-timing.com/file/?f=TOCA/2012/124203ptstrg.pdf (drivers table + Independents Trophy)"
+  },
+  {
+   "year": 2013,
+   "round": null,
+   "race": "table",
+   "driver": "Tom Barley",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "Post Race Docs/Chapionship points/2013.pdf (Independents Trophy)"
+  },
+  {
+   "year": 2013,
+   "round": null,
+   "race": "table",
+   "driver": "Árón Taylor-Smith",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "Post Race Docs/Chapionship points/2013.pdf (Independents Trophy)"
+  },
+  {
+   "year": 2015,
+   "round": null,
+   "race": "table",
+   "driver": "Andrew Jordan",
+   "change": "team",
+   "from": "MG 888 Racing",
+   "to": "MG Pirtek Racing",
+   "source": "Post Race Docs/Chapionship points/2015.pdf (\"MG P\", shortened) + Wikipedia"
+  },
+  {
+   "year": 2016,
+   "round": null,
+   "race": "table",
+   "driver": "Andrew Jordan",
+   "change": "team",
+   "from": "Motorbase Performance",
+   "to": "Pirtek Racing",
+   "source": "Post Race Docs/Chapionship points/2016.pdf + Wikipedia"
+  },
+  {
+   "year": 2024,
+   "round": null,
+   "race": "table",
+   "driver": "Scott Sumpton",
+   "change": "cls",
+   "from": "M",
+   "to": "I",
+   "source": "Post Race Docs/Chapionship points/2024.pdf (Cl column + Independents Trophy)"
   }
  ],
  "derived": [
@@ -2034,6 +2224,69 @@
    "field": "fastestLaps",
    "from": 6,
    "to": 7
+  },
+  {
+   "file": "data/results2004.json",
+   "entry": "Shaun Watson-Smith",
+   "field": "5 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2004.json",
+   "entry": "Stefan Hodgetts",
+   "field": "9 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2005.json",
+   "entry": "Richard Williams",
+   "field": "3 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2005.json",
+   "entry": "Mark Proctor",
+   "field": "3 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2005.json",
+   "entry": "James Kaye",
+   "field": "4 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2005.json",
+   "entry": "Ian Curley",
+   "field": "4 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2005.json",
+   "entry": "Richard Williams",
+   "field": "8 Race 1 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2024.json",
+   "entry": "Adam MORGAN",
+   "field": "10 Race 2 status",
+   "from": null,
+   "to": "DNS"
+  },
+  {
+   "file": "data/results2004.json",
+   "entry": "Charlie Butler-Henderson",
+   "field": "2 Race 2 row",
+   "from": null,
+   "to": "DNF"
   }
  ]
 }

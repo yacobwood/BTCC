@@ -13,9 +13,15 @@ data/results2026.json with the audit's book extract
 - a "status" of DNS or DQ on rows the app shows as plain retirements
   (results2026.json already uses status DNF / DQ / NC this way)
 - rows the book classifies but the app lacks (ADDED_ROWS, read by hand)
+- a "status" of DNS on rows of cars the book leaves out of the race
+  (NOT_STARTED, read by hand)
+- class letters and team names in the official table that the TSL
+  standings print otherwise (TABLE_FIXES, read by hand)
 
-Rows only the app has are kept: each of those cars appears in the book's
-sector analysis for that race, so it started. Results amended after the
+Rows only the app has are kept when the car appears in the book's sector
+analysis for that race. NOT_STARTED lists the exceptions found by the phase
+2 audit rerun: the car is missing from the classification and its sector
+analysis entry holds no lap, so it did not start. Results amended after the
 book was printed (compare.BOOK_OVERRIDES) keep the app's places.
 
 The copies derived from those rows then move by exactly what the
@@ -60,6 +66,10 @@ RACES = ("Race 1", "Race 2", "Race 3")
 # from the book line; the driver's spelling and team come from the app's own
 # rows for that season. Points come from the official standings cells.
 ADDED_ROWS = {
+    # NOT CLASSIFIED under the initial "C BUTLER-HENDERSON" (round 5)
+    (2004, 2, "Race 2"): [
+        {"name": "Charlie Butler-Henderson", "no": 22, "pos": 0, "status": "DNF", "laps": 19,
+         "gap": "+5 Laps", "bestLap": "0:50.169"}],
     (2005, 1, "Race 1"): [
         {"name": "James Kaye", "no": 10, "pos": 0, "status": "DNF", "laps": 13, "bestLap": "1:13.418"},
         {"name": "Richard Williams", "no": 77, "pos": 0, "status": "NC", "laps": 13, "bestLap": "1:18.344"}],
@@ -83,8 +93,40 @@ ADDED_ROWS = {
         {"name": "Rob Collard", "no": 5, "pos": 0, "status": "DNF", "laps": 13, "bestLap": "1:00.367"},
         {"name": "Will Burns", "no": 61, "pos": 0, "status": "DNF", "laps": 13, "bestLap": "1:00.363"}],
 }
-# A book status that the app keeps as a different non-finish
-STATUS_FOR = {"DNS": "DNS", "EX": "DQ"}
+# Cars the app shows as 0-lap retirements that the book leaves out of the
+# race: neither classified nor listed NOT CLASSIFIED, and a sector analysis
+# entry with no lap under it (a car that starts and stops before a lap is
+# printed "0 D.N.F.", as Richard Marsh at Mondello 2004 round 14). Wikipedia's
+# season DNF counts agree with the book for each.
+NOT_STARTED = {
+    (2004, 5, "Race 2"): ["Shaun Watson-Smith"],          # Mondello round 14 (amended result)
+    (2004, 9, "Race 2"): ["Stefan Hodgetts"],             # Snetterton round 26
+    (2005, 3, "Race 2"): ["Mark Proctor", "Richard Williams"],  # Brands Hatch Indy round 8
+    (2005, 4, "Race 2"): ["Ian Curley", "James Kaye"],    # Oulton Park round 11
+    (2005, 8, "Race 1"): ["Richard Williams"],            # Knockhill round 22
+}
+
+# A book status that the app keeps as a different non-finish. "NS" is the
+# book's later spelling of DNS (Adam Morgan, 2024 Brands Hatch GP Race 2).
+STATUS_FOR = {"DNS": "DNS", "NS": "DNS", "EX": "DQ"}
+
+# Official table fields the TSL standings print differently: (year, driver,
+# field, value, source). Each class change has the drivers' table and the
+# Independents Trophy table agreeing. Each team is the entry name TSL prints
+# for that car alone, which Wikipedia also gives.
+TSL_PTS = "https://www.tsl-timing.com/file/?f=TOCA"
+TABLE_FIXES = [
+    (2010, "Philip Glew", "cls", "I", "Post Race Docs/Chapionship points/2010.pdf (Independents Trophy)"),
+    (2010, "Matthew Hamilton", "cls", "I", "Post Race Docs/Chapionship points/2010.pdf (Independents Trophy)"),
+    (2011, "Árón Taylor-Smith", "cls", "I", f"{TSL_PTS}/2011/114103ptstrg.pdf (drivers table + Independents Trophy)"),
+    (2012, "Árón Taylor-Smith", "cls", "I", f"{TSL_PTS}/2012/124203ptstrg.pdf (drivers table + Independents Trophy)"),
+    (2013, "Tom Barley", "cls", "I", "Post Race Docs/Chapionship points/2013.pdf (Independents Trophy)"),
+    (2013, "Árón Taylor-Smith", "cls", "I", "Post Race Docs/Chapionship points/2013.pdf (Independents Trophy)"),
+    (2015, "Andrew Jordan", "team", "MG Pirtek Racing",
+     "Post Race Docs/Chapionship points/2015.pdf (\"MG P\", shortened) + Wikipedia"),
+    (2016, "Andrew Jordan", "team", "Pirtek Racing", "Post Race Docs/Chapionship points/2016.pdf + Wikipedia"),
+    (2024, "Scott Sumpton", "cls", "I", "Post Race Docs/Chapionship points/2024.pdf (Cl column + Independents Trophy)"),
+]
 
 
 def load(path):
@@ -241,6 +283,24 @@ def correct_year(year, books, log):
                         x["gap"] = non_finisher_gap(rows, x["laps"], x["status"], skip=x)
                     if "displayTime" in x:
                         x["displayTime"] = "-"
+            for name in NOT_STARTED.get(key, []):
+                who = person(name, year)
+                x = next((x for x in rows if person(x["driver"], year) == who), None)
+                if x is None:
+                    raise ValueError(f"NOT_STARTED: no row for {name} in {key}")
+                if x.get("status") == "DNS":
+                    continue
+                note(x["driver"], "status", x.get("status"), "DNS", ref + " (not in the classification)")
+                if compare.to_int(x.get("laps")):
+                    note(x["driver"], "laps", x.get("laps"), 0, ref + " (no lap in the sector analysis)")
+                x["pos"], x["status"], x["laps"] = 0, "DNS", 0
+                for k in ("time", "bestLap", "avgLapSpeed"):
+                    if k in x:
+                        x[k] = ""
+                if "gap" in x:
+                    x["gap"] = non_finisher_gap(rows, 0, "DNS", skip=x)
+                if "displayTime" in x:
+                    x["displayTime"] = "-"
             for spec in ADDED_ROWS.get(key, []):
                 who = person(spec["name"], year)
                 if any(person(x["driver"], year) == who for x in rows):
@@ -271,6 +331,17 @@ def correct_year(year, books, log):
                 rows = order(rows)
                 edits.append(("set", ("rounds", ri, "races", ji, "results"), rows))
                 log.extend(changes)
+    for y, who, field, value, source in TABLE_FIXES:
+        if y != year:
+            continue
+        i = next((i for i, d in enumerate(season["drivers"]) if d["name"] == who), None)
+        if i is None:
+            raise SystemExit(f"{year} {who}: no official table row to correct")
+        old = season["drivers"][i].get(field)
+        if old != value:
+            log.append({"year": year, "round": None, "race": "table", "driver": who,
+                        "change": field, "from": old, "to": value, "source": source})
+            edits.append(("set", ("drivers", i, field), value))
     if not edits:
         return path, text, text
     return path, text, json_splice.apply(text, edits, ensure_ascii=ascii_mode(text))
@@ -467,8 +538,8 @@ def main(argv=None):
         if year < 2026:
             new = sync_season(year, befores[year], new, derived)
         outputs.append((path, old, new))
-        mirrored = mirror_year(year, afters[year], {(c["round"], c["race"]) for c in log if c["year"] == year},
-                               derived)
+        mirrored = mirror_year(year, afters[year], {(c["round"], c["race"]) for c in log
+                                                    if c["year"] == year and c["race"] in RACES}, derived)
         if mirrored:
             outputs.append(mirrored)
     outputs.append(sync_history(befores, afters, derived))
@@ -487,12 +558,17 @@ def main(argv=None):
     for path, old, new in outputs:
         if new != old:
             path.write_text(new, encoding="utf-8")
-    out = {"generated": compare.TODAY, "note": "Race-row corrections applied by "
-           "tools/scraper/apply_book_corrections.py from the audit's book extract and race votes. "
+    # A later run adds to the log: the earlier corrections stay listed.
+    path = AUDIT / "corrections_log.json"
+    prev = json.loads(path.read_text()) if path.exists() else {"changes": [], "derived": []}
+    out = {"generated": compare.TODAY, "note": "Race-row and official table corrections applied by "
+           "tools/scraper/apply_book_corrections.py from the audit's book extract and race votes "
+           "(table changes carry race \"table\"). "
            "\"derived\" lists the copies moved to match (standings countback, driverStats, "
-           "drivers.json history, website copies).",
-           "changes": log, "derived": derived}
-    (AUDIT / "corrections_log.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+           "drivers.json history, website copies). Since phase 2 build_driver_stats.py rebuilds "
+           "driverStats and drivers.json history from the rows after every run.",
+           "changes": prev["changes"] + log, "derived": prev["derived"] + derived}
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
