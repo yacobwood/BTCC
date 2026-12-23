@@ -1,5 +1,28 @@
 [
   {
+    "id": "btcc-wrapped-a-new-chapter-for-laser-tools-racing-with-mb-motorsport",
+    "slug": "btcc-wrapped-a-new-chapter-for-laser-tools-racing-with-mb-motorsport",
+    "link": "https://btcc.net/btcc-wrapped-a-new-chapter-for-laser-tools-racing-with-mb-motorsport/",
+    "date": "2026-12-23T00:00:00",
+    "firstSeenAt": "2026-12-23T12:24:16.600910+00:00",
+    "title": {
+      "rendered": "BTCC WRAPPED: A new chapter for Laser Tools Racing with MB Motorsport"
+    },
+    "excerpt": {
+      "rendered": "A change of machinery, an expanded driver line-up and a..."
+    },
+    "content": {
+      "rendered": "<p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">A change of machinery, an expanded driver line-up and a return to winning ways characterised Laser Tools Racing with MB Motorsport\u2019s 2026 Kwik Fit British Touring Car Championship campaign.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Having previously enjoyed considerable success with Jake Hill at the wheel of BMW machinery, including the 2024 Drivers\u2019 Championship, the Mark Blundell-led outfit switched to Toyota Corolla GR Sports and embarked on its first two-car programme.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Three-time BTCC champion Gordon Shedden and 2024 Independent Drivers\u2019 champion \u00c1r\u00f3n Taylor-Smith brought a wealth of experience to the team, with both drivers reaching the top step of the podium within the opening three events.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Shedden opened the campaign with silverware at Donington Park, before Taylor-Smith mastered the wet conditions at Brands Hatch to deliver the team\u2019s maiden victory with Toyota machinery.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">The Scotsman added another triumph at Snetterton, ensuring both drivers had tasted success in their new surroundings before the championship\u2019s summer break.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Further podium finishes followed during the second half of the campaign, with the outfit remaining in contention for Independents\u2019 honours heading into the season finale.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Laser Tools Racing with MB Motorsport ultimately finished fifth in the overall Teams\u2019 Championship and third in the Independent Teams\u2019 standings.</span></p><p><span data-style-type=\"textColor\" data-value=\"black\" data-editable=\"\">Having undergone significant changes ahead of the 2026 campaign, the team\u2019s achievements added another successful chapter to its relatively short but accomplished BTCC history.</span></p>"
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/526b3614-5830-4258-a471-16338ba36718.jpg"
+        }
+      ]
+    }
+  },
+  {
     "id": "btcc-wrapped-cataclean-racing-to-build-upon-maiden-mercedes-campaign",
     "slug": "btcc-wrapped-cataclean-racing-to-build-upon-maiden-mercedes-campaign",
     "link": "https://btcc.net/btcc-wrapped-cataclean-racing-to-build-upon-maiden-mercedes-campaign/",
@@ -432,29 +455,6 @@
       "wp:featuredmedia": [
         {
           "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/452e589b-017d-4ff5-a48e-9552ec3e2e65.jpg"
-        }
-      ]
-    }
-  },
-  {
-    "id": "alliance-racing-ford-celebrates-title-winning-debut-for-focus-titanium",
-    "slug": "alliance-racing-ford-celebrates-title-winning-debut-for-focus-titanium",
-    "link": "https://btcc.net/alliance-racing-ford-celebrates-title-winning-debut-for-focus-titanium/",
-    "date": "2026-11-19T00:00:00",
-    "firstSeenAt": "2026-11-19T17:04:02.416226+00:00",
-    "title": {
-      "rendered": "Alliance Racing/Ford celebrates title-winning debut for Focus Titanium"
-    },
-    "excerpt": {
-      "rendered": "Alliance Racing/Ford's return to the top of the Kwik Fit..."
-    },
-    "content": {
-      "rendered": "<p>Alliance Racing/Ford's return to the top of the Kwik Fit British Touring Car Championship Manufacturers\u2019/Constructors\u2019 standings was celebrated at the 2026 TOCA Awards, following an outstanding debut year for the new Ford Focus Titanium.</p><p>The achievement hailed the marque\u2019s first title since 2023, with the introduction of its latest challenger proving an immediate success against rivals Mercedes, Hyundai and Toyota.</p><p>Piloted by Ash Sutton and Dan Cammish, the Focus Titanium made an encouraging first appearance at Donington Park, where Sutton recorded two victories to establish an early advantage for the Ford squad.</p><p>The four-time champion continued his strong start at Brands Hatch Indy, while Cammish added his first win of the season at Oulton Park, demonstrating the competitiveness of the new machinery.</p><p>As the year progressed, Alliance Racing/Ford maintained its position at the head of the standings, despite growing competition from the Mercedes A35 Saloon and defending champions EXCELR8 Motorsport/Hyundai.</p><p>Further highlights included a one-two finish at Thruxton, Sutton's triumph at Knockhill and Cammish's victory on Donington Park's Grand Prix layout, as the manufacturer's momentum carried through into the second half of the season.</p><p>The decisive moment arrived at Silverstone, where Sutton's ninth win of 2026 confirmed the title with an event to spare, completing a memorable weekend for the Alliance Racing operation.</p><p>Cammish subsequently rounded off the year in fitting fashion, leading home a Ford one-two in the final race at Brands Hatch and bringing the Focus Titanium's maiden-season tally to 12 outright victories.</p><p>Alliance Racing/Ford ultimately amassed 910 points, finishing 234 clear of nearest challenger Mercedes, with Hyundai a further 12 points adrift.</p><p>The trophy capped a memorable first year for the Focus Titanium, with its pace and consistency restoring Ford to the summit of the standings.</p>"
-    },
-    "_embedded": {
-      "wp:featuredmedia": [
-        {
-          "source_url": "https://raw.githubusercontent.com/yacobwood/BTCC/main/data/media/news/b00eeea9-7a06-4322-b5f2-e565732d490d.jpg"
         }
       ]
     }
