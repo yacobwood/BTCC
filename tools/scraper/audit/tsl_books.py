@@ -232,7 +232,7 @@ def exclusions(text):
 
 
 ROW_RE = re.compile(r"^\s*(?P<pos>\d{1,2}|DNF|DNS|NC|DSQ|DQ|EXC?)?\s+(?P<no>\d{1,3})\s+(?:[A-Z]{1,2}\s+)?"
-                    r"(?P<name>[A-ZÀ-Þ][\w'’.\-]+(?: [\w'’.\-]+)*? (?:Mc|Mac|De|Di|Le)?[A-ZÀ-Þ'’\-]{2,}"
+                    r"(?P<name>[A-ZÀ-Þ][\w'’.\-]*(?: [\w'’.\-]+)*? (?:Mc|Mac|De|Di|Le)?[A-ZÀ-Þ'’\-]{2,}"
                     r"(?: [A-ZÀ-Þ'’\-]{2,})*)\b(?P<rest>.*)$")
 NATIONS = {"GBR", "RSA", "IRL", "ITA", "FRA", "GER", "DEU", "NED", "NLD", "BEL", "SWE", "NOR", "DEN", "DNK", "FIN", "ESP",
            "POR", "PRT", "SUI", "CHE", "AUT", "AUS", "NZL", "USA", "CAN", "BRA", "ARG", "JPN", "HKG", "MAS", "MYS", "THA",

@@ -20,6 +20,7 @@ from resolve import first_compatible, resolve
 
 FIELDS = ("team", "pos", "points", "wins", "podiums", "poles", "fastestLaps", "dnfs")
 RACES = ("Race 1", "Race 2", "Race 3")
+NON_STARTS = {"DNS", "NS", "WD"}  # as build_driver_stats.NON_STARTS
 DNF_TOKENS = {"RET", "DNF", "NC", "DSQ", "DQ", "EX", "EXC", "RET‡", "NC‡"}
 NOT_START = {"DNS", "WD", "DNQ", "DNA", "DNP", "C", "INJ", "NS", "DNPQ", "PO", "TD"}
 # Places scoring in a race: 2004-2011 top 10, 2012+ top 15 (regulations)
@@ -182,7 +183,7 @@ def app_2026(app):
                 if (row.get("pole") or row.get("p")) and not pole_done:
                     out[n]["poles"] += 1
                     pole_done = True
-                if race["label"] not in RACES:
+                if race["label"] not in RACES or str(row.get("status") or "").upper() in NON_STARTS:
                     continue
                 pos = row.get("pos") or 0
                 out[n]["starts"] += 1
@@ -205,7 +206,8 @@ def app_2026(app):
 
 def index_rows(app):
     """{year: {name: counts}} recounted from the app's own race rows (the
-    rows the Results screen shows), Race 1-3 only. Used to name the cause
+    rows the Results screen shows), Race 1-3 only, the counting rules of
+    build_driver_stats.py (a non-starter is no start). Used to name the cause
     of a difference: when these rows match the book but a derived figure
     does not, the fault is in the derived file, not the race data."""
     out = collections.defaultdict(lambda: collections.defaultdict(lambda: {
@@ -221,7 +223,7 @@ def index_rows(app):
                     if (row.get("pole") or row.get("p")) and not pole_done:
                         c["poles"] += 1
                         pole_done = True
-                    if race.get("label") not in RACES:
+                    if race.get("label") not in RACES or str(row.get("status") or "").upper() in NON_STARTS:
                         continue
                     pos = to_int(row.get("pos")) or 0
                     c["starts"] += 1
@@ -237,17 +239,13 @@ def index_rows(app):
 
 
 CAUSES = {
-    "dnfs": ("career_stats.py skips every DNF in a round where the driver shows position 0 and 0 laps in "
-             "all three races (a guard from before the padding rows were removed). The book lists these as "
-             "retirements, so the career file undercounts them; the race rows are already right."),
     "derived": "The race rows already match the book; the derived figure was not rebuilt from them.",
     "rows": "The race rows themselves differ from the book, so the fix starts in the race data.",
     "grid": ("drivers.json history was typed in by hand (March 2026) and is what a current driver's profile "
              "shows. Its poles match Wikipedia's bold cells, which mark the first car on the grid of every "
              "race, not the qualifying pole. The race rows already match the book."),
-    "records": ("records.json was last generated before the 12-20 padding fix and is curated by hand "
-                "(compute_records.py cannot be rerun as is without losing curated values), so its starts, "
-                "DNF and related figures still count the removed padding rows."),
+    "records": ("records.json is written by tools/scraper/build_driver_stats.py from the race rows: rerun it "
+                "after a race-row fix."),
 }
 
 
@@ -707,7 +705,7 @@ class Audit:
         is_grid = name in self.app["grid"]
         careers_loc = lambda y: {"file": "data/driver_careers.json", "path": f"drivers[name={name}].history[year={y}]",
                                  "fixVia": ("tools/scraper/pre_archive_seasons.json" if y < 2004
-                                            else f"src/assets/data/season_{y}.json, then build_driver_careers.py")}
+                                            else f"src/assets/data/season_{y}.json, then build_driver_stats.py")}
         grid_loc = lambda y: {"file": "data/drivers.json", "path": f"drivers[name={name}].history[year={y}]"}
         for y in sorted(src_years | app_years):
             if y < 1958:
@@ -908,7 +906,7 @@ class Audit:
                     srcs.append(Src("App race rows (season file recount)", rc[f], f"src/assets/data/season_{y}.json",
                                     "app"))
                 if y < 2026 and rc[f] == primary.value:
-                    cause = "grid" if from_grid else "dnfs" if f == "dnfs" else "derived"
+                    cause = "grid" if from_grid else "derived"
                 else:
                     cause = "rows"
             self.add(s, y, f, verdict, av, prop, conf, [dict(l, path=l["path"] + f".{f}") for l in locs], srcs, note,
@@ -1173,7 +1171,7 @@ class Audit:
 
     def archive_recount(self, name):
         """2004-2026 totals from the TSL documents: what a Records row
-        (compute_records.py over the season files) should hold."""
+        (build_driver_stats.py over the race rows) should hold."""
         out = collections.Counter()
         years = 0
         for y in range(2004, 2027):
@@ -1205,8 +1203,8 @@ class Audit:
                      note="Driver appears in more than one Records row (split by spelling or by the 2004 archive start)")
         modern = [r for r in rows if not r.get("historical")]
         main = max(modern, key=lambda r: r.get("starts", 0)) if modern else None
-        # wins and titles: btcc.net overwrites these daily (scrape_btcc_stats.py,
-        # with STALE_OFFICIAL_WINS correcting the amended 2026 finale)
+        # wins and titles: btcc.net's figures, refreshed daily into
+        # data/stats_overrides.json, whose staleWins corrects the amended 2026 finale
         for f, want, page in (("wins", bw or 0, "wins"), ("championships", bt, "titles")):
             vals = [r.get(f) or 0 for r in rows]
             stale = BTCCNET_STALE.get((name, f))
@@ -1235,7 +1233,7 @@ class Audit:
             self.set_status(s, "career", f"records.{f}", "WRONG")
             self.add(s, "career", f"records.{f}", "WRONG", have, want, "estimate",
                      [{"file": "data/records.json", "path": f"drivers[driver={main['driver']}].{f}",
-                       "fixVia": "tools/scraper/compute_records.py (curated values must be carried over by hand)"}],
+                       "fixVia": "the race rows, then tools/scraper/build_driver_stats.py"}],
                      [Src("TSL documents", want, ref, "primary")],
                      note="Records screen figure (2004-2026 archive) differs from the TSL recount", severity="low",
                      cause="records")

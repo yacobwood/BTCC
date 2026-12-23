@@ -114,6 +114,7 @@ class TestBookLines(unittest.TestCase):
         "  2   10          Gavin SMITH            IRL Vauxhall Astra Sport Hatch   24:43.720   26",
         "                                                  NOT CLASSIFIED",
         "      20   Shaun WATSON-SMITH RSA Proton Impian          6:52.118        8     D.N.F.",
+        "      22    I     C BUTLER-HENDERSON GBR Vauxhall Astra Coupe     16:25.147       19     D.N.F.",
         "DNF 29    I   Paul O'NEILL                                         12:54.598",
         "                                                  FASTEST LAP",
         "      6    I      Colin TURKINGTON             MG ZS                               53.745",
@@ -127,6 +128,8 @@ class TestBookLines(unittest.TestCase):
         self.assertIn((11, "Fabrizio GIOVANARDI", 1), got)
         # one space before the nationality: the code is not part of the name
         self.assertIn((20, "Shaun WATSON-SMITH", "DNF"), got)
+        # a first name printed as a lone initial (2004 Brands Hatch and Croft)
+        self.assertIn((22, "C BUTLER-HENDERSON", "DNF"), got)
         # status printed in the place column
         self.assertIn((29, "Paul O'NEILL", "DNF"), got)
         # the FASTEST LAP block is not a classification row

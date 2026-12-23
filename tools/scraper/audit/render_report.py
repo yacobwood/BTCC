@@ -32,8 +32,8 @@ FIELD_LABEL = {
     "championships": "Titles", "dateOfBirth": "Date of birth", "birthplace": "Birthplace", "livesIn": "Lives in",
     "nationality": "Nationality", "btccDebut": "BTCC debut", "profile": "btcc.net profile",
 }
-CAUSE_LABEL = {"grid": "drivers.json typed by hand", "dnfs": "career DNF rule", "derived": "not rebuilt",
-               "rows": "race rows", "records": "records.json stale"}
+CAUSE_LABEL = {"grid": "drivers.json typed by hand", "derived": "not rebuilt", "rows": "race rows",
+               "records": "records.json stale"}
 DERIVED = ("records.", "driverStats.")
 
 
@@ -126,10 +126,11 @@ def main():
     w("# Driver stats audit")
     w("")
     w(f"Generated {TODAY} from the app data at `{data_commit()}`, the last commit to change `data/` or "
-      "`src/assets/data/`. The first run read origin/main as of `f23a3bfa`. Since then the race rows and bio "
-      "facts were corrected along with their derived copies (phase 1 of the single stats table, every change in "
-      "`corrections_log.json`). This report is the input for the fix stage. Every finding below is also in "
-      "`findings.json` with the app file and field to change. `status.json` records the grade of every value "
+      "`src/assets/data/`. The first run read origin/main as of `f23a3bfa` and raised 849 findings. Since then "
+      "the race rows, official tables and bio facts were corrected (every change is in `corrections_log.json`) "
+      "and one generator, `tools/scraper/build_driver_stats.py`, rebuilt every derived copy from them (phases 1 "
+      "and 2 of the single stats table). This run records what is left. Every finding below is also in "
+      "`findings.json` with the app file and field it concerns. `status.json` records the grade of every value "
       "that was checked.")
     w("")
     w("## 1. Summary")
@@ -141,8 +142,9 @@ def main():
     w(f"- Values graded: **{sum(status_counts.values())}**. Confirmed by the primary source and at least one other: "
       f"**{status_counts['CONFIRMED']}**. Confirmed by one source only: **{status_counts['CONFIRMED_SINGLE']}**. "
       f"No source covers them: **{status_counts['UNCHECKED']}**.")
-    w(f"- Findings: **{len(F)}**, of which {sum(1 for f in F if f['field'].startswith(DERIVED))} sit in derived "
-      "files (the Records screen and the Stats tab) that the fix stage should rebuild rather than edit by hand.")
+    w(f"- Findings: **{len(F)}** (849 at the first run). In derived files (the Records screen and the Stats tab): "
+      f"{sum(1 for f in F if f['field'].startswith(DERIVED))}. build_driver_stats.py rebuilds those from the race "
+      "rows, so they are never edited by hand.")
     w("")
     w("| Verdict | Findings |")
     w("|---|---|")
@@ -161,13 +163,13 @@ def main():
     w("Grades: **confirmed** means the primary document and an independent source agree. **estimate** means one "
       "source or a reasoned reading. **needs verification** means the sources split and someone should look.")
     w("")
-    top = research.get("top", [])
-    if top:
-        w("### Top issues")
-        w("")
-        for t in top:
-            w(f"- {t}")
-        w("")
+    for heading, key in (("Fixed in phases 1 and 2", "fixed"), ("Still open", "top")):
+        if research.get(key):
+            w(f"### {heading}")
+            w("")
+            for t in research[key]:
+                w(f"- {t}")
+            w("")
 
     w("## 2. Method")
     w("")

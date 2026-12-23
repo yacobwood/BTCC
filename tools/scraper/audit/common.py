@@ -51,7 +51,7 @@ TODAY = time.strftime("%Y-%m-%d")
 
 
 def key(name: str) -> str:
-    """Spelling-insensitive identity, the same rule as build_driver_careers.name_key:
+    """Spelling-insensitive identity, the same rule as build_driver_stats.name_key:
     accents, case, spaces and punctuation dropped."""
     a = unicodedata.normalize("NFD", name or "").encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]", "", a.lower())
