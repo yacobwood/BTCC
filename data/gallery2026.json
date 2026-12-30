@@ -297,6 +297,28 @@
       "capturedCount": 25,
       "totalCount": 25,
       "complete": true
+    },
+    {
+      "slug": "2026-team-restart-racing-wrapped",
+      "title": "2026: Team Restart Racing Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/aa6019ef-dbf1-4192-90f4-99e993e0486a/7d2b402c-da8e-4f0e-8c5d-0d8bdb47a672/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
+    },
+    {
+      "slug": "2026-team-laser-tools-racing-with-mb-motorsport-wrapped",
+      "title": "2026: Team Laser Tools Racing with MB Motorsport Wrapped",
+      "cover": "https://ylxmhtbmzvpwyvkmomex.supabase.co/storage/v1/object/public/gallery/galleries/3e3d78fb-f38a-45ab-a668-04d3c08eb4c5/7d37136d-7bd1-46b3-a560-9d8e84f9c9fe/variants/thumb-gallery-editor-client-v1.webp",
+      "round": null,
+      "venue": null,
+      "isCanonical": false,
+      "capturedCount": 25,
+      "totalCount": 25,
+      "complete": true
     }
   ]
 }
